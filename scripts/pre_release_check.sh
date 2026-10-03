@@ -63,6 +63,24 @@ fi
 
 echo ""
 
+# ─── Phase 1b: App-Review-Sperre ──────────────────────────────────────────────
+# Keine Krypto-/Wallet-Funktionen (Ablehnung nach Guideline 2.3.1(a) am
+# 02.10.2026). Siehe scripts/app_review_guard.sh und CLAUDE.md.
+
+echo -e "${BOLD}Phase 1b: App-Review-Sperre${NC}"
+echo ""
+
+if bash scripts/app_review_guard.sh --source 2>&1; then
+  pass "App-Review-Sperre: keine Krypto-/Wallet-Funktionen"
+else
+  fail "App-Review-Sperre: Krypto-/Wallet-Funktionen im Quelltext"
+  echo ""
+  echo -e "  ${RED}Pre-release check ABORTED — App-Review-Sperre muss bestehen.${NC}"
+  exit 1
+fi
+
+echo ""
+
 # ─── Phase 2: Version & Branch Check ─────────────────────────────────────────
 
 echo -e "${BOLD}Phase 2: Version & Branch${NC}"

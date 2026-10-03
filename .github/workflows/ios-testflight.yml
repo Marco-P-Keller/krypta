@@ -433,6 +433,11 @@ jobs:
           xcodebuild "${ARGS[@]}"
           ls -lh "${RUNNER_TEMP}/ipa"
 
+      # Keine Krypto-/Wallet-Funktionen zu Apple (Ablehnung 2.3.1(a),
+      # 02.10.2026). Siehe scripts/app_review_guard.sh und CLAUDE.md.
+      - name: App-Review-Sperre
+        run: scripts/app_review_guard.sh --source --bundle "$(ls "${RUNNER_TEMP}"/ipa/*.ipa | head -1)"
+
       # ── Upload ───────────────────────────────────────────────────────
 
       - name: Zu TestFlight hochladen

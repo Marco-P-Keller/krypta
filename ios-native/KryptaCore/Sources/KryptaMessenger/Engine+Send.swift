@@ -1,6 +1,5 @@
 import Foundation
 import KryptaCore
-import KryptaWallet
 
 extension MessengerEngine {
     /// Eine Textnachricht senden.
@@ -25,8 +24,7 @@ extension MessengerEngine {
         }
     }
 
-    func sendLocked(chatId: String, text: String, options: SendOptions, asRequest: Bool, qrToken: String?, preverifiedKey: String?,
-                    payment: ChatPayment? = nil, answering requestId: String? = nil, paymentRequest: ChatPaymentRequest? = nil) async {
+    func sendLocked(chatId: String, text: String, options: SendOptions, asRequest: Bool, qrToken: String?, preverifiedKey: String?) async {
         guard !deletingChats.contains(chatId), let chat = chat(chatId), let contact = contact(chat.recipientId) else { return }
 
         // Vertrauensprüfung — fail-closed. Eine Anfrage darf an einer
@@ -55,13 +53,8 @@ extension MessengerEngine {
             m.oneTime = oneTime
             m.isPasswordProtected = password != nil
             m.passwordUnlocked = password == nil
-            m.payment = payment
-            m.paymentRequest = paymentRequest
             m.replyTo = replyTo
             append(m, to: chatId)
-            if let payment, let requestId {
-                markRequestPaid(chatId: chatId, requestId: requestId, requester: contact.id, payment: payment, by: messageId)
-            }
         }
 
         func fail() {
@@ -87,12 +80,6 @@ extension MessengerEngine {
         if options.burnAfterRead && !oneTime { extra["_bar"] = true }
         if oneTime { extra["_once"] = true }
         if password != nil { extra["_pw"] = true }
-        if let payment {
-            var fields = payment.fields
-            if let requestId { fields["rq"] = .string(requestId) }
-            extra["_pay"] = .object(fields)
-        }
-        if let paymentRequest { extra["_req"] = paymentRequest.json }
         if let replyTo { extra["_re"] = .string(replyTo) }
 
         do {
@@ -116,7 +103,7 @@ extension MessengerEngine {
     ///
     /// Die Metadaten stehen alle innerhalb der Verschlüsselung (v3):
     /// `_t` der Inhalt, `_sid`, `_seq`, der eigene Zustellschlüssel `_dk`,
-    /// Klatsch `_kt` und `_btc`; `extra` legt weitere Felder dazu. `quiet`:
+    /// Klatsch `_kt`; `extra` legt weitere Felder dazu. `quiet`:
     /// keine Mitteilung beim Empfänger (Reaktionen, Bearbeitungen).
     func transmit(chatId: String, contact: Contact, messageId: String, content: String, extra: JSONObject,
                   asRequest: Bool = false, preverifiedKey: String? = nil, quiet: Bool = false, tagOverride: String? = nil) async throws -> Delivery {
@@ -145,8 +132,6 @@ extension MessengerEngine {
         if state.globalSendSeqNo == 0, let psid = state.previousSessionId { inner["_psid"] = .string(psid) }
         if !asRequest, let kt = gossip(for: contact.id) { inner["_kt"] = .object(kt) }
         inner["_dk"] = .string(sealedAccessKey.base64)
-        // Bitcoin: eigene Adresse für diesen Kontakt.
-        if !asRequest, let btc = bitcoinField(for: contact) { inner["_btc"] = btc }
         inner.merge(extra) { _, new in new }
 
         var payload = try encrypt(chatId: chatId, content: try inner.jsonString())
@@ -198,23 +183,6 @@ extension MessengerEngine {
         }
         messages[chatId]?.removeAll { $0.id == messageId }
         saveMessages(chatId)
-        // Eine Zahlung ist längst auf der Blockchain: erneut geht nur die
-        // Nachricht darüber, nie eine zweite Transaktion.
-        if let payment = m.payment {
-            // Beantwortete sie eine Bitte, nennt die neue Nachricht dieselbe.
-            let requestId = messages(in: chatId).first { $0.paymentRequest?.paidBy == messageId }?.id
-            if let requestId { updateMessage(chatId, requestId) { $0.paymentRequest?.paidBy = nil } }
-            await sendPaymentMessage(chatId: chatId, payment: payment, note: text, answering: requestId)
-            return
-        }
-        if let request = m.paymentRequest {
-            let options = SendOptions(selfDestruct: m.selfDestruct, fromChatRule: m.selfDestructFromChat)
-            await enqueue(chatId) { [self] in
-                await sendLocked(chatId: chatId, text: text, options: options, asRequest: false, qrToken: nil, preverifiedKey: nil,
-                                 paymentRequest: ChatPaymentRequest(sats: request.sats, network: request.network))
-            }
-            return
-        }
         await send(chatId: chatId, text: text, options: SendOptions(selfDestruct: m.selfDestruct, fromChatRule: m.selfDestructFromChat, burnAfterRead: m.burnAfterRead, replyTo: m.replyTo))
     }
 
@@ -241,8 +209,7 @@ extension MessengerEngine {
         let counter = counters.next(for: chatId)
         saveCounters()
         let ctrl = ControlMessage.create(type: type, chatId: chatId, messageId: messageId, senderId: userId, counter: counter, key: key)
-        var inner: JSONObject = ["_ctrl": .object(ctrl.json), "_sid": .string(userId), "_dk": .string(sealedAccessKey.base64)]
-        if let btc = bitcoinField(for: current) { inner["_btc"] = btc }
+        let inner: JSONObject = ["_ctrl": .object(ctrl.json), "_sid": .string(userId), "_dk": .string(sealedAccessKey.base64)]
         do {
             var payload = try encrypt(chatId: chatId, content: try inner.jsonString())
             // Steuernachrichten lösen keine Mitteilung aus.

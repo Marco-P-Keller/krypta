@@ -11,10 +11,12 @@ on:
     branches: ["**"]
     paths:
       - "ios-native/**"
+      - "scripts/app_review_guard.sh"
       - ".github/workflows/ios-native.yml"
   pull_request:
     paths:
       - "ios-native/**"
+      - "scripts/app_review_guard.sh"
       - ".github/workflows/ios-native.yml"
 
 concurrency:
@@ -32,6 +34,11 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+
+      # Keine Krypto-/Wallet-Funktionen (Ablehnung 2.3.1(a), 02.10.2026).
+      # Der Release-Build prüft zusätzlich das fertige Bundle (project.yml).
+      - name: App-Review-Sperre
+        run: scripts/app_review_guard.sh --source
 
       # Das neueste Xcode auf dem Runner: der Post-Quanten-Handschlag
       # braucht das SDK von iOS 26.

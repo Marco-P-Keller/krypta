@@ -2,7 +2,7 @@ import BackgroundTasks
 import Foundation
 
 /// Totmannschalter: Wer Krypta so und so viele Tage nicht entsperrt, dessen
-/// Krypta löscht sich — Schlüssel, Chats, Konto auf dem Server, Wallet.
+/// Krypta löscht sich — Schlüssel, Chats, Konto auf dem Server.
 ///
 /// Gedacht für den Fall, dass das iPhone weg ist (beschlagnahmt, verloren)
 /// und jemand darauf wartet, es irgendwann zu öffnen. Geprüft wird:

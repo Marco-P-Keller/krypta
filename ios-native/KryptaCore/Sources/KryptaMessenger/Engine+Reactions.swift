@@ -54,7 +54,7 @@ public enum EditPolicy {
     }
 
     static func isEditable(_ m: Message) -> Bool {
-        !m.isSystemEvent && !m.oneTime && !m.isPasswordProtected && m.payment == nil && m.paymentRequest == nil && m.text != nil
+        !m.isSystemEvent && !m.oneTime && !m.isPasswordProtected && m.text != nil
     }
 }
 
@@ -127,10 +127,6 @@ extension MessengerEngine {
         }
         if let target = inner["_ed"]?.stringValue {
             applyEdit(chatId: chatId, senderId: senderId, target: target, text: inner["_t"]?.stringValue)
-            return true
-        }
-        if let update = inner["_payu"]?.objectValue {
-            applyPaymentUpdate(chatId: chatId, senderId: senderId, map: update)
             return true
         }
         return false

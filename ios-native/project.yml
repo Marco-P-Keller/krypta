@@ -17,7 +17,7 @@ settings:
     # Über der Flutter-Fassung im Store (4.2.0); die Build-Nummer zählt dort
     # weiter (zuletzt 105, siehe ios-testflight.yml).
     MARKETING_VERSION: "5.0.0"
-    CURRENT_PROJECT_VERSION: "112"
+    CURRENT_PROJECT_VERSION: "113"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     SWIFT_STRICT_CONCURRENCY: complete
     SWIFT_EMIT_LOC_STRINGS: YES
@@ -40,11 +40,6 @@ targets:
         product: KryptaCore
       - package: KryptaCore
         product: KryptaMessenger
-      # Bitcoin: Kern (libsecp256k1, BIP39/32/84) und Wallet.
-      - package: KryptaCore
-        product: KryptaBitcoin
-      - package: KryptaCore
-        product: KryptaWallet
       - package: Firebase
         product: FirebaseAuth
       - package: Firebase
@@ -55,6 +50,17 @@ targets:
       - package: Firebase
         product: FirebaseStorage
       - target: KryptaNotifications
+    # App-Review-Sperre (../scripts/app_review_guard.sh): Ein Release-Build
+    # oder Archiv mit verbotenen Begriffen (Liste im Skript) schlägt fehl und kann
+    # so nie zu Apple. Anlass: Ablehnung von 112 nach Guideline 2.3.1(a)
+    # am 02.10.2026. Nicht entfernen, siehe CLAUDE.md, „App Review".
+    postBuildScripts:
+      - name: App-Review-Sperre
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "$CONFIGURATION" = "Release" ]; then
+            "$SRCROOT/../scripts/app_review_guard.sh" --source --bundle "$TARGET_BUILD_DIR/$WRAPPER_NAME"
+          fi
     # Nur, was sich nicht über INFOPLIST_KEY_* setzen lässt; der Rest wird
     # erzeugt (GENERATE_INFOPLIST_FILE) und zusammengeführt.
     info:
@@ -96,6 +102,10 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.calcchat.ww
         PRODUCT_NAME: Krypta
+        # Die App-Review-Sperre liest Quelltext und fertiges Bundle; im
+        # Skript-Sandkasten dürfte sie das nicht. Sie ist das einzige Skript
+        # dieses Targets.
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
         # Wie die Flutter-App und der Store-Eintrag. Nur „Krypta" kollidiert
         # mit fremden Apps (ITMS-90129, siehe ios/Runner/Info.plist).
         INFOPLIST_KEY_CFBundleDisplayName: Krypta Chat

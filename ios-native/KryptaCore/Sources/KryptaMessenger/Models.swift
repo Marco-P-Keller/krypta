@@ -1,7 +1,5 @@
 import Foundation
-import KryptaBitcoin
 import KryptaCore
-import KryptaWallet
 
 public enum TrustState: String, Codable, Sendable {
     case unverified, verified, keyChanged, blocked
@@ -47,13 +45,6 @@ public struct Contact: Codable, Identifiable, Equatable, Sendable {
     public var postQuantum: Bool?
     /// Aus einer Gruppe bekannt: wer ihn vorgestellt hat (Kennung).
     public var introducedBy: String?
-    /// Bitcoin im Chat (`_btc`): Der Kontakt hat eine Wallet und nimmt
-    /// Zahlungen an. `nil`: noch nichts gehört (oder Flutter-App).
-    public var acceptsBitcoin: Bool?
-    /// Seine aktuelle Empfangsadresse für mich, verschlüsselt mitgeschickt.
-    public var bitcoinAddress: String?
-    /// Das Netz dieser Adresse (`main`, `test4`, `signet`, `regtest`).
-    public var bitcoinNetwork: String?
 
     public init(id: String, publicKey: Data, requestState: RequestState, trustState: TrustState = .unverified, now: Date = Date()) {
         self.id = id
@@ -106,10 +97,6 @@ public struct Contact: Codable, Identifiable, Equatable, Sendable {
             // Schutz vor Herabstufung abschalten.
             sealedKey = nil
             postQuantum = nil
-            // Neues Gerät, womöglich neue Wallet: die alte Adresse nicht mehr benutzen.
-            acceptsBitcoin = nil
-            bitcoinAddress = nil
-            bitcoinNetwork = nil
         }
         verifiedAt = nil
         verificationMethod = nil
@@ -147,8 +134,6 @@ public struct Message: Codable, Identifiable, Equatable, Sendable {
     public var isPasswordProtected = false
     public var passwordUnlocked = true
     public var systemEvent: SystemEventKind?
-    /// Eine Bitcoin-Zahlung (`_pay`); der Text ist dann die Notiz dazu.
-    public var payment: ChatPayment?
     /// Antwort auf diese Nachricht (`_re`). Nur die Kennung reist mit: das
     /// Zitat kommt aus dem eigenen Verlauf und verschwindet mit dem Original.
     public var replyTo: String?
@@ -159,8 +144,6 @@ public struct Message: Codable, Identifiable, Equatable, Sendable {
     /// Ein Foto, Video, eine Sprachnachricht oder Datei (`_att`); der Text
     /// ist dann die Bildunterschrift.
     public var attachment: Attachment?
-    /// Eine Bitte um Bitcoin (`_req`); der Text ist die Notiz dazu.
-    public var paymentRequest: ChatPaymentRequest?
 
     public var isSystemEvent: Bool { systemEvent != nil }
 
@@ -183,25 +166,6 @@ public struct Message: Codable, Identifiable, Equatable, Sendable {
         self.timestamp = timestamp
         self.status = status
     }
-}
-
-/// Eine Bitte um Bitcoin im Chat (`_req`: Betrag und Netz).
-///
-/// Die Adresse steht nicht darin: sie reist wie immer als `_btc` mit
-/// derselben Nachricht, nur für diesen Kontakt. Bezahlt wird wie jede
-/// Zahlung im Chat; die Zahlung nennt die Bitte (`_pay.rq`).
-public struct ChatPaymentRequest: Codable, Equatable, Sendable {
-    public let sats: Int64
-    public let network: BitcoinNetwork
-    /// Die Nachricht mit der Zahlung darauf. `nil`: offen.
-    public var paidBy: String?
-
-    public init(sats: Int64, network: BitcoinNetwork) {
-        self.sats = sats
-        self.network = network
-    }
-
-    public var isPaid: Bool { paidBy != nil }
 }
 
 public struct Chat: Codable, Identifiable, Equatable, Sendable {

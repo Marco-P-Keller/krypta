@@ -1,5 +1,4 @@
 import KryptaMessenger
-import KryptaWallet
 import SwiftUI
 
 /// Der Verlauf als Zeilen: Zeittrenner, Blasen (gruppiert), Hinweise und
@@ -169,11 +168,7 @@ struct MessageRow: View {
     @ViewBuilder
     private var content: some View {
         Group {
-            if let payment = message.payment {
-                PaymentBubbleContent(payment: payment, messageId: message.id, note: message.text, mine: mine)
-            } else if let request = message.paymentRequest {
-                PaymentRequestBubbleContent(request: request, note: message.text, mine: mine)
-            } else if message.isPasswordProtected && !message.passwordUnlocked && !mine {
+            if message.isPasswordProtected && !message.passwordUnlocked && !mine {
                 special(symbol: "lock.fill", title: "Geschützte Nachricht", subtitle: "Tippen zum Entsperren")
             } else if message.oneTime && !mine {
                 special(symbol: "eye.fill", title: "Einmal ansehen", subtitle: "Tippen zum Öffnen")
@@ -199,11 +194,6 @@ struct MessageRow: View {
     /// Was ein Tippen auf die Blase tut — `nil`, wenn nichts.
     private var tapHint: LocalizedStringKey? {
         if mine && message.status == .failed { return "Optionen zum erneuten Senden" }
-        if message.payment != nil { return "Zeigt die Zahlung im Einzelnen" }
-        if let request = message.paymentRequest {
-            if request.isPaid { return "Zeigt die Zahlung" }
-            if !mine { return "Öffnet das Bezahlen" }
-        }
         if !mine && message.isPasswordProtected && !message.passwordUnlocked { return "Mit Passwort entsperren" }
         if !mine && message.oneTime { return "Öffnet die Nachricht. Danach ist sie weg." }
         if let a = message.attachment {
@@ -244,12 +234,7 @@ struct MessageRow: View {
             let quoted = quote.text ?? String(localized: "Nachricht nicht mehr verfügbar")
             parts.append(String(localized: "Antwort auf: \(quoted)"))
         }
-        if message.payment != nil {
-            parts.append("\(who): " + String(localized: "Bitcoin-Zahlung") + " " + (message.text ?? ""))
-        } else if let request = message.paymentRequest {
-            let state = request.isPaid ? String(localized: "Bezahlt") : String(localized: "Offen")
-            parts.append("\(who): " + String(localized: "Bitte um \(BitcoinFormat.btc(request.sats))") + ". \(state). " + (message.text ?? ""))
-        } else if message.isPasswordProtected && !message.passwordUnlocked {
+        if message.isPasswordProtected && !message.passwordUnlocked {
             parts.append("\(who): " + String(localized: "Geschützte Nachricht"))
         } else if message.oneTime {
             parts.append("\(who): " + String(localized: "Einmal ansehen"))
@@ -362,9 +347,6 @@ struct Composer: View {
     let chatTimer: TimeInterval?
     let chatAfterRead: Bool
     let askPassword: () -> Void
-    /// `nil`: keine Wallet, kein Menüpunkt.
-    var payBitcoin: (() -> Void)?
-    var requestBitcoin: (() -> Void)?
     /// `nil`: hier keine Anhänge (Flutter-Kontakt, kein Speicher).
     var attach: AttachmentActions?
     let send: () -> Void
@@ -393,15 +375,6 @@ struct Composer: View {
                         Button(action: attach.photo) { Label("Foto oder Video", systemImage: "photo.on.rectangle") }
                         Button(action: attach.camera) { Label("Kamera", systemImage: "camera") }
                         Button(action: attach.file) { Label("Datei", systemImage: "doc") }
-                        Divider()
-                    }
-                    if let payBitcoin {
-                        Button(action: payBitcoin) { Label("Bitcoin senden", systemImage: "bitcoinsign.circle") }
-                    }
-                    if let requestBitcoin {
-                        Button(action: requestBitcoin) { Label("Bitcoin anfordern", systemImage: "arrow.down.left.circle") }
-                    }
-                    if payBitcoin != nil || requestBitcoin != nil {
                         Divider()
                     }
                     Menu {
