@@ -55,20 +55,20 @@ Contact: support@connexa-gmbh.ch
 
 ## 2. Antwort auf die Ablehnung
 
-App Store Connect → App Review → Nachricht von Apple → Reply.
+Gesendet am 04.10.2026 im Verlauf der Übermittlung, Wortlaut:
 
 ```text
 Hello App Review team,
 
 thank you for the review.
 
-We have removed the cryptocurrency wallet functionality from Krypta Chat completely. Build 114 (version 5.0.0) contains no wallet, cryptocurrency or payment code, user interface, strings or network connections to blockchain services. An automated check in our build process now fails any release build that contains such functionality.
+We have removed the cryptocurrency wallet functionality from Krypta Chat completely. Build 114 (version 5.0.0) contains no wallet, cryptocurrency or payment code, user interface, strings or network connections to blockchain services. We have also removed every reference to a wallet from the App Store description, promotional text and What's New, and added an automated check to our build process that fails any release build containing such functionality.
 
-Build 114 also adds reporting of users and messages (Guideline 1.2), a support contact in Settings, a privacy manifest and an updated privacy policy.
+Build 114 also adds reporting of users and messages (Guideline 1.2), a support contact in Settings, a privacy manifest and an updated privacy policy (https://connexa-gmbh.ch/krypta/datenschutz).
 
 The Notes for Review now describe every feature of the app with step-by-step instructions, including the optional calculator disguise and the optional data-erasing safety features.
 
-We apologize for the oversight and have resubmitted build 114.
+We apologize for the oversight and are resubmitting build 114.
 
 Best regards
 Marco Keller
@@ -108,8 +108,8 @@ Browserverlauf, Suchverlauf, Nutzungsdaten, Diagnose, Käufe.
 | Copyright | `2026 Connexa GmbH` |
 | Kategorie | Primär: Soziale Netze · Sekundär: Dienstprogramme |
 | Altersfreigabe | Fragebogen ehrlich: Nutzer-generierte Inhalte **Ja**, Messaging/Chat **Ja**, alles andere Nein. Apple vergibt daraus die Freigabe (meist 13+ oder höher). |
-| Verschlüsselung (pro Build) | „Verwendet Verschlüsselung": Ja → keine proprietären Algorithmen, nur Standards → Unterlagen aus `docs/EXPORT_COMPLIANCE.md`, falls Apple sie verlangt. Nicht raten, sondern wie beim letzten Build beantworten. |
-| Verfügbarkeit | Alle Länder außer denen, in denen Ende-zu-Ende-verschlüsselte Messenger eine Lizenz brauchen (China Festland ist hier üblich auszunehmen). |
+| Verschlüsselung (pro Build) | „Standardmäßige Verschlüsselungsalgorithmen statt oder zusätzlich zu Apples" → „Vertrieb in Frankreich?" **Nein** (stimmt, solange Frankreich nicht verfügbar ist). Mit „Ja" verlangt Apple Unterlagen. |
+| Verfügbarkeit | 173 Länder. **China (Festland)** entfernt (keine ICP-Registrierung, Messenger-Lizenz). **Frankreich** vorübergehend entfernt, weil Frankreich mit Standard-Verschlüsselung eine ANSSI-Erklärung verlangt (siehe unten). |
 | Login für die Prüfung | „Anmeldung erforderlich": **Nein** |
 
 ---
@@ -250,15 +250,31 @@ keine fremden Marken (2.3.7). „Aus der Schweiz" stimmt (Connexa GmbH, Sirnach)
 
 ---
 
+## Stand der Einreichung (04.10.2026, 19:55)
+
+Von Claude in App Store Connect erledigt:
+- Version 3.0.0 in 5.0.0 umbenannt, Build 112 durch **114** ersetzt, Exportkonformität beantwortet.
+- Texte EN und DE (neue Lokalisierung): Werbetext, Beschreibung, Neues, Keywords, Untertitel, Support-URL.
+  Die alten Texte bewarben noch eine „Bitcoin wallet"; sie sind ersetzt.
+- Screenshots 6,9" EN und DE (Variante A, 01–08); altes Flutter-Video und Flutter-Bilder gelöscht.
+- Datenschutz-URL (EN und DE) von der toten `/privacy-policy` (404) auf `/krypta/datenschutz` geändert;
+  Support-URL von `/contact` (404) auf `/support`.
+- App-Datenschutz: 6 Datentypen, verknüpft, nur App-Funktionalität, kein Tracking (= PrivacyInfo.xcprivacy).
+- Telefon für die Prüfer: `+41 76 412 99 59` (war `+410764129959`).
+- Verfügbarkeit: China (Festland) und Frankreich entfernt.
+- Antwort an Apple gesendet, **erneut zur Prüfung übermittelt**: Status „Warten auf Prüfung".
+
 ## Intern (nicht an Apple)
 
-- [ ] Datenschutzseite veröffentlichen (`~/Downloads/TestWebsiete`:
-      `lib/krypta-privacy.ts`, `app/krypta/datenschutz/page.tsx`, noch nicht
-      committet) und prüfen, dass `https://connexa-gmbh.ch/krypta/datenschutz` lädt.
+- [x] Datenschutzseite veröffentlicht (Website-Commit 2f2a4ff, live).
+- [ ] **Frankreich zurückholen:** ANSSI-Erklärung für Verschlüsselung einreichen, in App Store
+      Connect unter App-Informationen → Dokumentation zur App-Verschlüsselung hochladen, den
+      Code von Apple als `ITSEncryptionExportComplianceCode` in den Build, dann Frankreich wieder
+      verfügbar machen und „Frankreich: Ja" angeben.
+- [ ] **DSA-Händlerstatus prüfen** (App-Informationen → Gesetz über digitale Dienste). Eingetragen
+      ist „Nicht-Händler"; für eine GmbH meist falsch. Umstellen verlangt Codes per Telefon/E-Mail.
 - [ ] **support@connexa-gmbh.ch täglich lesen.** In den Notes steht „within 24
       hours". Ein gemeldetes Konto sperren: Firebase-Konsole → Projekt `kryptaecc`
       → Authentication → Nutzer mit der gemeldeten Kennung → „Konto deaktivieren".
-- [ ] Bei 5.0.0 Build **114** auswählen (nicht 112, nicht 113).
-- [ ] Notes (1), App-Datenschutz (3), Felder (4), Texte (5) eintragen; Screenshots prüfen.
-- [ ] Antwort (2) senden, dann „Zur Prüfung einreichen".
+- [x] Build 114, Notes, App-Datenschutz, Felder, Texte, Screenshots, Antwort, Einreichung.
 - [ ] Builds 110, 111, 112 in TestFlight ablaufen lassen („Expire Build").
