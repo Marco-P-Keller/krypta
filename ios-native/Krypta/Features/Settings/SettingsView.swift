@@ -205,6 +205,12 @@ struct SettingsView: View {
                     } label: {
                         SettingsLabel("Datenschutzerklärung", symbol: "hand.raised.fill", color: .blue)
                     }
+                    // Veröffentlichte Kontaktdaten (Guideline 1.2). Einzelne
+                    // Kontakte und Nachrichten meldet man im Chat.
+                    Link(destination: URL(string: "mailto:\(AbuseReport.address)")!) {
+                        SettingsLabel("Support und Meldungen", symbol: "envelope.fill", color: .green)
+                    }
+                    .foregroundStyle(.primary)
                     NavigationLink {
                         LicensesView()
                     } label: {

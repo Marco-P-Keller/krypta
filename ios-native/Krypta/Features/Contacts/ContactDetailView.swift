@@ -67,6 +67,7 @@ struct ContactDetailView: View {
     @State private var confirmClear = false
     @State private var confirmDelete = false
     @State private var confirmBlock = false
+    @State private var reportTarget: ReportTarget?
     @State private var showScanner = false
     @State private var scanResult: String?
 
@@ -168,6 +169,10 @@ struct ContactDetailView: View {
                                 Text("Du bekommst keine Nachrichten mehr von diesem Kontakt.")
                             }
                     }
+                    Button("Kontakt melden", role: .destructive) {
+                        reportTarget = ReportTarget(contactId: contact.id, name: chat?.name ?? contact.displayName)
+                    }
+                    .accessibilityIdentifier("contact.report")
                     if let chat {
                         Button("Chat löschen", role: .destructive) { confirmDelete = true }
                             .confirmationDialog("Chat löschen?", isPresented: $confirmDelete, titleVisibility: .visible) {
@@ -186,6 +191,7 @@ struct ContactDetailView: View {
             }
             .listStyle(.insetGrouped)
             .navigationBarTitleDisplayMode(.inline)
+            .reportFlow($reportTarget)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Bearbeiten") {

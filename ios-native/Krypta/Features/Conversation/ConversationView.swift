@@ -22,6 +22,8 @@ struct ConversationView: View {
     @State private var oneTimeText: String?
     @State private var oneTimeTarget: Message?
     @State private var resendTarget: Message?
+    /// Melden (Guideline 1.2): Kontakt oder Nachricht.
+    @State private var reportTarget: ReportTarget?
     /// Antwort auf oder Bearbeitung einer Nachricht (Kennung).
     @State private var context: ComposeContext?
     @State private var scrollTarget: String?
@@ -82,6 +84,7 @@ struct ConversationView: View {
         let base = transcript(chat: chat, contact: contact)
         let dialogs = messageDialogs(base, contact: contact)
         attachmentViewers(attachmentPresentations(dialogs, chat: chat))
+            .reportFlow($reportTarget)
     }
 
     @ViewBuilder
@@ -378,6 +381,15 @@ struct ConversationView: View {
                 Label("Für alle löschen", systemImage: "trash.slash")
             }
         }
+        if !mine && !m.isSystemEvent {
+            Button(role: .destructive) {
+                let name = engine.chat(chatId)?.isGroup == true ? engine.memberName(m.senderId) : (engine.chat(chatId)?.name ?? Contact.defaultName(for: m.senderId))
+                let text = m.oneTime || !m.passwordUnlocked ? nil : m.text
+                reportTarget = ReportTarget(contactId: m.senderId, name: name, messageText: text)
+            } label: {
+                Label("Melden", systemImage: "exclamationmark.bubble")
+            }
+        }
     }
 
     private func tapped(_ m: Message) {
@@ -501,6 +513,11 @@ struct ConversationView: View {
                     .buttonStyle(.borderedProminent)
                 }
                 .controlSize(.large)
+                Button("Melden", role: .destructive) {
+                    reportTarget = ReportTarget(contactId: contact.id, name: contact.displayName)
+                }
+                .font(.footnote)
+                .accessibilityIdentifier("request.report")
             }
             .padding(16)
             .background(.bar)

@@ -37,7 +37,17 @@ gefährdet den ganzen Developer-Account. Deshalb gilt:
    `scripts/app_review_guard.sh --source --bundle <.xcarchive oder .ipa>`
    muss „Keine Treffer" melden. Externe TestFlight-Gruppen durchlaufen
    Apples Beta-Review, dort gelten dieselben Regeln.
-6. **Alte Builds 110–112** enthalten die Wallet. Sie dürfen nie zur Prüfung
+6. **Datenschutz synchron halten (5.1.1).** Wer Daten neu verarbeitet oder an
+   neue Dienste schickt, ändert im selben Schritt: `ios-native/Krypta/PrivacyInfo.xcprivacy`,
+   den Text `privacy.policy.body` (alle 7 Sprachen) in
+   `ios-native/Krypta/Resources/Localizable.xcstrings`, die Webseite
+   (`~/Downloads/TestWebsiete/lib/krypta-privacy.ts`, live unter
+   `connexa-gmbh.ch/krypta/datenschutz`) und Abschnitt 3 in
+   `docs/app-store/review-notes.md` (App-Datenschutz in App Store Connect).
+7. **Melden und Blockieren (1.2)** bleiben erhalten (`Krypta/Services/AbuseReport.swift`,
+   UI-Test `testReportMessageAndContact`). Meldungen gehen an
+   support@connexa-gmbh.ch; Apple wurde zugesagt, sie binnen 24 Stunden zu prüfen.
+8. **Alte Builds 110–112** enthalten die Wallet. Sie dürfen nie zur Prüfung
    oder an externe Tester gehen.
 
 ## Sonstiges

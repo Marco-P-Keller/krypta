@@ -72,4 +72,44 @@ final class ConversationUITests: XCTestCase {
         sleep(1)
         shot("24-contact")
     }
+
+    /// Melden (Guideline 1.2): aus einer Nachricht und von der Kontaktseite.
+    /// Im Simulator gibt es keine Mail-App; dann zeigt Krypta die Adresse.
+    func testReportMessageAndContact() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(de)", "-KryptaDemo", "-shield.off", "YES"]
+        app.launch()
+
+        let lena = app.staticTexts["Lena"].firstMatch
+        XCTAssertTrue(lena.waitForExistence(timeout: 20))
+        lena.tap()
+
+        let message = app.descendants(matching: .any)["Kontakt: Hey! Hast du die neue Version schon ausprobiert?"].firstMatch
+        XCTAssertTrue(message.waitForExistence(timeout: 5))
+        message.press(forDuration: 1.2)
+        let report = app.buttons["Melden"].firstMatch
+        XCTAssertTrue(report.waitForExistence(timeout: 5))
+        report.tap()
+
+        XCTAssertTrue(app.staticTexts["Lena melden?"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Melden und blockieren"].exists)
+        shot("40-report-message")
+        app.buttons["Nur melden"].tap()
+
+        // Ohne Mail-App: Adresse zum Abschreiben, nichts geht verloren.
+        let noMail = app.staticTexts["Keine Mail-App gefunden"]
+        if noMail.waitForExistence(timeout: 5) {
+            shot("41-report-no-mail")
+            app.buttons["OK"].tap()
+        }
+
+        app.buttons["Kontaktinfo für Lena"].tap()
+        let reportContact = app.buttons["contact.report"]
+        // Ganz unten in der Liste: erst hinscrollen.
+        for _ in 0..<6 where !reportContact.exists { app.swipeUp() }
+        XCTAssertTrue(reportContact.waitForExistence(timeout: 5))
+        reportContact.tap()
+        XCTAssertTrue(app.staticTexts["Lena melden?"].waitForExistence(timeout: 5))
+        shot("42-report-contact")
+    }
 }
