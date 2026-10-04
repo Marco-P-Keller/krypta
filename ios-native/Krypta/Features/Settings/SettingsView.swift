@@ -200,6 +200,7 @@ struct SettingsView: View {
                     } label: {
                         SettingsLabel("So schützt Krypta dich", symbol: "lock.shield.fill", color: .teal)
                     }
+                    .accessibilityIdentifier("settings.security")
                     NavigationLink {
                         PrivacyPolicyView()
                     } label: {

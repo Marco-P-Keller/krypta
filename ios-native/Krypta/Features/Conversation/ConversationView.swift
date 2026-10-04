@@ -132,6 +132,7 @@ struct ConversationView: View {
                     }
                 }
                 .accessibilityLabel(chat.isGroup ? Text("Gruppeninfo für \(chat.name)") : Text("Kontaktinfo für \(chat.name)"))
+                .accessibilityIdentifier("conversation.info")
             }
         }
     }

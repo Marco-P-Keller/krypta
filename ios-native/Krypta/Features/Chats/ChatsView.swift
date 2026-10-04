@@ -84,6 +84,7 @@ struct ChatsView: View {
                         Image(systemName: "gearshape")
                     }
                     .accessibilityLabel("Einstellungen")
+                    .accessibilityIdentifier("chats.settings")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showNewChat = true } label: {

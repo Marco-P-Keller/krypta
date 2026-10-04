@@ -230,9 +230,23 @@ Privacy policy: https://connexa-gmbh.ch/krypta/datenschutz
 
 ### Screenshots
 
-Sie müssen die **native App** zeigen (Build 114), nicht die alte
-Flutter-Oberfläche, und keine Wallet. Bilder aus der Flutter-Zeit
-(`tool/aso/out`) vorher ersetzen, sonst greift Guideline 2.3.3.
+Fertig in `ios-native/build/store-shots/<Variante>/<Sprache>/01…08.jpg`:
+iPhone 6,9", 1320×2868, JPEG ohne Transparenz. Sie zeigen Build 114 im
+Demo-Modus mit ausgedachten Personen. Die alten Flutter-Bilder müssen ersetzt
+werden (Guideline 2.3.3). Neu erzeugen:
+`ios-native/Tools/StoreScreenshots/capture.sh`, dann `compose.py`.
+
+- **Variante A (Original, für die Version 5.0.0):** `A/de` in der deutschen,
+  `A/en` in der englischen Lokalisierung hochladen, in der Reihenfolge 01–08,
+  unter „iPhone 6,9"-Display". Kleinere iPhones skaliert Apple selbst.
+- **Variante B (Testvariante):** Rechner-Tarnung zuerst. Erst *nachdem* 5.0.0
+  freigegeben ist: App Store Connect → App → Produktseitenoptimierung → Test
+  erstellen → 1 Testvariante, 50 % Traffic, Lokalisierungen DE und EN, dort
+  `B/de` und `B/en` hochladen. Die Variante geht separat in die Prüfung. Nach
+  2–4 Wochen die Variante mit der höheren Conversion als Original übernehmen.
+
+Texte auf den Bildern: nur, was Build 114 wirklich kann, keine Superlative,
+keine fremden Marken (2.3.7). „Aus der Schweiz" stimmt (Connexa GmbH, Sirnach).
 
 ---
 

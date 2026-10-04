@@ -23,6 +23,7 @@ struct NewChatView: View {
                     Button { showMyCode = true } label: {
                         Label("Meinen Code zeigen", systemImage: "qrcode")
                     }
+                    .accessibilityIdentifier("newchat.mycode")
                 } footer: {
                     Text("Am sichersten: Scannt euch gegenseitig, wenn ihr nebeneinandersteht. Dann ist der Kontakt sofort verifiziert.")
                 }

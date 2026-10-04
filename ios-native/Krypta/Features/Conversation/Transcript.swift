@@ -393,6 +393,7 @@ struct Composer: View {
                         .foregroundStyle(.secondary)
                 }
                 .accessibilityLabel("Nachrichtenoptionen")
+                .accessibilityIdentifier("composer.options")
 
                 HStack(alignment: .bottom, spacing: 4) {
                     TextField("Nachricht", text: $draft, axis: .vertical)
