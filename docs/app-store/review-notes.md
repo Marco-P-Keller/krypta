@@ -585,6 +585,7 @@ Von Claude in App Store Connect erledigt:
 Während „Warten auf Prüfung“ (Einreichung bleibt bestehen) geändert, EN und DE:
 Name, Untertitel, Werbetext, Beschreibung, Neues, Keywords (Texte oben in Abschnitt 5).
 Nach dem Neuladen geprüft. Weitere Sprachen siehe „Weitere Sprachen“.
+Copyright von „Connexa GmbH / Masciali Technologies“ auf `2026 Connexa GmbH` geändert.
 
 ## Intern (nicht an Apple)
 
