@@ -240,18 +240,16 @@ Krypta Chat is developed by Connexa GmbH in Switzerland.
 Privacy policy: https://connexa-gmbh.ch/krypta/datenschutz
 ```
 
-### Weitere Sprachen (vorbereitet, noch nicht in App Store Connect)
+### Weitere Sprachen (seit 05.10.2026 in App Store Connect)
 
-Die App ist komplett in FR, IT, ES, NL und PT übersetzt, die Produktseite bisher nur in EN und DE.
-Neue Lokalisierungen lassen sich nicht anlegen, solange 5.0.0 auf „Warten auf Prüfung“ steht.
-Eintragen entweder nach Rücknahme der Einreichung oder mit der nächsten Version: in App-Informationen
-die Sprache hinzufügen (Name, Untertitel, Datenschutz-URL), in der Version Werbetext, Beschreibung,
-Neues, Keywords und Support-URL `https://connexa-gmbh.ch/support`. Ohne eigene Screenshots zeigt
-Apple die englischen.
+Die App ist komplett in FR, IT, ES, NL und PT übersetzt; die Produktseite jetzt auch.
+Je Sprache: in App-Informationen Name und Untertitel, unter App-Datenschutz die Datenschutz-URL,
+in der Version Werbetext, Beschreibung, Neues, Keywords und Support-URL
+`https://connexa-gmbh.ch/support`. Ohne eigene Screenshots zeigt Apple die englischen.
 
 #### Französisch (fr-FR)
 
-- **Name** (29/30): `Krypta : Messagerie sécurisée`
+- **Name** (28/30): `Krypta : messagerie chiffrée`
 - **Untertitel** (30/30): `Chat secret, mode calculatrice`
 - **Keywords** (100/100): `chiffré,privé,anonyme,confidentiel,coffre,e2e,message,discret,secret,chiffrement,sécurité,vie privée`
 - **Werbetext** (166/170): `Chiffré de bout en bout, sans numéro de téléphone, sans traqueurs ni publicité. En option, Krypta se déguise en calculatrice : seul votre code secret ouvre vos chats.`
@@ -308,7 +306,7 @@ Politique de confidentialité : https://connexa-gmbh.ch/krypta/datenschutz
 
 #### Italienisch
 
-- **Name** (29/30): `Krypta Chat: Messenger sicuro`
+- **Name** (26/30): `Krypta: chat crittografata`
 - **Untertitel** (28/30): `Chat segreta in calcolatrice`
 - **Keywords** (92/100): `crittografato,privato,anonimo,cassaforte,e2e,messaggi,privacy,segreto,crittografia,sicurezza`
 - **Werbetext** (165/170): `Crittografia end-to-end, senza numero di telefono, senza tracker né pubblicità. Se vuoi, Krypta si traveste da calcolatrice: solo il tuo codice segreto apre le chat.`
@@ -365,7 +363,7 @@ Informativa sulla privacy: https://connexa-gmbh.ch/krypta/datenschutz
 
 #### Spanisch (Spanien)
 
-- **Name** (30/30): `Krypta Chat: Mensajería segura`
+- **Name** (26/30): `Krypta: mensajería cifrada`
 - **Untertitel** (27/30): `Chat secreto en calculadora`
 - **Keywords** (98/100): `cifrado,encriptado,privado,anónimo,bóveda,e2e,mensajes,privacidad,discreto,seguro,mensajero,código`
 - **Werbetext** (165/170): `Cifrado de extremo a extremo, sin número de teléfono, sin rastreadores ni publicidad. Krypta puede disfrazarse de calculadora: solo tu código secreto abre tus chats.`
@@ -424,7 +422,7 @@ Política de privacidad: https://connexa-gmbh.ch/krypta/datenschutz
 
 Wie Spanien, aber „videos“, „agregas“, „pueden“, „entre ustedes“.
 
-- **Name** (30/30): `Krypta Chat: Mensajería segura`
+- **Name** (26/30): `Krypta: mensajería cifrada`
 - **Untertitel** (27/30): `Chat secreto en calculadora`
 - **Keywords** (98/100): `cifrado,encriptado,privado,anónimo,bóveda,e2e,mensajes,privacidad,discreto,seguro,mensajero,código`
 - **Werbetext** (165/170): `Cifrado de extremo a extremo, sin número de teléfono, sin rastreadores ni publicidad. Krypta puede disfrazarse de calculadora: solo tu código secreto abre tus chats.`
@@ -432,7 +430,7 @@ Wie Spanien, aber „videos“, „agregas“, „pueden“, „entre ustedes“
 
 #### Niederländisch
 
-- **Name** (30/30): `Krypta Chat: Veilige messenger`
+- **Name** (25/30): `Krypta: versleutelde chat`
 - **Untertitel** (28/30): `Geheime chat in rekenmachine`
 - **Keywords** (92/100): `versleuteld,privé,anoniem,kluis,e2e,berichten,privacy,beveiligd,geheim,chatten,versleuteling`
 - **Werbetext** (162/170): `End-to-end versleuteld, zonder telefoonnummer, zonder trackers en zonder advertenties. Desgewenst vermomd als rekenmachine: alleen je geheime code opent je chats.`
@@ -489,9 +487,9 @@ Privacybeleid: https://connexa-gmbh.ch/krypta/datenschutz
 
 #### Portugiesisch (Brasilien)
 
-- **Name** (30/30): `Krypta Chat: Mensageiro seguro`
+- **Name** (26/30): `Krypta: chat criptografado`
 - **Untertitel** (27/30): `Chat secreto na calculadora`
-- **Keywords** (98/100): `criptografado,privado,anônimo,cofre,e2e,mensagens,privacidade,discreto,conversa,senha,criptografia`
+- **Keywords** (95/100): `mensageiro,privado,anônimo,cofre,e2e,mensagens,privacidade,discreto,conversa,senha,criptografia`
 - **Werbetext** (167/170): `Criptografia de ponta a ponta, sem número de telefone, sem rastreadores e sem anúncios. O Krypta pode se disfarçar de calculadora: só seu código secreto abre os chats.`
 - **Neu in dieser Version:**
 
@@ -586,6 +584,18 @@ Während „Warten auf Prüfung“ (Einreichung bleibt bestehen) geändert, EN u
 Name, Untertitel, Werbetext, Beschreibung, Neues, Keywords (Texte oben in Abschnitt 5).
 Nach dem Neuladen geprüft. Weitere Sprachen siehe „Weitere Sprachen“.
 Copyright von „Connexa GmbH / Masciali Technologies“ auf `2026 Connexa GmbH` geändert.
+
+## Neu eingereicht 05.10.2026, 13:35
+
+Einreichung vom 04.10. auf Wunsch des Users abgebrochen, FR, IT, ES (Spanien),
+ES (Mexiko), NL und PT (Brasilien) als Lokalisierungen angelegt (Name, Untertitel,
+Datenschutz-URL, Werbetext, Beschreibung, Neues, Keywords, Support-URL) und
+5.0.0 (114) erneut zur Prüfung übermittelt: Status „Warten auf Prüfung“.
+App-Review-Sperre vorher grün (Quelltext + `Krypta-114.xcarchive`).
+Namen der Form „Krypta Chat: …“ lehnt Apple in den neuen Sprachen als „bereits
+verwendet“ ab, deshalb dort „Krypta: …“. Bei neuen Lokalisierungen nach jedem
+Speichern die Seite neu laden, sonst legt App Store Connect die vorige noch einmal an
+und meldet einen Namenskonflikt.
 
 ## Intern (nicht an Apple)
 
