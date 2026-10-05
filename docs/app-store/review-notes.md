@@ -120,17 +120,24 @@ Fremde Marken wie WhatsApp, Signal, Threema oder Telegram dürfen nicht in
 Keywords oder Beschreibung stehen (Guideline 2.3.7). Es dürfen nur Funktionen
 genannt werden, die in Build 114 wirklich drin sind.
 
+Stand 05.10.2026 (ASO): Name und Untertitel tragen jetzt Suchbegriffe, die
+offengelegte Rechner-Tarnung steht vorn (danach suchten die Nutzer von 2.0.0:
+„Calculator, secret chat …“). Keine Wörter doppelt über Name, Untertitel und
+Keywords, keine Leerzeichen nach Kommas. Bewusst weggelassen: „hidden“/„versteckt“
+(nach der Ablehnung 2.3.1 keine Missverständnisse) und fremde Marken.
+
 ### Deutsch
 
-- **Name** (30): `Krypta Chat`
-- **Untertitel** (30): `Privat chatten, sicher löschen`
-- **Keywords** (100): `messenger,verschlüsselt,privat,sicher,chat,ende-zu-ende,rechner,tarnung,datenschutz,anonym,löschen`
-- **Werbetext** (170): `Ende-zu-Ende-verschlüsselt, ohne Telefonnummer, ohne Tracker. Nachrichten verschwinden vom Server, sobald sie angekommen sind.`
+- **Name** (26/30): `Krypta: Sicherer Messenger`
+- **Untertitel** (24/30): `Geheimer Chat im Rechner`
+- **Keywords** (99/100): `verschlüsselt,privat,anonym,taschenrechner,tresor,e2e,datenschutz,nachrichten,sicher,geheim,tarnung`
+- **Werbetext** (162/170): `Ende-zu-Ende-verschlüsselt, ohne Telefonnummer, ohne Tracker, ohne Werbung. Auf Wunsch als funktionierender Rechner getarnt: Nur dein Geheimcode öffnet die Chats.`
 - **Neu in dieser Version:**
 
 ```text
 Krypta ist jetzt eine komplett neue, native iPhone-App:
 • Gruppenchats, Fotos, Videos, Sprachnachrichten und Dateien, Ende-zu-Ende-verschlüsselt
+• Optionale Rechner-Tarnung mit eigenem Geheimcode und Löschcode
 • Antworten, Reaktionen, Bearbeiten, Suche, Archiv
 • Mitteilungen mit Absender, aber nie mit Inhalt
 • Kontakte und Nachrichten melden und blockieren
@@ -140,13 +147,16 @@ Krypta ist jetzt eine komplett neue, native iPhone-App:
 - **Beschreibung:**
 
 ```text
-Krypta Chat ist ein Messenger für alle, denen Privatsphäre wichtig ist. Jede Nachricht ist Ende-zu-Ende-verschlüsselt: Nur du und dein Gegenüber können sie lesen, nicht der Server und nicht wir.
+Krypta Chat ist ein privater Messenger mit Ende-zu-Ende-Verschlüsselung. Ohne Telefonnummer, ohne E-Mail, ohne Tracker, ohne Werbung. Auf Wunsch öffnet sich Krypta als voll funktionierender Rechner, und erst dein Geheimcode öffnet die Chats.
+
+EIN RECHNER MIT GEHEIMNIS (OPTIONAL)
+Bei der Einrichtung kannst du Krypta als Rechner tarnen, der wirklich rechnet. Dein eigener Geheimcode und dann „=" öffnen deine Chats. Ein separater Löschcode löscht im Ernstfall sofort alles.
 
 KEINE TELEFONNUMMER, KEINE E-MAIL
 Du brauchst kein Konto mit Namen. Krypta erstellt eine anonyme Kennung, Kontakte fügst du per QR-Code oder Kennung hinzu. Fremde können dir nur eine Anfrage schicken, die du annehmen musst.
 
 SPURLOS ZUGESTELLT
-Nachrichten werden vom Server gelöscht, sobald dein Kontakt sie empfangen hat. Löschfristen, „nach dem Lesen löschen", „einmal ansehen" und passwortgeschützte Nachrichten geben dir die Kontrolle darüber, wie lange etwas existiert.
+Jede Nachricht ist Ende-zu-Ende-verschlüsselt: Nur du und dein Gegenüber können sie lesen, nicht der Server und nicht wir. Nachrichten werden vom Server gelöscht, sobald dein Kontakt sie empfangen hat. Löschfristen, „nach dem Lesen löschen", „einmal ansehen" und passwortgeschützte Nachrichten geben dir die Kontrolle darüber, wie lange etwas existiert.
 
 ALLES, WAS EIN MESSENGER KÖNNEN MUSS
 • Einzel- und Gruppenchats
@@ -155,9 +165,8 @@ ALLES, WAS EIN MESSENGER KÖNNEN MUSS
 • Mitteilungen zeigen, wer geschrieben hat, nie, was drinsteht
 
 SCHUTZ FÜR DEIN IPHONE
-• Optional als Rechner getarnt: Erst dein Geheimcode öffnet die Chats
 • Face ID und ein zusätzliches Tresor-Passwort
-• Notfallknopf und Löschcode löschen auf Wunsch sofort alles
+• Der Notfallknopf löscht auf Wunsch sofort alles
 • Automatisches Löschen, wenn du Krypta eine gewählte Zeit nicht öffnest
 • Schutz vor Bildschirmfotos und Aufnahmen
 
@@ -174,33 +183,37 @@ Krypta Chat wird von der Connexa GmbH in der Schweiz entwickelt.
 Datenschutz: https://connexa-gmbh.ch/krypta/datenschutz
 ```
 
-### English
+### English (USA, Primärsprache)
 
-- **Name** (30): `Krypta Chat`
-- **Subtitle** (30): `Private, encrypted messenger`
-- **Keywords** (100): `encrypted,private,secure,chat,end-to-end,calculator,vault,privacy,anonymous,disappearing,messages`
-- **Promotional Text** (170): `End-to-end encrypted, no phone number, no trackers. Messages disappear from the server as soon as they are delivered.`
-- **What's New:**
+- **Name** (29/30): `Krypta Chat: Secure Messenger`
+- **Untertitel** (27/30): `Secret chat in a calculator`
+- **Keywords** (99/100): `encrypted,private,anonymous,vault,e2e,disappearing,message,privacy,discreet,lock,incognito,passcode`
+- **Werbetext** (158/170): `End-to-end encrypted chats with no phone number, no trackers and no ads. Optionally disguised as a working calculator: only your secret code opens your chats.`
+- **Neu in dieser Version:**
 
 ```text
 Krypta is now a completely new, native iPhone app:
 • Group chats, photos, videos, voice messages and files, end-to-end encrypted
+• Optional calculator disguise with your own secret code and erase code
 • Replies, reactions, editing, search, archive
 • Notifications show the sender, never the content
 • Report and block contacts and messages
 • Emergency button and automatic erase
 ```
 
-- **Description:**
+- **Beschreibung:**
 
 ```text
-Krypta Chat is a messenger for everyone who values privacy. Every message is end-to-end encrypted: only you and the person you write to can read it, not the server and not us.
+Krypta Chat is a private messenger with end-to-end encryption. No phone number, no email, no trackers, no ads. If you like, Krypta opens as a fully working calculator, and only your secret code opens your chats.
+
+A CALCULATOR WITH A SECRET (OPTIONAL)
+During setup you can disguise Krypta as a calculator that really calculates. Your own secret code followed by "=" opens your chats. A separate erase code deletes everything instantly if you ever need it.
 
 NO PHONE NUMBER, NO EMAIL
 You don't need an account with your name. Krypta creates an anonymous ID; you add contacts by QR code or ID. Strangers can only send you a request that you have to accept.
 
 DELIVERED WITHOUT A TRACE
-Messages are deleted from the server as soon as your contact has received them. Disappearing messages, delete after reading, view once and password-protected messages let you decide how long something exists.
+Every message is end-to-end encrypted: only you and the person you write to can read it, not the server and not us. Messages are deleted from the server as soon as your contact has received them. Disappearing messages, delete after reading, view once and password-protected messages let you decide how long something exists.
 
 EVERYTHING A MESSENGER NEEDS
 • One-to-one and group chats
@@ -209,9 +222,8 @@ EVERYTHING A MESSENGER NEEDS
 • Notifications show who wrote, never what they wrote
 
 PROTECTION FOR YOUR IPHONE
-• Optional calculator disguise: only your secret code opens your chats
 • Face ID and an additional vault password
-• Emergency button and erase code delete everything instantly if you choose
+• Emergency button deletes everything instantly if you choose
 • Automatic erase if you don't open Krypta for a period you choose
 • Protection against screenshots and screen recordings
 
@@ -226,6 +238,310 @@ Report and block contacts and messages right in the chat. We review every report
 
 Krypta Chat is developed by Connexa GmbH in Switzerland.
 Privacy policy: https://connexa-gmbh.ch/krypta/datenschutz
+```
+
+### Weitere Sprachen (vorbereitet, noch nicht in App Store Connect)
+
+Die App ist komplett in FR, IT, ES, NL und PT übersetzt, die Produktseite bisher nur in EN und DE.
+Neue Lokalisierungen lassen sich nicht anlegen, solange 5.0.0 auf „Warten auf Prüfung“ steht.
+Eintragen entweder nach Rücknahme der Einreichung oder mit der nächsten Version: in App-Informationen
+die Sprache hinzufügen (Name, Untertitel, Datenschutz-URL), in der Version Werbetext, Beschreibung,
+Neues, Keywords und Support-URL `https://connexa-gmbh.ch/support`. Ohne eigene Screenshots zeigt
+Apple die englischen.
+
+#### Französisch (fr-FR)
+
+- **Name** (29/30): `Krypta : Messagerie sécurisée`
+- **Untertitel** (30/30): `Chat secret, mode calculatrice`
+- **Keywords** (100/100): `chiffré,privé,anonyme,confidentiel,coffre,e2e,message,discret,secret,chiffrement,sécurité,vie privée`
+- **Werbetext** (166/170): `Chiffré de bout en bout, sans numéro de téléphone, sans traqueurs ni publicité. En option, Krypta se déguise en calculatrice : seul votre code secret ouvre vos chats.`
+- **Neu in dieser Version:**
+
+```text
+Krypta est désormais une toute nouvelle app iPhone native :
+• Chats de groupe, photos, vidéos, messages vocaux et fichiers, chiffrés de bout en bout
+• Déguisement en calculatrice en option, avec votre code secret et un code d'effacement
+• Réponses, réactions, modification, recherche, archives
+• Les notifications montrent l'expéditeur, jamais le contenu
+• Signaler et bloquer des contacts et des messages
+• Bouton d'urgence et effacement automatique
+```
+
+- **Beschreibung:**
+
+```text
+Krypta Chat est une messagerie privée chiffrée de bout en bout. Sans numéro de téléphone, sans e-mail, sans traqueurs, sans publicité. Si vous le souhaitez, Krypta s'ouvre comme une calculatrice parfaitement fonctionnelle, et seul votre code secret ouvre vos chats.
+
+UNE CALCULATRICE QUI CACHE UN SECRET (EN OPTION)
+Lors de la configuration, vous pouvez déguiser Krypta en calculatrice qui calcule vraiment. Votre propre code secret suivi de « = » ouvre vos chats. Un code d'effacement distinct supprime tout immédiatement en cas de besoin.
+
+NI NUMÉRO DE TÉLÉPHONE, NI E-MAIL
+Pas besoin de compte à votre nom. Krypta crée un identifiant anonyme ; vous ajoutez vos contacts par code QR ou par identifiant. Les inconnus peuvent seulement vous envoyer une demande, que vous devez accepter.
+
+LIVRÉ SANS LAISSER DE TRACE
+Chaque message est chiffré de bout en bout : seuls vous et votre interlocuteur pouvez le lire, ni le serveur ni nous. Les messages sont supprimés du serveur dès que votre contact les a reçus. Messages éphémères, suppression après lecture, affichage unique et messages protégés par mot de passe : vous décidez combien de temps un message existe.
+
+TOUT CE QU'UNE MESSAGERIE DOIT SAVOIR FAIRE
+• Chats individuels et de groupe
+• Photos, vidéos, messages vocaux et fichiers, chiffrés
+• Réponses, réactions, modification, recherche, sourdine, épingler, archives
+• Les notifications indiquent qui a écrit, jamais ce qui a été écrit
+
+PROTECTION POUR VOTRE IPHONE
+• Face ID et un mot de passe de coffre supplémentaire
+• Le bouton d'urgence efface tout immédiatement si vous le souhaitez
+• Effacement automatique si vous n'ouvrez pas Krypta pendant une durée choisie
+• Protection contre les captures et les enregistrements d'écran
+
+UNE SÉCURITÉ VÉRIFIABLE
+X3DH et Double Ratchet, XChaCha20-Poly1305, Argon2id. Les numéros de sécurité et la transparence des clés montrent si quelqu'un s'est interposé entre vous.
+
+NI TRAQUEURS, NI PUBLICITÉ
+Krypta ne contient aucun outil d'analyse et aucune publicité.
+
+EN SÉCURITÉ ENSEMBLE
+Signalez et bloquez des contacts et des messages directement dans le chat. Nous examinons chaque signalement.
+
+Krypta Chat est développée par Connexa GmbH en Suisse.
+Politique de confidentialité : https://connexa-gmbh.ch/krypta/datenschutz
+```
+
+#### Italienisch
+
+- **Name** (29/30): `Krypta Chat: Messenger sicuro`
+- **Untertitel** (28/30): `Chat segreta in calcolatrice`
+- **Keywords** (92/100): `crittografato,privato,anonimo,cassaforte,e2e,messaggi,privacy,segreto,crittografia,sicurezza`
+- **Werbetext** (165/170): `Crittografia end-to-end, senza numero di telefono, senza tracker né pubblicità. Se vuoi, Krypta si traveste da calcolatrice: solo il tuo codice segreto apre le chat.`
+- **Neu in dieser Version:**
+
+```text
+Krypta è ora un'app per iPhone completamente nuova e nativa:
+• Chat di gruppo, foto, video, messaggi vocali e file, con crittografia end-to-end
+• Travestimento da calcolatrice facoltativo, con il tuo codice segreto e un codice di cancellazione
+• Risposte, reazioni, modifica, ricerca, archivio
+• Le notifiche mostrano il mittente, mai il contenuto
+• Segnala e blocca contatti e messaggi
+• Pulsante di emergenza e cancellazione automatica
+```
+
+- **Beschreibung:**
+
+```text
+Krypta Chat è un messenger privato con crittografia end-to-end. Senza numero di telefono, senza e-mail, senza tracker, senza pubblicità. Se vuoi, Krypta si apre come una calcolatrice perfettamente funzionante e solo il tuo codice segreto apre le tue chat.
+
+UNA CALCOLATRICE CON UN SEGRETO (FACOLTATIVO)
+Durante la configurazione puoi travestire Krypta da calcolatrice che calcola davvero. Il tuo codice segreto seguito da "=" apre le chat. Un codice di cancellazione separato elimina subito tutto, se mai ne avessi bisogno.
+
+NESSUN NUMERO DI TELEFONO, NESSUNA E-MAIL
+Non ti serve un account con il tuo nome. Krypta crea un ID anonimo; aggiungi i contatti tramite codice QR o ID. Gli sconosciuti possono solo inviarti una richiesta, che devi accettare.
+
+CONSEGNATO SENZA LASCIARE TRACCE
+Ogni messaggio è crittografato end-to-end: solo tu e il tuo interlocutore potete leggerlo, non il server e non noi. I messaggi vengono eliminati dal server non appena il tuo contatto li ha ricevuti. Messaggi a tempo, eliminazione dopo la lettura, visualizzazione singola e messaggi protetti da password: decidi tu quanto a lungo esiste qualcosa.
+
+TUTTO CIÒ CHE SERVE A UN MESSENGER
+• Chat singole e di gruppo
+• Foto, video, messaggi vocali e file, crittografati
+• Risposte, reazioni, modifica, ricerca, silenzia, fissa in alto, archivio
+• Le notifiche mostrano chi ha scritto, mai cosa ha scritto
+
+PROTEZIONE PER IL TUO IPHONE
+• Face ID e una password aggiuntiva per la cassaforte
+• Il pulsante di emergenza elimina subito tutto, se lo desideri
+• Cancellazione automatica se non apri Krypta per un periodo da te scelto
+• Protezione da screenshot e registrazioni dello schermo
+
+SICUREZZA VERIFICABILE
+X3DH e Double Ratchet, XChaCha20-Poly1305, Argon2id. I numeri di sicurezza e la key transparency mostrano se qualcuno si è inserito tra voi.
+
+NESSUN TRACKER, NESSUNA PUBBLICITÀ
+Krypta non contiene strumenti di analisi né pubblicità.
+
+SICURI INSIEME
+Segnala e blocca contatti e messaggi direttamente nella chat. Esaminiamo ogni segnalazione.
+
+Krypta Chat è sviluppato da Connexa GmbH in Svizzera.
+Informativa sulla privacy: https://connexa-gmbh.ch/krypta/datenschutz
+```
+
+#### Spanisch (Spanien)
+
+- **Name** (30/30): `Krypta Chat: Mensajería segura`
+- **Untertitel** (27/30): `Chat secreto en calculadora`
+- **Keywords** (98/100): `cifrado,encriptado,privado,anónimo,bóveda,e2e,mensajes,privacidad,discreto,seguro,mensajero,código`
+- **Werbetext** (165/170): `Cifrado de extremo a extremo, sin número de teléfono, sin rastreadores ni publicidad. Krypta puede disfrazarse de calculadora: solo tu código secreto abre tus chats.`
+- **Neu in dieser Version:**
+
+```text
+Krypta es ahora una app para iPhone completamente nueva y nativa:
+• Chats de grupo, fotos, vídeos, mensajes de voz y archivos, con cifrado de extremo a extremo
+• Disfraz de calculadora opcional, con tu propio código secreto y un código de borrado
+• Respuestas, reacciones, edición, búsqueda, archivo
+• Las notificaciones muestran el remitente, nunca el contenido
+• Denunciar y bloquear contactos y mensajes
+• Botón de emergencia y borrado automático
+```
+
+- **Beschreibung:**
+
+```text
+Krypta Chat es una app de mensajería privada con cifrado de extremo a extremo. Sin número de teléfono, sin correo electrónico, sin rastreadores, sin publicidad. Si quieres, Krypta se abre como una calculadora totalmente funcional y solo tu código secreto abre tus chats.
+
+UNA CALCULADORA CON UN SECRETO (OPCIONAL)
+Durante la configuración puedes disfrazar Krypta de calculadora que calcula de verdad. Tu propio código secreto seguido de "=" abre tus chats. Un código de borrado aparte lo elimina todo al instante si alguna vez lo necesitas.
+
+SIN NÚMERO DE TELÉFONO, SIN CORREO
+No necesitas una cuenta con tu nombre. Krypta crea un ID anónimo; añades contactos mediante código QR o ID. Los desconocidos solo pueden enviarte una solicitud que tienes que aceptar.
+
+ENTREGADO SIN DEJAR RASTRO
+Cada mensaje está cifrado de extremo a extremo: solo tú y la persona a la que escribes podéis leerlo, ni el servidor ni nosotros. Los mensajes se eliminan del servidor en cuanto tu contacto los ha recibido. Mensajes temporales, borrar tras leer, ver una vez y mensajes protegidos con contraseña te permiten decidir cuánto tiempo existe algo.
+
+TODO LO QUE NECESITA UNA APP DE MENSAJERÍA
+• Chats individuales y de grupo
+• Fotos, vídeos, mensajes de voz y archivos, cifrados
+• Respuestas, reacciones, edición, búsqueda, silenciar, fijar, archivo
+• Las notificaciones muestran quién escribió, nunca qué escribió
+
+PROTECCIÓN PARA TU IPHONE
+• Face ID y una contraseña adicional para la bóveda
+• El botón de emergencia lo borra todo al instante si así lo decides
+• Borrado automático si no abres Krypta durante el tiempo que elijas
+• Protección contra capturas y grabaciones de pantalla
+
+SEGURIDAD VERIFICABLE
+X3DH y Double Ratchet, XChaCha20-Poly1305, Argon2id. Los números de seguridad y la transparencia de claves muestran si alguien se ha interpuesto entre vosotros.
+
+SIN RASTREADORES, SIN PUBLICIDAD
+Krypta no contiene herramientas de análisis ni publicidad.
+
+SEGUROS JUNTOS
+Denuncia y bloquea contactos y mensajes directamente en el chat. Revisamos cada denuncia.
+
+Krypta Chat está desarrollada por Connexa GmbH en Suiza.
+Política de privacidad: https://connexa-gmbh.ch/krypta/datenschutz
+```
+
+#### Spanisch (Mexiko), wird auch im US-Store durchsucht
+
+Wie Spanien, aber „videos“, „agregas“, „pueden“, „entre ustedes“.
+
+- **Name** (30/30): `Krypta Chat: Mensajería segura`
+- **Untertitel** (27/30): `Chat secreto en calculadora`
+- **Keywords** (98/100): `cifrado,encriptado,privado,anónimo,bóveda,e2e,mensajes,privacidad,discreto,seguro,mensajero,código`
+- **Werbetext** (165/170): `Cifrado de extremo a extremo, sin número de teléfono, sin rastreadores ni publicidad. Krypta puede disfrazarse de calculadora: solo tu código secreto abre tus chats.`
+- **Neu in dieser Version** und **Beschreibung:** wie Spanien mit den genannten Änderungen.
+
+#### Niederländisch
+
+- **Name** (30/30): `Krypta Chat: Veilige messenger`
+- **Untertitel** (28/30): `Geheime chat in rekenmachine`
+- **Keywords** (92/100): `versleuteld,privé,anoniem,kluis,e2e,berichten,privacy,beveiligd,geheim,chatten,versleuteling`
+- **Werbetext** (162/170): `End-to-end versleuteld, zonder telefoonnummer, zonder trackers en zonder advertenties. Desgewenst vermomd als rekenmachine: alleen je geheime code opent je chats.`
+- **Neu in dieser Version:**
+
+```text
+Krypta is nu een volledig nieuwe, native iPhone-app:
+• Groepschats, foto's, video's, spraakberichten en bestanden, end-to-end versleuteld
+• Optionele rekenmachine-vermomming met je eigen geheime code en wiscode
+• Antwoorden, reacties, bewerken, zoeken, archief
+• Meldingen tonen de afzender, nooit de inhoud
+• Contacten en berichten melden en blokkeren
+• Noodknop en automatisch wissen
+```
+
+- **Beschreibung:**
+
+```text
+Krypta Chat is een privé-messenger met end-to-end versleuteling. Zonder telefoonnummer, zonder e-mail, zonder trackers, zonder advertenties. Als je wilt, opent Krypta als een volledig werkende rekenmachine en opent alleen je geheime code je chats.
+
+EEN REKENMACHINE MET EEN GEHEIM (OPTIONEEL)
+Tijdens het instellen kun je Krypta vermommen als rekenmachine die echt rekent. Je eigen geheime code gevolgd door "=" opent je chats. Een aparte wiscode verwijdert alles direct als dat ooit nodig is.
+
+GEEN TELEFOONNUMMER, GEEN E-MAIL
+Je hebt geen account op je naam nodig. Krypta maakt een anonieme ID aan; contacten voeg je toe via QR-code of ID. Onbekenden kunnen je alleen een verzoek sturen dat je moet accepteren.
+
+SPOORLOOS BEZORGD
+Elk bericht is end-to-end versleuteld: alleen jij en degene aan wie je schrijft kunnen het lezen, niet de server en niet wij. Berichten worden van de server verwijderd zodra je contact ze heeft ontvangen. Verdwijnende berichten, wissen na lezen, één keer bekijken en met wachtwoord beveiligde berichten laten je bepalen hoe lang iets bestaat.
+
+ALLES WAT EEN MESSENGER MOET KUNNEN
+• Een-op-een- en groepschats
+• Foto's, video's, spraakberichten en bestanden, versleuteld
+• Antwoorden, reacties, bewerken, zoeken, dempen, vastzetten, archief
+• Meldingen tonen wie er schreef, nooit wat er staat
+
+BESCHERMING VOOR JE IPHONE
+• Face ID en een extra kluiswachtwoord
+• De noodknop wist desgewenst direct alles
+• Automatisch wissen als je Krypta een gekozen periode niet opent
+• Bescherming tegen schermafbeeldingen en schermopnames
+
+CONTROLEERBARE VEILIGHEID
+X3DH en Double Ratchet, XChaCha20-Poly1305, Argon2id. Veiligheidsnummers en key transparency laten zien of iemand zich tussen jullie heeft geplaatst.
+
+GEEN TRACKERS, GEEN ADVERTENTIES
+Krypta bevat geen analysetools en geen advertenties.
+
+SAMEN VEILIG
+Meld en blokkeer contacten en berichten direct in de chat. We bekijken elke melding.
+
+Krypta Chat wordt ontwikkeld door Connexa GmbH in Zwitserland.
+Privacybeleid: https://connexa-gmbh.ch/krypta/datenschutz
+```
+
+#### Portugiesisch (Brasilien)
+
+- **Name** (30/30): `Krypta Chat: Mensageiro seguro`
+- **Untertitel** (27/30): `Chat secreto na calculadora`
+- **Keywords** (98/100): `criptografado,privado,anônimo,cofre,e2e,mensagens,privacidade,discreto,conversa,senha,criptografia`
+- **Werbetext** (167/170): `Criptografia de ponta a ponta, sem número de telefone, sem rastreadores e sem anúncios. O Krypta pode se disfarçar de calculadora: só seu código secreto abre os chats.`
+- **Neu in dieser Version:**
+
+```text
+O Krypta agora é um app para iPhone totalmente novo e nativo:
+• Chats em grupo, fotos, vídeos, mensagens de voz e arquivos, com criptografia de ponta a ponta
+• Disfarce de calculadora opcional, com seu próprio código secreto e um código de apagamento
+• Respostas, reações, edição, busca, arquivo
+• As notificações mostram o remetente, nunca o conteúdo
+• Denunciar e bloquear contatos e mensagens
+• Botão de emergência e apagamento automático
+```
+
+- **Beschreibung:**
+
+```text
+O Krypta Chat é um mensageiro privado com criptografia de ponta a ponta. Sem número de telefone, sem e-mail, sem rastreadores, sem anúncios. Se quiser, o Krypta abre como uma calculadora totalmente funcional, e só o seu código secreto abre seus chats.
+
+UMA CALCULADORA COM UM SEGREDO (OPCIONAL)
+Durante a configuração, você pode disfarçar o Krypta de calculadora que calcula de verdade. Seu próprio código secreto seguido de "=" abre seus chats. Um código de apagamento separado apaga tudo na hora, se você precisar.
+
+SEM NÚMERO DE TELEFONE, SEM E-MAIL
+Você não precisa de uma conta com seu nome. O Krypta cria um ID anônimo; você adiciona contatos por código QR ou ID. Desconhecidos só podem enviar uma solicitação, que você precisa aceitar.
+
+ENTREGUE SEM DEIXAR RASTROS
+Cada mensagem tem criptografia de ponta a ponta: só você e a pessoa com quem conversa podem lê-la, nem o servidor nem nós. As mensagens são apagadas do servidor assim que seu contato as recebe. Mensagens temporárias, apagar após a leitura, visualização única e mensagens protegidas por senha deixam você decidir por quanto tempo algo existe.
+
+TUDO O QUE UM MENSAGEIRO PRECISA
+• Chats individuais e em grupo
+• Fotos, vídeos, mensagens de voz e arquivos, criptografados
+• Respostas, reações, edição, busca, silenciar, fixar, arquivo
+• As notificações mostram quem escreveu, nunca o que escreveu
+
+PROTEÇÃO PARA O SEU IPHONE
+• Face ID e uma senha adicional para o cofre
+• O botão de emergência apaga tudo na hora, se você quiser
+• Apagamento automático se você não abrir o Krypta por um período que escolher
+• Proteção contra capturas e gravações de tela
+
+SEGURANÇA VERIFICÁVEL
+X3DH e Double Ratchet, XChaCha20-Poly1305, Argon2id. Números de segurança e transparência de chaves mostram se alguém se colocou entre vocês.
+
+SEM RASTREADORES, SEM ANÚNCIOS
+O Krypta não contém ferramentas de análise nem anúncios.
+
+SEGUROS JUNTOS
+Denuncie e bloqueie contatos e mensagens direto no chat. Analisamos cada denúncia.
+
+O Krypta Chat é desenvolvido pela Connexa GmbH na Suíça.
+Política de privacidade: https://connexa-gmbh.ch/krypta/datenschutz
 ```
 
 ### Screenshots
@@ -263,6 +579,12 @@ Von Claude in App Store Connect erledigt:
 - Telefon für die Prüfer: `+41 76 412 99 59` (war `+410764129959`).
 - Verfügbarkeit: China (Festland) und Frankreich entfernt.
 - Antwort an Apple gesendet, **erneut zur Prüfung übermittelt**: Status „Warten auf Prüfung".
+
+## Nachtrag 05.10.2026, 11:45
+
+Während „Warten auf Prüfung“ (Einreichung bleibt bestehen) geändert, EN und DE:
+Name, Untertitel, Werbetext, Beschreibung, Neues, Keywords (Texte oben in Abschnitt 5).
+Nach dem Neuladen geprüft. Weitere Sprachen siehe „Weitere Sprachen“.
 
 ## Intern (nicht an Apple)
 
