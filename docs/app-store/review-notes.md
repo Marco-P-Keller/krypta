@@ -1,4 +1,4 @@
-# App Review: alles für App Store Connect (5.0.0 (114), ohne Wallet)
+# App Review: alles für App Store Connect (5.0.0 (115), ohne Wallet)
 
 Diese Datei ist die **verbindliche Liste aller Funktionen**, die Apple kennen
 muss (Guideline 2.3.1), und die Quelle für alle Angaben in App Store Connect.
@@ -38,6 +38,7 @@ PRIVACY FEATURES (all optional, explained in the app)
 - Emergency button inside the app (not on the calculator): press and hold 0.6 s to erase everything; a short tap only shows a hint.
 - Optional auto-erase if not unlocked for a chosen number of days (off by default).
 - "Erase Everything" in Settings deletes the account (Guideline 5.1.1(v)).
+- Deleting the app from the device also erases the account: after a reinstall the app starts with setup again.
 The home-screen name is "Krypta Chat"; the app does not hide its identity.
 
 HOW TO REVIEW

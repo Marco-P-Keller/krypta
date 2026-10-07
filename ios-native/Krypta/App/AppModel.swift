@@ -109,6 +109,14 @@ final class AppModel {
         #if DEBUG
         DemoMode.seedFlutterStoreIfRequested()
         #endif
+        // Krypta wurde gelöscht und neu geladen, im Schlüsselbund liegt aber
+        // noch das alte Konto: räumen wie nach der Notfall-Löschung, dann
+        // beginnt die Einrichtung neu (FreshInstall.swift).
+        if FreshInstall.foundLeftovers() {
+            phase = .wiping
+            Task { await finishWipe(engine: nil, uid: EmergencyWipe.pendingUserId) }
+            return
+        }
         // Erster Start nach dem Update von der Flutter-App: deren Daten
         // übernehmen, bevor irgendetwas anderes passiert.
         if FlutterMigration.isPending {
@@ -350,6 +358,7 @@ final class AppModel {
         // diesem Gerät vergessen, die nächste Einrichtung bekommt ein neues.
         try? Auth.auth().signOut()
         Keychain.wipe()
+        FlutterMigration.removeFlutterData()
         FileVault.destroy()
         await PushService.shared.wipe()
         EmergencyWipe.clear()

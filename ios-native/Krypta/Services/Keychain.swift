@@ -75,6 +75,16 @@ enum Keychain {
         SecItemDelete(base(key) as CFDictionary)
     }
 
+    /// Ob überhaupt etwas von Krypta im Schlüsselbund liegt.
+    static var hasEntries: Bool {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecMatchLimit as String: kSecMatchLimitOne,
+        ]
+        return SecItemCopyMatching(query as CFDictionary, nil) == errSecSuccess
+    }
+
     /// Alles, was Krypta je in den Schlüsselbund gelegt hat.
     static func wipe() {
         SecItemDelete([kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service] as CFDictionary)

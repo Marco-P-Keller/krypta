@@ -28,6 +28,14 @@ enum FlutterMigration {
         Keychain.string(.userId) == nil && readSecret("krypta_id_priv") != nil
     }
 
+    /// Der Datenordner der Flutter-App: Es ist ein Update, keine Neuinstallation.
+    static var hasStore: Bool {
+        storeDirectory.map { FileManager.default.fileExists(atPath: $0.path) } ?? false
+    }
+
+    /// Irgendetwas von der Flutter-App im Schlüsselbund.
+    static var hasLeftovers: Bool { !readAllSecrets().isEmpty }
+
     static func run() {
         let secrets = readAllSecrets()
         // Ohne Datenordner ist das kein Update, sondern ein Rest im
@@ -140,7 +148,9 @@ enum FlutterMigration {
         return out
     }
 
-    private static func removeFlutterData() {
+    /// Schlüsselbund, Enklavenschlüssel und Dateien der Flutter-App. Auch für
+    /// Notfall-Löschung und Neuinstallation (AppModel.finishWipe).
+    static func removeFlutterData() {
         SecItemDelete([kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service] as CFDictionary)
         SecItemDelete([kSecClass as String: kSecClassKey, kSecAttrApplicationTag as String: enclaveTag] as CFDictionary)
         if let dir = storeDirectory { try? FileManager.default.removeItem(at: dir) }

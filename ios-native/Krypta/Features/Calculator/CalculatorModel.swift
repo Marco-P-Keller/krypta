@@ -64,7 +64,7 @@ final class CalculatorModel {
     /// die Codes, so wie früher die Ziffern in der Anzeige.
     var codeDigits: String {
         if !entry.isEmpty { return entry.filter(\.isNumber) }
-        if case .number(let n)? = tokens.last { return render(n).filter(\.isNumber) }
+        if case .number(let n)? = tokens.last { return (n.raw ?? render(n)).filter(\.isNumber) }
         return ""
     }
 
@@ -77,11 +77,11 @@ final class CalculatorModel {
     func digit(_ d: Int) {
         startOverIfNeeded()
         guard !endsWithPercent, entry.filter(\.isNumber).count < Self.maxDigits else { return }
-        switch entry {
-        case "0": entry = "\(d)"
-        case "-0": entry = "-\(d)"
-        default: entry += "\(d)"
-        }
+        // Führende Nullen bleiben in `entry` stehen. Die Anzeige zeigt "0123"
+        // wie iOS als "123", aber ein Geheimcode 0123 muss als 0123 ankommen.
+        // Bis 5.0.0 (114) wurde die Null ersetzt, und wer einen Code mit 0
+        // vorne gewählt hatte, kam nicht mehr in die Chats.
+        entry += "\(d)"
     }
 
     func decimalPoint() {

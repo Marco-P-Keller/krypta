@@ -106,8 +106,9 @@ final class TourUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Chats"].waitForExistence(timeout: 15))
         shot("11-unlocked")
 
-        // Geheimcode ändern: danach öffnet nur noch der neue.
-        let newCode = "975310"
+        // Geheimcode ändern: danach öffnet nur noch der neue. Er beginnt mit
+        // 0 — bis Build 114 verschluckte der Rechner die führende Null.
+        let newCode = "097531"
         app.buttons["Einstellungen"].tap()
         let change = app.buttons["Geheimcode ändern"]
         XCTAssertTrue(app.navigationBars["Einstellungen"].waitForExistence(timeout: 5))
