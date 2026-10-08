@@ -612,3 +612,19 @@ und meldet einen Namenskonflikt.
       → Authentication → Nutzer mit der gemeldeten Kennung → „Konto deaktivieren".
 - [x] Build 114, Notes, App-Datenschutz, Felder, Texte, Screenshots, Antwort, Einreichung.
 - [ ] Builds 110, 111, 112 in TestFlight ablaufen lassen („Expire Build").
+
+## Nachtrag 08.10.2026, 15:50: 5.0.0 (115) eingereicht
+
+- Build 115: Codes mit führender 0 im Rechner, Neuinstallation beginnt mit der
+  Einrichtung (Commit cf514ab). Guard für Quelltext und Archiv grün.
+- Notes in App Store Connect um die Zeile „Deleting the app from the device also
+  erases the account …“ ergänzt (= Abschnitt 1).
+- **Exportkonformität 115:** „Standardmäßige Verschlüsselungsalgorithmen statt oder
+  zusätzlich zu der im Betriebssystem“, Frankreich: Nein. Grund: KryptaCore bringt
+  libsodium mit (XChaCha20-Poly1305, Argon2id). Bei 114 stand noch „keinen der
+  genannten“ (`usesNonExemptEncryption = false`), das passte nicht zum Build.
+  Für künftige Builds `ITSAppUsesNonExemptEncryption` passend in die Info.plist
+  aufnehmen, dann entfällt die Frage.
+- Build 114 aus der Version entfernt, 115 gewählt, zur Prüfung übermittelt
+  (Status „Bereit zur Prüfung“ / „Warten auf Prüfung“).
+- Trinkgeld (StoreKit) kommt erst mit 5.0.1, nach Freigabe von 5.0.0.
