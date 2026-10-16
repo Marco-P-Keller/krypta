@@ -1,4 +1,4 @@
-# App Review: alles für App Store Connect (5.0.0 (115), ohne Wallet)
+# App Review: alles für App Store Connect (5.0.0 (116), ohne Wallet)
 
 Diese Datei ist die **verbindliche Liste aller Funktionen**, die Apple kennen
 muss (Guideline 2.3.1), und die Quelle für alle Angaben in App Store Connect.
@@ -14,7 +14,7 @@ App Store Connect → App → 5.0.0 → App Review Information → Notes.
 Etwa 2.800 Zeichen, die Grenze liegt bei 4.000.
 
 ```text
-Krypta Chat is an end-to-end encrypted messenger (X3DH + Double Ratchet) by Connexa GmbH, Switzerland. It contains no cryptocurrency, wallet or payment functionality; the wallet found in build 112 has been removed completely from code and binary.
+Krypta Chat is an end-to-end encrypted messenger (X3DH + Double Ratchet) by Connexa GmbH, Switzerland. It contains no cryptocurrency, wallet or payment functionality; the wallet found in build 112 has been removed completely from code and binary, and the TestFlight builds that contained it (111 and 112) have been expired.
 
 COMPLETE FEATURE LIST
 - 1:1 and group chats, end-to-end encrypted. Contacts are added by QR code or user ID; strangers can only send a contact request, which must be accepted before any message is shown.
@@ -70,6 +70,25 @@ Build 114 also adds reporting of users and messages (Guideline 1.2), a support c
 The Notes for Review now describe every feature of the app with step-by-step instructions, including the optional calculator disguise and the optional data-erasing safety features.
 
 We apologize for the oversight and are resubmitting build 114.
+
+Best regards
+Marco Keller
+Connexa GmbH
+```
+
+Zweite Antwort, gesendet am 16.10.2026 mit 5.0.0 (116), nach der erneuten
+Ablehnung von 115 (2.3.1(a), Prüfung vom 16.10.2026):
+
+```text
+Hello App Review team,
+
+thank you for the follow-up. We investigated again and found two things on our side that may explain your finding:
+
+1. An old TestFlight build from before the removal, 5.0.0 (111), was still available to an external TestFlight group via a public link. We have disabled the public link and expired both builds that contained the wallet, 5.0.0 (111) and 5.0.0 (112). No build with wallet functionality is available anywhere anymore.
+
+2. Build 115 still contained eleven unused localized labels left over from the removed wallet screens (e.g. "Words", "Recipient", "Network"). They were not reachable in the app; we have removed them in build 116. Build 116 contains no cryptocurrency, wallet or payment code, strings, assets or network connections. Our automated release check scans source and binary.
+
+All features of the app are listed in the Notes for Review. If you still see wallet functionality in build 116, please tell us the screen or steps where it appears, and we will remove it immediately.
 
 Best regards
 Marco Keller
@@ -611,7 +630,7 @@ und meldet einen Namenskonflikt.
       hours". Ein gemeldetes Konto sperren: Firebase-Konsole → Projekt `kryptaecc`
       → Authentication → Nutzer mit der gemeldeten Kennung → „Konto deaktivieren".
 - [x] Build 114, Notes, App-Datenschutz, Felder, Texte, Screenshots, Antwort, Einreichung.
-- [ ] Builds 110, 111, 112 in TestFlight ablaufen lassen („Expire Build").
+- [x] Builds 111 und 112 in TestFlight ungültig gemacht (16.10.2026); 110 wurde nie hochgeladen.
 
 ## Nachtrag 08.10.2026, 15:50: 5.0.0 (115) eingereicht
 
@@ -628,3 +647,20 @@ und meldet einen Namenskonflikt.
 - Build 114 aus der Version entfernt, 115 gewählt, zur Prüfung übermittelt
   (Status „Bereit zur Prüfung“ / „Warten auf Prüfung“).
 - Trinkgeld (StoreKit) kommt erst mit 5.0.1, nach Freigabe von 5.0.0.
+
+## Nachtrag 16.10.2026: 115 erneut abgelehnt, 5.0.0 (116)
+
+Apple hat 115 am 16.10.2026 wieder nach 2.3.1(a) abgelehnt („cryptocurrency
+wallet functionality“, Extended Review, Warnung vor Entfernung aus dem Developer
+Program). Der Guard war für 115 grün. Gefunden:
+
+- **TestFlight:** Die externe Gruppe „Krypta Test Version 001“ verteilte über
+  einen öffentlichen Link noch Build **111 mit Wallet** (ein anonymer Tester
+  hatte ihn installiert); 112 war intern noch aktiv. Öffentlicher Link
+  deaktiviert, 111 und 112 ungültig gemacht. Die externe Gruppe hat jetzt keinen
+  Build; neue Builds dort nur nach Beta-Review und ohne öffentlichen Link.
+- **Binary:** 11 ungenutzte Übersetzungen aus den Wallet-Commits (8285c6b,
+  7e44fc6) lagen in 7 Sprachen noch im Bundle: „Bestätigt“, „Empfangen“,
+  „Empfänger“, „Netz“, „Offen“, „Prüfen“, „Schutz“, „Teilen“, „Wörter“, „Zeit“,
+  „Übernommen“. Entfernt in Build 116.
+- Store-Texte, Screenshots, Website und Assets enthielten nichts davon.
