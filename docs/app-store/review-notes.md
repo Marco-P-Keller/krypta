@@ -11,10 +11,16 @@ danach werden die Texte in App Store Connect neu eingefügt (siehe `CLAUDE.md`,
 ## 1. Notes for Review
 
 App Store Connect → App → 5.0.0 → App Review Information → Notes.
-Etwa 2.800 Zeichen, die Grenze liegt bei 4.000.
+3.907 Zeichen, die Grenze liegt bei 4.000.
 
 ```text
-Krypta Chat is an end-to-end encrypted messenger (X3DH + Double Ratchet) by Connexa GmbH, Switzerland. It contains no cryptocurrency, wallet or payment functionality; the wallet found in build 112 has been removed completely from code and binary, and the TestFlight builds that contained it (111 and 112) have been expired.
+Krypta Chat is an end-to-end encrypted messenger (X3DH + Double Ratchet) by Connexa GmbH, Switzerland. It contains no cryptocurrency, wallet or payment functionality; the wallet found in build 112 has been removed completely from code and binary.
+
+CHANGES SINCE THE REVIEW OF BUILD 115 (Guideline 2.3.1(a))
+We investigated again and found two things on our side that may explain your finding:
+1. An old TestFlight build from before the removal, 5.0.0 (111), was still available to an external TestFlight group via a public link. We have disabled the public link and expired both builds that contained the wallet, 5.0.0 (111) and 5.0.0 (112). No build with wallet functionality is available anywhere anymore.
+2. Build 115 still contained eleven unused localized labels left over from the removed wallet screens (e.g. "Words", "Recipient", "Network"). They were not reachable in the app; we have removed them in build 116. Build 116 contains no cryptocurrency, wallet or payment code, strings, assets or network connections. Our automated release check scans source and binary.
+If you still see wallet functionality in build 116, please tell us the screen or steps where it appears, and we will remove it immediately.
 
 COMPLETE FEATURE LIST
 - 1:1 and group chats, end-to-end encrypted. Contacts are added by QR code or user ID; strangers can only send a contact request, which must be accepted before any message is shown.
@@ -76,8 +82,10 @@ Marco Keller
 Connexa GmbH
 ```
 
-Zweite Antwort, gesendet am 16.10.2026 mit 5.0.0 (116), nach der erneuten
-Ablehnung von 115 (2.3.1(a), Prüfung vom 16.10.2026):
+Zweite Antwort zur Ablehnung von 115 (2.3.1(a), Prüfung vom 16.10.2026), vom User
+freigegeben. Die Übermittlung von 115 war schon „Entfernt“ (ohne Antworten-Knopf),
+deshalb steht der Inhalt als „CHANGES SINCE THE REVIEW OF BUILD 115“ oben in den
+Notes (Abschnitt 1). Ursprünglicher Wortlaut:
 
 ```text
 Hello App Review team,
@@ -664,3 +672,9 @@ Program). Der Guard war für 115 grün. Gefunden:
   „Empfänger“, „Netz“, „Offen“, „Prüfen“, „Schutz“, „Teilen“, „Wörter“, „Zeit“,
   „Übernommen“. Entfernt in Build 116.
 - Store-Texte, Screenshots, Website und Assets enthielten nichts davon.
+- 16.10.2026, 18:52: Build 116 verarbeitet, Exportkonformität wie 115 (Standard-
+  Algorithmen, Frankreich: Nein), 115 aus der Version entfernt, 116 gewählt,
+  Notes mit „CHANGES SINCE THE REVIEW OF BUILD 115“ gespeichert und **zur
+  Prüfung übermittelt** (Status „Warten auf Prüfung“). Guard vorher grün.
+- Offen: Copyright in App Store Connect steht wieder auf „2026 Connexa GmbH /
+  Masciali Technologies“ (Abschnitt 4 sagt `2026 Connexa GmbH`); nicht geändert.
