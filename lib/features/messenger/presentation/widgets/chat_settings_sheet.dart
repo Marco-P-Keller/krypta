@@ -63,535 +63,589 @@ class _ChatSettingsSheetState extends State<ChatSettingsSheet> {
     final l10n = AppLocalizations.of(context)!;
     final colors = AppColors.avatarGradientFor(chat.recipientName);
 
-    return Padding(
-      padding: EdgeInsets.only(
-        left: 24,
-        right: 24,
-        top: 8,
-        bottom: MediaQuery.of(context).padding.bottom + 24,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const SizedBox(height: 12),
+    // Scrollbar: auf kleinen Bildschirmen (z. B. 1080×1920) war „Chat leeren“
+    // sonst abgeschnitten und nicht erreichbar.
+    return SingleChildScrollView(
+      child: Padding(
+        padding: EdgeInsets.only(
+          left: 24,
+          right: 24,
+          top: 8,
+          bottom: MediaQuery.of(context).padding.bottom + 24,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 12),
 
-          Row(
-            children: [
-              Container(
-                width: 52,
-                height: 52,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: colors,
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
+            Row(
+              children: [
+                Container(
+                  width: 52,
+                  height: 52,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: colors,
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.circular(17),
+                    boxShadow: [
+                      BoxShadow(
+                        color: colors[0].withValues(alpha: 0.25),
+                        blurRadius: 10,
+                        offset: const Offset(0, 3),
+                      ),
+                    ],
                   ),
-                  borderRadius: BorderRadius.circular(17),
-                  boxShadow: [
-                    BoxShadow(
-                      color: colors[0].withValues(alpha: 0.25),
-                      blurRadius: 10,
-                      offset: const Offset(0, 3),
-                    ),
-                  ],
-                ),
-                child: Center(
-                  child: Text(
-                    chat.recipientName.isNotEmpty
-                        ? chat.recipientName[0].toUpperCase()
-                        : '?',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w700,
+                  child: Center(
+                    child: Text(
+                      chat.recipientName.isNotEmpty
+                          ? chat.recipientName[0].toUpperCase()
+                          : '?',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      chat.recipientName,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: -0.3,
-                          ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      chat.recipientId.length > 16
-                          ? '${chat.recipientId.substring(0, 16)}...'
-                          : chat.recipientId,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            fontFamily: 'monospace',
-                            fontSize: 11,
-                            letterSpacing: 0.3,
-                            color: isDark
-                                ? AppColors.textTertiaryDark
-                                : AppColors.textTertiaryLight,
-                          ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: IconButton(
-                  icon: const Icon(Icons.edit_rounded, size: 18),
-                  color: AppColors.primary,
-                  // No VisualDensity.compact: it shrinks IconButton's default
-                  // 48x48pt minimum tap target to 40x40pt, under the 44x44pt
-                  // HIG floor, for the sake of a slightly tighter row — not
-                  // worth it for a rename control.
-                  onPressed: () => _showRenameDialog(context, chat.recipientName),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 4),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 66),
-              child: Row(
-                children: [
-                  Icon(Icons.visibility_off_outlined,
-                      size: 11,
-                      color: isDark
-                          ? AppColors.textTertiaryDark
-                          : AppColors.textTertiaryLight),
-                  const SizedBox(width: 4),
-                  Text(
-                    l10n.onlyVisibleToYou,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontSize: 10.5,
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        chat.recipientName,
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: -0.3,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        chat.recipientId.length > 16
+                            ? '${chat.recipientId.substring(0, 16)}...'
+                            : chat.recipientId,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          fontFamily: 'monospace',
+                          fontSize: 11,
+                          letterSpacing: 0.3,
                           color: isDark
                               ? AppColors.textTertiaryDark
                               : AppColors.textTertiaryLight,
                         ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-
-          // ── Key Change Warning ──
-          Builder(builder: (_) {
-            final contact = messenger.contactForId(chat.recipientId);
-            if (contact == null || !contact.hasKeyChanged) {
-              return const SizedBox.shrink();
-            }
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Container(
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: AppColors.warning.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                  border: Border.all(
-                    color: AppColors.warning.withValues(alpha: 0.4),
+                      ),
+                    ],
                   ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                Container(
+                  decoration: BoxDecoration(
+                    color: AppColors.primary.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: IconButton(
+                    icon: const Icon(Icons.edit_rounded, size: 18),
+                    color: AppColors.primary,
+                    // No VisualDensity.compact: it shrinks IconButton's default
+                    // 48x48pt minimum tap target to 40x40pt, under the 44x44pt
+                    // HIG floor, for the sake of a slightly tighter row — not
+                    // worth it for a rename control.
+                    onPressed: () =>
+                        _showRenameDialog(context, chat.recipientName),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Padding(
+                padding: const EdgeInsets.only(left: 66),
+                child: Row(
                   children: [
-                    Row(
-                      children: [
-                        const Icon(Icons.warning_amber_rounded,
-                            size: 18, color: AppColors.warning),
-                        const SizedBox(width: 8),
-                        Text(
-                          l10n.securitySettings,
-                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.warning,
-                              ),
-                        ),
-                      ],
+                    Icon(
+                      Icons.visibility_off_outlined,
+                      size: 11,
+                      color: isDark
+                          ? AppColors.textTertiaryDark
+                          : AppColors.textTertiaryLight,
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(width: 4),
                     Text(
-                      l10n.contactKeyChangedWarning,
+                      l10n.onlyVisibleToYou,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: isDark
-                                ? AppColors.textSecondaryDark
-                                : AppColors.textSecondaryLight,
-                          ),
-                    ),
-                    const SizedBox(height: 10),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: OutlinedButton.icon(
-                            onPressed: () => _showSafetyNumber(
-                                context, messenger, chat.recipientId),
-                            icon: const Icon(Icons.qr_code_2_rounded, size: 16),
-                            label: Text(l10n.verifyIdentity),
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: AppColors.accent,
-                              side: const BorderSide(color: AppColors.accent),
-                              visualDensity: VisualDensity.compact,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        OutlinedButton.icon(
-                          onPressed: () {
-                            messenger.blockContact(chat.recipientId);
-                            setState(() {});
-                          },
-                          icon: const Icon(Icons.block_rounded, size: 16),
-                          label: Text(l10n.blockContact),
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: AppColors.destructive,
-                            side: const BorderSide(color: AppColors.destructive),
-                            visualDensity: VisualDensity.compact,
-                          ),
-                        ),
-                      ],
+                        fontSize: 10.5,
+                        color: isDark
+                            ? AppColors.textTertiaryDark
+                            : AppColors.textTertiaryLight,
+                      ),
                     ),
                   ],
                 ),
               ),
-            );
-          }),
+            ),
 
-          const SizedBox(height: 24),
+            // ── Key Change Warning ──
+            Builder(
+              builder: (_) {
+                final contact = messenger.contactForId(chat.recipientId);
+                if (contact == null || !contact.hasKeyChanged) {
+                  return const SizedBox.shrink();
+                }
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: AppColors.warning.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                      border: Border.all(
+                        color: AppColors.warning.withValues(alpha: 0.4),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            const Icon(
+                              Icons.warning_amber_rounded,
+                              size: 18,
+                              color: AppColors.warning,
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              l10n.securitySettings,
+                              style: Theme.of(context).textTheme.titleSmall
+                                  ?.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.warning,
+                                  ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          l10n.contactKeyChangedWarning,
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: isDark
+                                    ? AppColors.textSecondaryDark
+                                    : AppColors.textSecondaryLight,
+                              ),
+                        ),
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: OutlinedButton.icon(
+                                onPressed: () => _showSafetyNumber(
+                                  context,
+                                  messenger,
+                                  chat.recipientId,
+                                ),
+                                icon: const Icon(
+                                  Icons.qr_code_2_rounded,
+                                  size: 16,
+                                ),
+                                label: Text(l10n.verifyIdentity),
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: AppColors.accent,
+                                  side: const BorderSide(
+                                    color: AppColors.accent,
+                                  ),
+                                  visualDensity: VisualDensity.compact,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            OutlinedButton.icon(
+                              onPressed: () {
+                                messenger.blockContact(chat.recipientId);
+                                setState(() {});
+                              },
+                              icon: const Icon(Icons.block_rounded, size: 16),
+                              label: Text(l10n.blockContact),
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: AppColors.destructive,
+                                side: const BorderSide(
+                                  color: AppColors.destructive,
+                                ),
+                                visualDensity: VisualDensity.compact,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
 
-          // ── Ein Bereich: Löschtimer und Identität ──
-          //
-          // Vorher zwei graue Kästen untereinander, mit dem Warnblock
-          // dazwischen. Beides beantwortet dieselbe Frage — wie sicher ist
-          // dieses Gespräch —, also steht es jetzt in einem Kasten mit einer
-          // Trennlinie statt in zweien mit einer Lücke.
-          Builder(builder: (context) {
-            final contact = messenger.contactForId(chat.recipientId);
-            return Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: isDark
-                    ? AppColors.surfaceElevatedDark
-                    : AppColors.surfaceElevatedLight,
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(
-                  color: isDark
-                      ? AppColors.dividerDark.withValues(alpha: 0.3)
-                      : AppColors.dividerLight.withValues(alpha: 0.5),
-                  width: 0.5,
-                ),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // — Löschtimer —
-                  Row(
+            const SizedBox(height: 24),
+
+            // ── Ein Bereich: Löschtimer und Identität ──
+            //
+            // Vorher zwei graue Kästen untereinander, mit dem Warnblock
+            // dazwischen. Beides beantwortet dieselbe Frage — wie sicher ist
+            // dieses Gespräch —, also steht es jetzt in einem Kasten mit einer
+            // Trennlinie statt in zweien mit einer Lücke.
+            Builder(
+              builder: (context) {
+                final contact = messenger.contactForId(chat.recipientId);
+                return Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    color: isDark
+                        ? AppColors.surfaceElevatedDark
+                        : AppColors.surfaceElevatedLight,
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(
+                      color: isDark
+                          ? AppColors.dividerDark.withValues(alpha: 0.3)
+                          : AppColors.dividerLight.withValues(alpha: 0.5),
+                      width: 0.5,
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.timer_outlined,
-                          size: 16, color: AppColors.primary),
-                      const SizedBox(width: 8),
-                      Text(
-                        l10n.autoDeleteTimer,
-                        style:
-                            Theme.of(context).textTheme.titleSmall?.copyWith(
+                      // — Löschtimer —
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.timer_outlined,
+                            size: 16,
+                            color: AppColors.primary,
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            l10n.autoDeleteTimer,
+                            style: Theme.of(context).textTheme.titleSmall
+                                ?.copyWith(
                                   fontWeight: FontWeight.w600,
                                   letterSpacing: -0.1,
                                 ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    l10n.autoDeleteHint,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      const SizedBox(height: 6),
+                      Text(
+                        l10n.autoDeleteHint,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: isDark
                               ? AppColors.textSecondaryDark
                               : AppColors.textSecondaryLight,
                           height: 1.4,
                         ),
-                  ),
-                  const SizedBox(height: 14),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: _timerOptions.map((option) {
-                      final isSelected = option.nachLesen
-                          ? chat.loeschtNachLesen
-                          : (!chat.loeschtNachLesen &&
-                              chat.defaultSelfDestruct == option.frist);
-                      return GestureDetector(
-                        onTap: () => _onTimerChanged(option),
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 8,
+                      ),
+                      const SizedBox(height: 14),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: _timerOptions.map((option) {
+                          final isSelected = option.nachLesen
+                              ? chat.loeschtNachLesen
+                              : (!chat.loeschtNachLesen &&
+                                    chat.defaultSelfDestruct == option.frist);
+                          return GestureDetector(
+                            onTap: () => _onTimerChanged(option),
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 8,
+                              ),
+                              decoration: BoxDecoration(
+                                gradient: isSelected
+                                    ? const LinearGradient(
+                                        colors: [
+                                          AppColors.messageSentStart,
+                                          AppColors.messageSentEnd,
+                                        ],
+                                        begin: Alignment.topLeft,
+                                        end: Alignment.bottomRight,
+                                      )
+                                    : null,
+                                color: isSelected
+                                    ? null
+                                    : (isDark
+                                          ? AppColors.surfaceDark
+                                          : AppColors.surfaceLight),
+                                borderRadius: BorderRadius.circular(12),
+                                border: isSelected
+                                    ? null
+                                    : Border.all(
+                                        color: isDark
+                                            ? AppColors.dividerDark
+                                            : AppColors.dividerLight,
+                                        width: 0.5,
+                                      ),
+                                boxShadow: isSelected
+                                    ? [
+                                        BoxShadow(
+                                          color: AppColors.primary.withValues(
+                                            alpha: 0.2,
+                                          ),
+                                          blurRadius: 8,
+                                          offset: const Offset(0, 2),
+                                        ),
+                                      ]
+                                    : null,
+                              ),
+                              child: Text(
+                                _regelLabel(
+                                  l10n,
+                                  frist: option.frist,
+                                  nachLesen: option.nachLesen,
+                                ),
+                                style: TextStyle(
+                                  color: isSelected
+                                      ? Colors.white
+                                      : (isDark
+                                            ? AppColors.textSecondaryDark
+                                            : AppColors.textSecondaryLight),
+                                  fontWeight: isSelected
+                                      ? FontWeight.w600
+                                      : FontWeight.w400,
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ),
+                          );
+                        }).toList(),
+                      ),
+
+                      // — Identität —
+                      if (contact != null) ...[
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 18),
+                          child: Divider(
+                            height: 0.5,
+                            thickness: 0.5,
+                            color: isDark
+                                ? AppColors.dividerDark.withValues(alpha: 0.5)
+                                : AppColors.dividerLight,
                           ),
-                          decoration: BoxDecoration(
-                            gradient: isSelected
-                                ? const LinearGradient(
-                                    colors: [
-                                      AppColors.messageSentStart,
-                                      AppColors.messageSentEnd,
-                                    ],
-                                    begin: Alignment.topLeft,
-                                    end: Alignment.bottomRight,
-                                  )
-                                : null,
-                            color: isSelected
-                                ? null
-                                : (isDark
-                                    ? AppColors.surfaceDark
-                                    : AppColors.surfaceLight),
-                            borderRadius: BorderRadius.circular(12),
-                            border: isSelected
-                                ? null
-                                : Border.all(
-                                    color: isDark
-                                        ? AppColors.dividerDark
-                                        : AppColors.dividerLight,
-                                    width: 0.5,
-                                  ),
-                            boxShadow: isSelected
-                                ? [
-                                    BoxShadow(
-                                      color: AppColors.primary
-                                          .withValues(alpha: 0.2),
-                                      blurRadius: 8,
-                                      offset: const Offset(0, 2),
+                        ),
+                        Row(
+                          children: [
+                            Icon(
+                              contact.isVerified
+                                  ? Icons.verified_rounded
+                                  : Icons.shield_outlined,
+                              size: 16,
+                              color: contact.isVerified
+                                  ? AppColors.success
+                                  : AppColors.primary,
+                            ),
+                            const SizedBox(width: 8),
+                            // "Identitaet" versprach zu viel: ein QR-Code kann
+                            // nicht zeigen, WER das Geraet in der Hand haelt. Das
+                            // Abzeichen "Sicher" daneben sagte dasselbe noch
+                            // einmal, nur absoluter — beides ist raus.
+                            Expanded(
+                              child: Text(
+                                contact.isVerified
+                                    ? l10n.identityKeyConfirmed
+                                    : l10n.identityNotConfirmed,
+                                style: Theme.of(context).textTheme.titleSmall
+                                    ?.copyWith(
+                                      fontWeight: FontWeight.w600,
+                                      letterSpacing: -0.1,
                                     ),
-                                  ]
-                                : null,
-                          ),
-                          child: Text(
-                            _regelLabel(l10n,
-                                frist: option.frist,
-                                nachLesen: option.nachLesen),
-                            style: TextStyle(
-                              color: isSelected
-                                  ? Colors.white
-                                  : (isDark
-                                      ? AppColors.textSecondaryDark
-                                      : AppColors.textSecondaryLight),
-                              fontWeight: isSelected
-                                  ? FontWeight.w600
-                                  : FontWeight.w400,
-                              fontSize: 13,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          // Bei "nicht bestaetigt" muss dastehen, dass trotzdem
+                          // verschluesselt wird — sonst liest es sich wie
+                          // "unverschluesselt", und das waere schlicht falsch.
+                          contact.isVerified
+                              ? l10n.identityConfirmedHint
+                              : l10n.identityNotConfirmedHint,
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: isDark
+                                    ? AppColors.textSecondaryDark
+                                    : AppColors.textSecondaryLight,
+                                height: 1.4,
+                              ),
+                        ),
+                        const SizedBox(height: 12),
+                        SizedBox(
+                          width: double.infinity,
+                          child: OutlinedButton.icon(
+                            onPressed: () => _showSafetyNumber(
+                              context,
+                              messenger,
+                              chat.recipientId,
+                            ),
+                            icon: const Icon(Icons.qr_code_2_rounded, size: 18),
+                            label: Text(l10n.viewSafetyNumber),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: AppColors.primary,
+                              side: const BorderSide(color: AppColors.accent),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(
+                                  AppSpacing.radiusMd,
+                                ),
+                              ),
                             ),
                           ),
                         ),
-                      );
-                    }).toList(),
-                  ),
-
-                  // — Identität —
-                  if (contact != null) ...[
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 18),
-                      child: Divider(
-                        height: 0.5,
-                        thickness: 0.5,
-                        color: isDark
-                            ? AppColors.dividerDark.withValues(alpha: 0.5)
-                            : AppColors.dividerLight,
-                      ),
-                    ),
-                    Row(
-                      children: [
-                        Icon(
-                          contact.isVerified
-                              ? Icons.verified_rounded
-                              : Icons.shield_outlined,
-                          size: 16,
-                          color: contact.isVerified
-                              ? AppColors.success
-                              : AppColors.primary,
-                        ),
-                        const SizedBox(width: 8),
-                        // "Identitaet" versprach zu viel: ein QR-Code kann
-                        // nicht zeigen, WER das Geraet in der Hand haelt. Das
-                        // Abzeichen "Sicher" daneben sagte dasselbe noch
-                        // einmal, nur absoluter — beides ist raus.
-                        Expanded(
-                          child: Text(
-                          contact.isVerified
-                              ? l10n.identityKeyConfirmed
-                              : l10n.identityNotConfirmed,
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleSmall
-                              ?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                letterSpacing: -0.1,
-                              ),
-                        ),
-                        ),
                       ],
+                    ],
+                  ),
+                );
+              },
+            ),
+
+            if (chat.defaultSelfDestruct != null) ...[
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.06),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: AppColors.primary.withValues(alpha: 0.1),
+                    width: 0.5,
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.info_outline_rounded,
+                      size: 16,
+                      color: AppColors.primary,
                     ),
-                    const SizedBox(height: 8),
-                    Text(
-                      // Bei "nicht bestaetigt" muss dastehen, dass trotzdem
-                      // verschluesselt wird — sonst liest es sich wie
-                      // "unverschluesselt", und das waere schlicht falsch.
-                      contact.isVerified
-                          ? l10n.identityConfirmedHint
-                          : l10n.identityNotConfirmedHint,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: isDark
-                                ? AppColors.textSecondaryDark
-                                : AppColors.textSecondaryLight,
-                            height: 1.4,
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l10n.messagesAutoDelete(
+                          _regelLabel(
+                            l10n,
+                            frist: chat.defaultSelfDestruct,
+                            nachLesen: chat.loeschtNachLesen,
                           ),
-                    ),
-                    const SizedBox(height: 12),
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton.icon(
-                        onPressed: () => _showSafetyNumber(
-                            context, messenger, chat.recipientId),
-                        icon: const Icon(Icons.qr_code_2_rounded, size: 18),
-                        label: Text(l10n.viewSafetyNumber),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.primary,
-                          side: const BorderSide(color: AppColors.accent),
-                          shape: RoundedRectangleBorder(
-                            borderRadius:
-                                BorderRadius.circular(AppSpacing.radiusMd),
-                          ),
+                        ),
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
                     ),
                   ],
-                ],
-              ),
-            );
-          }),
-
-          if (chat.defaultSelfDestruct != null) ...[
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.06),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: AppColors.primary.withValues(alpha: 0.1),
-                  width: 0.5,
                 ),
               ),
-              child: Row(
-                children: [
-                  const Icon(Icons.info_outline_rounded,
-                      size: 16, color: AppColors.primary),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      l10n.messagesAutoDelete(_regelLabel(l10n,
-                          frist: chat.defaultSelfDestruct,
-                          nachLesen: chat.loeschtNachLesen)),
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AppColors.primary,
-                            fontWeight: FontWeight.w500,
-                          ),
+            ],
+            const SizedBox(height: 16),
+
+            // ── Blockieren ──
+            //
+            // Bis hierher steckte der Block-Knopf ausschliesslich im Warnblock
+            // fuer einen geaenderten Schluessel — einen gewoehnlichen Kontakt
+            // konnte man gar nicht blockieren. Jetzt immer erreichbar.
+            SizedBox(
+              width: double.infinity,
+              child: Builder(
+                builder: (context) {
+                  final blockiert =
+                      messenger.contactForId(chat.recipientId)?.isBlocked ??
+                      false;
+                  return OutlinedButton.icon(
+                    onPressed: () =>
+                        _toggleBlock(context, messenger, chat.recipientId),
+                    icon: Icon(
+                      blockiert ? Icons.lock_open_rounded : Icons.block_rounded,
+                      size: 18,
                     ),
+                    label: Text(
+                      blockiert ? l10n.unblockContact : l10n.blockContact,
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.destructive,
+                      side: const BorderSide(color: AppColors.destructive),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(
+                          AppSpacing.radiusMd,
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 8),
+
+            // ── Melden (wie iOS „Kontakt melden“) ──
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () {
+                  final reporter = messenger.userId;
+                  if (reporter == null) return;
+                  final contact = messenger.contactForId(chat.recipientId);
+                  AbuseReport.start(
+                    context,
+                    contactId: chat.recipientId,
+                    contactName: contact?.displayName ?? chat.recipientId,
+                    reporterId: reporter,
+                    onBlock: () => messenger.blockContact(chat.recipientId),
+                  );
+                },
+                icon: const Icon(Icons.flag_outlined, size: 18),
+                label: Text(l10n.reportContact),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.destructive,
+                  side: const BorderSide(color: AppColors.destructive),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
                   ),
-                ],
+                ),
               ),
             ),
+            const SizedBox(height: 8),
+
+            // ── Clear Chat ──
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () => _confirmClearChat(context, messenger),
+                icon: const Icon(Icons.delete_sweep_rounded, size: 18),
+                label: Text(l10n.clearChat),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.destructive,
+                  side: const BorderSide(color: AppColors.destructive),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
           ],
-          const SizedBox(height: 16),
-
-          // ── Blockieren ──
-          //
-          // Bis hierher steckte der Block-Knopf ausschliesslich im Warnblock
-          // fuer einen geaenderten Schluessel — einen gewoehnlichen Kontakt
-          // konnte man gar nicht blockieren. Jetzt immer erreichbar.
-          SizedBox(
-            width: double.infinity,
-            child: Builder(builder: (context) {
-              final blockiert =
-                  messenger.contactForId(chat.recipientId)?.isBlocked ?? false;
-              return OutlinedButton.icon(
-              onPressed: () =>
-                  _toggleBlock(context, messenger, chat.recipientId),
-              icon: Icon(
-                blockiert ? Icons.lock_open_rounded : Icons.block_rounded,
-                size: 18,
-              ),
-              label: Text(
-                  blockiert ? l10n.unblockContact : l10n.blockContact),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.destructive,
-                side: const BorderSide(color: AppColors.destructive),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                ),
-              ),
-            );
-            }),
-          ),
-          const SizedBox(height: 8),
-
-          // ── Melden (wie iOS „Kontakt melden“) ──
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton.icon(
-              onPressed: () {
-                final reporter = messenger.userId;
-                if (reporter == null) return;
-                final contact = messenger.contactForId(chat.recipientId);
-                AbuseReport.start(
-                  context,
-                  contactId: chat.recipientId,
-                  contactName: contact?.displayName ?? chat.recipientId,
-                  reporterId: reporter,
-                  onBlock: () => messenger.blockContact(chat.recipientId),
-                );
-              },
-              icon: const Icon(Icons.flag_outlined, size: 18),
-              label: Text(l10n.reportContact),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.destructive,
-                side: const BorderSide(color: AppColors.destructive),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
-
-          // ── Clear Chat ──
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton.icon(
-              onPressed: () => _confirmClearChat(context, messenger),
-              icon: const Icon(Icons.delete_sweep_rounded, size: 18),
-              label: Text(l10n.clearChat),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.destructive,
-                side: const BorderSide(color: AppColors.destructive),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
-        ],
+        ),
       ),
     );
   }
 
   /// Blockieren mit Rueckfrage, Entblocken ohne — Aufheben ist harmlos.
-  Future<void> _toggleBlock(BuildContext context, MessengerProvider messenger,
-      String contactId) async {
+  Future<void> _toggleBlock(
+    BuildContext context,
+    MessengerProvider messenger,
+    String contactId,
+  ) async {
     final l10n = AppLocalizations.of(context)!;
     final contact = messenger.contactForId(contactId);
     if (contact == null) return;
@@ -608,10 +662,11 @@ class _ChatSettingsSheetState extends State<ChatSettingsSheet> {
         final text = nachher.hasKeyChanged
             ? l10n.unblockedKeyChanged(name)
             : nachher.isVerified
-                ? l10n.unblockedVerified(name)
-                : l10n.unblockedUnverified(name);
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(text)));
+            ? l10n.unblockedVerified(name)
+            : l10n.unblockedUnverified(name);
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(text)));
       }
       setState(() {});
       return;
@@ -643,8 +698,7 @@ class _ChatSettingsSheetState extends State<ChatSettingsSheet> {
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            style:
-                TextButton.styleFrom(foregroundColor: AppColors.destructive),
+            style: TextButton.styleFrom(foregroundColor: AppColors.destructive),
             child: Text(l10n.blockContact),
           ),
         ],
@@ -689,10 +743,10 @@ class _ChatSettingsSheetState extends State<ChatSettingsSheet> {
 
   void _onTimerChanged(({Duration? frist, bool nachLesen}) option) {
     context.read<MessengerProvider>().setChatSelfDestruct(
-          widget.chatId,
-          option.frist,
-          nachLesen: option.nachLesen,
-        );
+      widget.chatId,
+      option.frist,
+      nachLesen: option.nachLesen,
+    );
   }
 
   void _showRenameDialog(BuildContext context, String currentName) {
@@ -723,9 +777,10 @@ class _ChatSettingsSheetState extends State<ChatSettingsSheet> {
             onPressed: () {
               final name = controller.text.trim();
               if (name.isNotEmpty) {
-                context
-                    .read<MessengerProvider>()
-                    .renameChat(widget.chatId, name);
+                context.read<MessengerProvider>().renameChat(
+                  widget.chatId,
+                  name,
+                );
               }
               Navigator.of(ctx).pop();
             },
@@ -737,7 +792,10 @@ class _ChatSettingsSheetState extends State<ChatSettingsSheet> {
   }
 
   Future<void> _showSafetyNumber(
-      BuildContext context, MessengerProvider messenger, String contactId) async {
+    BuildContext context,
+    MessengerProvider messenger,
+    String contactId,
+  ) async {
     final contact = messenger.contactForId(contactId);
     if (contact == null || messenger.userId == null) return;
 
@@ -764,10 +822,12 @@ class _ChatSettingsSheetState extends State<ChatSettingsSheet> {
           children: [
             const Icon(Icons.shield_rounded, size: 20),
             const SizedBox(width: 8),
-            Text(l10n.safetyNumberTitle,
-                style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    )),
+            Text(
+              l10n.safetyNumberTitle,
+              style: Theme.of(
+                ctx,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+            ),
           ],
         ),
         content: Column(
@@ -779,10 +839,7 @@ class _ChatSettingsSheetState extends State<ChatSettingsSheet> {
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: QrImageView(
-                data: safetyNumber,
-                size: 180,
-              ),
+              child: QrImageView(data: safetyNumber, size: 180),
             ),
             const SizedBox(height: 16),
             GestureDetector(
@@ -822,8 +879,8 @@ class _ChatSettingsSheetState extends State<ChatSettingsSheet> {
             SizedBox(
               width: double.infinity,
               child: FilledButton.icon(
-                onPressed: () => _scanUndPruefen(
-                    ctx, messenger, contact, safetyNumber),
+                onPressed: () =>
+                    _scanUndPruefen(ctx, messenger, contact, safetyNumber),
                 icon: const Icon(Icons.qr_code_scanner_rounded, size: 18),
                 label: Text(l10n.scanContactQr(contact.displayName)),
               ),
@@ -833,10 +890,10 @@ class _ChatSettingsSheetState extends State<ChatSettingsSheet> {
               l10n.safetyNumberMatchHint,
               textAlign: TextAlign.center,
               style: Theme.of(ctx).textTheme.bodySmall?.copyWith(
-                    color: isDark
-                        ? AppColors.textSecondaryDark
-                        : AppColors.textSecondaryLight,
-                  ),
+                color: isDark
+                    ? AppColors.textSecondaryDark
+                    : AppColors.textSecondaryLight,
+              ),
             ),
           ],
         ),
@@ -853,16 +910,20 @@ class _ChatSettingsSheetState extends State<ChatSettingsSheet> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.check_rounded,
-                      size: 16, color: AppColors.success),
+                  const Icon(
+                    Icons.check_rounded,
+                    size: 16,
+                    color: AppColors.success,
+                  ),
                   const SizedBox(width: 6),
                   Flexible(
                     child: Text(
                       l10n.identityAlreadyConfirmed,
                       style: const TextStyle(
-                          color: AppColors.success,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600),
+                        color: AppColors.success,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ],
@@ -925,7 +986,9 @@ class _ChatSettingsSheetState extends State<ChatSettingsSheet> {
 
     final l10n = AppLocalizations.of(ctx)!;
     switch (checkScannedSafetyNumber(
-        scanned: gescannt, expected: eigeneNummer)) {
+      scanned: gescannt,
+      expected: eigeneNummer,
+    )) {
       case SafetyNumberVerdict.matches:
         final ok = await messenger.markContactVerified(
           contact.id,
@@ -965,8 +1028,11 @@ class _ChatSettingsSheetState extends State<ChatSettingsSheet> {
     showDialog<void>(
       context: ctx,
       builder: (dialog) => AlertDialog(
-        icon: const Icon(Icons.gpp_bad_rounded,
-            color: AppColors.destructive, size: 32),
+        icon: const Icon(
+          Icons.gpp_bad_rounded,
+          color: AppColors.destructive,
+          size: 32,
+        ),
         title: Text(titel, textAlign: TextAlign.center),
         content: text == null ? null : Text(text),
         actions: [
@@ -989,16 +1055,18 @@ class _ChatSettingsSheetState extends State<ChatSettingsSheet> {
   /// inMinutes schon groesser als fuenf, inHours aber noch null — also griff
   /// inHours <= 1, und dreissig Minuten hiessen "1 hour". In der Auswahl
   /// stand derselbe Text dadurch zweimal.
-  String _regelLabel(AppLocalizations l10n,
-          {Duration? frist, bool nachLesen = false}) =>
-      switch (FristLabel.stufeFuerRegel(frist: frist, nachLesen: nachLesen)) {
-        FristStufe.aus => l10n.off,
-        FristStufe.sekunden30 => l10n.seconds30,
-        FristStufe.minuten5 => l10n.minutes5,
-        FristStufe.minuten30 => l10n.minutes30,
-        FristStufe.stunde1 => l10n.hour1,
-        FristStufe.tag1 => l10n.day1,
-        FristStufe.woche1 => l10n.week1,
-        FristStufe.nachLesen => l10n.autoDeleteAfterRead,
-      };
+  String _regelLabel(
+    AppLocalizations l10n, {
+    Duration? frist,
+    bool nachLesen = false,
+  }) => switch (FristLabel.stufeFuerRegel(frist: frist, nachLesen: nachLesen)) {
+    FristStufe.aus => l10n.off,
+    FristStufe.sekunden30 => l10n.seconds30,
+    FristStufe.minuten5 => l10n.minutes5,
+    FristStufe.minuten30 => l10n.minutes30,
+    FristStufe.stunde1 => l10n.hour1,
+    FristStufe.tag1 => l10n.day1,
+    FristStufe.woche1 => l10n.week1,
+    FristStufe.nachLesen => l10n.autoDeleteAfterRead,
+  };
 }
