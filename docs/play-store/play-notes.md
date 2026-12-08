@@ -36,10 +36,11 @@ Store-Texte.
 | Website | https://connexa-gmbh.ch, bestätigt über die Google Search Console (Domain-Property von marco.p.keller@gmail.com, TXT-Eintrag `google-site-verification=…` bei Cloudflare; **nicht löschen**) |
 | Weitere angegebene Konten | contact.connexagmbh@gmail.com (altes Play-Konto, per Code bestätigt) |
 | Firmennachweis | Handelsregisterauszug Thurgau vom 08.12.2026 (`~/Downloads/Connexa-Handelsregister/`) |
+| Händlerstatus | **Händler** (08.12.2026). Angezeigt im EWR/UK unter „Über den Anbieter“, weltweit unter „App-Support“: Connexa GmbH, Wilerstrasse 82, 8370 Sirnach, support@connexa-gmbh.ch, +41 78 695 12 09, D-U-N-S 487327100. Pro App muss der Händlerstatus zusätzlich unter „App-Inhalte“ bestätigt werden. |
 
-Offen: Identitätsprüfung (Firmennachweis + Ausweis von Marco Keller, lädt der User selbst hoch),
-danach SMS-Bestätigung beider Nummern, Händlerstatus. Erst wenn Google alles bestätigt hat, lassen
-sich Apps anlegen.
+Stand 08.12.2026, 22:30: Firmennachweis und Ausweis sind hochgeladen, Google prüft die Identität
+(einige Tage, Mail an marco.p.keller@gmail.com). Danach SMS-Bestätigung beider Nummern (Codes gibt
+der User ein). Erst dann lassen sich Apps anlegen (Abschnitt 5).
 
 ## 2. Funktionen der Android-App (5.0.1)
 
