@@ -1,4 +1,4 @@
-# App Review: alles für App Store Connect (5.0.0 (116), ohne Wallet)
+# App Review: alles für App Store Connect (5.0.1 (117))
 
 Diese Datei ist die **verbindliche Liste aller Funktionen**, die Apple kennen
 muss (Guideline 2.3.1), und die Quelle für alle Angaben in App Store Connect.
@@ -11,16 +11,17 @@ danach werden die Texte in App Store Connect neu eingefügt (siehe `CLAUDE.md`,
 ## 1. Notes for Review
 
 App Store Connect → App → 5.0.0 → App Review Information → Notes.
-3.907 Zeichen, die Grenze liegt bei 4.000.
+3.722 Zeichen, die Grenze liegt bei 4.000.
 
 ```text
-Krypta Chat is an end-to-end encrypted messenger (X3DH + Double Ratchet) by Connexa GmbH, Switzerland. It contains no cryptocurrency, wallet or payment functionality; the wallet found in build 112 has been removed completely from code and binary.
+Krypta Chat is an end-to-end encrypted messenger (X3DH + Double Ratchet) by Connexa GmbH, Switzerland. It contains no cryptocurrency or wallet functionality (the wallet found in build 112 was removed before 5.0.0). The only payments are optional tips through Apple In-App Purchase; they unlock nothing.
 
-CHANGES SINCE THE REVIEW OF BUILD 115 (Guideline 2.3.1(a))
-We investigated again and found two things on our side that may explain your finding:
-1. An old TestFlight build from before the removal, 5.0.0 (111), was still available to an external TestFlight group via a public link. We have disabled the public link and expired both builds that contained the wallet, 5.0.0 (111) and 5.0.0 (112). No build with wallet functionality is available anywhere anymore.
-2. Build 115 still contained eleven unused localized labels left over from the removed wallet screens (e.g. "Words", "Recipient", "Network"). They were not reachable in the app; we have removed them in build 116. Build 116 contains no cryptocurrency, wallet or payment code, strings, assets or network connections. Our automated release check scans source and binary.
-If you still see wallet functionality in build 116, please tell us the screen or steps where it appears, and we will remove it immediately.
+NEW IN 5.0.1
+- Settings > "Support Krypta": three optional tips, consumable In-App Purchases (com.calcchat.ww.tip.small, .coffee, .large). They unlock nothing. No other payment methods, no external payment links.
+- Settings > "Recommend Krypta" and "Invite Friends" in the empty chat list share a link to our website (marco-p-keller.github.io/krypta-site/app.html) via the iOS share sheet; on an iPhone it opens the App Store page right away. No rewards for invitations, no tracking.
+- Settings > "Rate Krypta" opens the App Store review page. The system rating prompt (StoreKit requestReview) appears only inside the unlocked messenger, never over the calculator.
+- "My Code" > share button now adds this link to the user's ID.
+- New privacy policy and support URLs (moved to our Krypta website).
 
 COMPLETE FEATURE LIST
 - 1:1 and group chats, end-to-end encrypted. Contacts are added by QR code or user ID; strangers can only send a contact request, which must be accepted before any message is shown.
@@ -30,11 +31,11 @@ COMPLETE FEATURE LIST
 - Safety numbers and key transparency.
 - Push notifications show only the sender's name, never content.
 - Screenshot/recording protection.
+- Optional tips, recommend and rate (see above).
 
 SAFETY AND MODERATION (Guideline 1.2)
 - Block: contact screen > "Block Contact".
 - Report: long-press any received message > "Report", or contact screen > "Report Contact", or "Report" under an incoming contact request. Reports go by email to support@connexa-gmbh.ch with the reported user ID and, for a message, its text; the user can also block in the same step.
-- Support contact in Settings > "Support and Reports".
 - We review reports within 24 hours and suspend offending accounts server-side.
 
 PRIVACY FEATURES (all optional, explained in the app)
@@ -43,18 +44,19 @@ PRIVACY FEATURES (all optional, explained in the app)
 - Face ID lock; vault password (five wrong entries erase all data).
 - Emergency button inside the app (not on the calculator): press and hold 0.6 s to erase everything; a short tap only shows a hint.
 - Optional auto-erase if not unlocked for a chosen number of days (off by default).
-- "Erase Everything" in Settings deletes the account (Guideline 5.1.1(v)).
-- Deleting the app from the device also erases the account: after a reinstall the app starts with setup again.
+- "Erase Everything" in Settings deletes the account (Guideline 5.1.1(v)). Deleting the app also erases it.
 The home-screen name is "Krypta Chat"; the app does not hide its identity.
 
 HOW TO REVIEW
 1. Launch, tap through the welcome screens. No login: an anonymous account is created.
-2. At "Disguise as a calculator?" choose "Continue Without Disguise" to go straight to the messenger, or "Set Up Disguise" and pick your own secret code (e.g. 1234) and a different erase code (e.g. 9999).
-3. With the disguise, type the secret code, then "=", to open the chats. Typing the erase code deletes the test account immediately (the app then starts over).
+2. At "Disguise as a calculator?" choose "Continue Without Disguise", or "Set Up Disguise" with your own secret code (e.g. 1234) and a different erase code (e.g. 9999).
+3. With the disguise, type the secret code, then "=", to open the chats. The erase code deletes the test account immediately.
 4. Face ID and notifications can be skipped.
-5. Messaging needs a second account: install on a second device, tap the compose button > "Show My Code" on one device and "Scan QR Code" on the other. We can provide a screen recording on request.
+5. Messaging needs a second account: on a second device tap the compose button > "Show My Code" on one and "Scan QR Code" on the other.
+6. Tips: Settings > "Support Krypta" (sandbox purchase).
 
-Privacy policy: https://connexa-gmbh.ch/krypta/datenschutz
+Privacy policy: https://marco-p-keller.github.io/krypta-site/privacy-en.html
+Support: https://marco-p-keller.github.io/krypta-site/support-en.html
 Contact: support@connexa-gmbh.ch
 ```
 
@@ -124,16 +126,23 @@ Muss zu `ios-native/Krypta/PrivacyInfo.xcprivacy` passen.
 Nicht ankreuzen: Kontaktdaten, Standort, Finanzdaten, Kontakte (Adressbuch),
 Browserverlauf, Suchverlauf, Nutzungsdaten, Diagnose, Käufe.
 
+Trinkgeld (ab 5.0.1): Den Kauf wickelt Apple ab. Krypta prüft Käufe nur auf dem
+Gerät (StoreKit 2), speichert nichts und schickt keine Belege an eigene Server.
+Deshalb bleibt „Käufe“ leer. Wer das ändert, muss „Käufe“ angeben und
+`PrivacyInfo.xcprivacy` sowie `privacy.policy.body` anpassen. Die
+Datenschutzerklärung (7 Sprachen, App und Webseite) nennt das Trinkgeld seit
+Dezember 2026 in Abschnitt 6.
+
 ---
 
 ## 4. Weitere Felder in App Store Connect
 
 | Feld | Wert |
 |---|---|
-| Datenschutzrichtlinie-URL | `https://connexa-gmbh.ch/krypta/datenschutz` (Seite muss vorher live sein, siehe unten) |
-| Support-URL | `https://connexa-gmbh.ch/support` |
-| Marketing-URL | leer lassen |
-| Copyright | `2026 Connexa GmbH` |
+| Datenschutzrichtlinie-URL | je Sprache `https://marco-p-keller.github.io/krypta-site/privacy.html` (DE), `privacy-en.html`, `-fr`, `-it`, `-es` (ES und MX), `-nl`, `-pt`. Gilt ab 5.0.1; 5.0.0 zeigt noch `connexa-gmbh.ch/krypta/datenschutz` |
+| Support-URL | je Sprache `https://marco-p-keller.github.io/krypta-site/support.html` (DE), `support-en.html`, `-fr`, `-it`, `-es`, `-nl`, `-pt` |
+| Marketing-URL | `https://marco-p-keller.github.io/krypta-site/` (DE), sonst `…/en.html` |
+| Copyright | `2026 Connexa GmbH` (ab 5.0.1, Entscheid des Users vom 08.12.2026; bis 5.0.0 stand „2026 Connexa GmbH / Masciali Technologies“) |
 | Kategorie | Primär: Soziale Netze · Sekundär: Dienstprogramme |
 | Altersfreigabe | Fragebogen ehrlich: Nutzer-generierte Inhalte **Ja**, Messaging/Chat **Ja**, alles andere Nein. Apple vergibt daraus die Freigabe (meist 13+ oder höher). |
 | Verschlüsselung (pro Build) | „Standardmäßige Verschlüsselungsalgorithmen statt oder zusätzlich zu Apples" → „Vertrieb in Frankreich?" **Nein** (stimmt, solange Frankreich nicht verfügbar ist). Mit „Ja" verlangt Apple Unterlagen. |
@@ -146,7 +155,12 @@ Browserverlauf, Suchverlauf, Nutzungsdaten, Diagnose, Käufe.
 
 Fremde Marken wie WhatsApp, Signal, Threema oder Telegram dürfen nicht in
 Keywords oder Beschreibung stehen (Guideline 2.3.7). Es dürfen nur Funktionen
-genannt werden, die in Build 114 wirklich drin sind.
+genannt werden, die im eingereichten Build wirklich drin sind.
+
+Stand 08.12.2026 (5.0.1): Beschreibungen mit Absatz zum freiwilligen Trinkgeld und
+neuer Datenschutz-Adresse, „Neu in dieser Version“ für 5.0.1, Keywords DE und EN sowie
+der englische Untertitel nach dem Wachstumsbericht (Kapitel 4.3, Option A). So in
+App Store Connect eingetragen (Version 5.0.1, alle 8 Sprachen).
 
 Stand 05.10.2026 (ASO): Name und Untertitel tragen jetzt Suchbegriffe, die
 offengelegte Rechner-Tarnung steht vorn (danach suchten die Nutzer von 2.0.0:
@@ -158,18 +172,16 @@ Keywords, keine Leerzeichen nach Kommas. Bewusst weggelassen: „hidden“/„ve
 
 - **Name** (26/30): `Krypta: Sicherer Messenger`
 - **Untertitel** (24/30): `Geheimer Chat im Rechner`
-- **Keywords** (99/100): `verschlüsselt,privat,anonym,taschenrechner,tresor,e2e,datenschutz,nachrichten,sicher,geheim,tarnung`
+- **Keywords** (95/100): `verschlüsselt,anonym,taschenrechner,tresor,telefonnummer,datenschutz,nachrichten,geheim,tarnung`
 - **Werbetext** (162/170): `Ende-zu-Ende-verschlüsselt, ohne Telefonnummer, ohne Tracker, ohne Werbung. Auf Wunsch als funktionierender Rechner getarnt: Nur dein Geheimcode öffnet die Chats.`
 - **Neu in dieser Version:**
 
 ```text
-Krypta ist jetzt eine komplett neue, native iPhone-App:
-• Gruppenchats, Fotos, Videos, Sprachnachrichten und Dateien, Ende-zu-Ende-verschlüsselt
-• Optionale Rechner-Tarnung mit eigenem Geheimcode und Löschcode
-• Antworten, Reaktionen, Bearbeiten, Suche, Archiv
-• Mitteilungen mit Absender, aber nie mit Inhalt
-• Kontakte und Nachrichten melden und blockieren
-• Notfallknopf und automatisches Löschen
+• Krypta weiterempfehlen: Freunde mit einem Link zum App Store einladen
+• Krypta bewerten: direkt aus den Einstellungen
+• Krypta unterstützen: freiwilliges Trinkgeld, schaltet nichts frei
+• Teilen im Bildschirm „Mein Code“ schickt jetzt auch den Link zur App mit
+• Neue Adressen für Datenschutz und Support
 ```
 
 - **Beschreibung:**
@@ -207,26 +219,27 @@ Krypta enthält keine Analyse-Werkzeuge und keine Werbung.
 SICHER MITEINANDER
 Kontakte und Nachrichten lassen sich direkt im Chat melden und blockieren. Wir prüfen jede Meldung.
 
+KRYPTA UNTERSTÜTZEN (FREIWILLIG)
+Krypta ist kostenlos. Wer möchte, kann in den Einstellungen ein Trinkgeld geben. Es läuft über den In-App-Kauf von Apple und schaltet nichts frei.
+
 Krypta Chat wird von der Connexa GmbH in der Schweiz entwickelt.
-Datenschutz: https://connexa-gmbh.ch/krypta/datenschutz
+Datenschutz: https://marco-p-keller.github.io/krypta-site/privacy.html
 ```
 
 ### English (USA, Primärsprache)
 
 - **Name** (29/30): `Krypta Chat: Secure Messenger`
-- **Untertitel** (27/30): `Secret chat in a calculator`
-- **Keywords** (99/100): `encrypted,private,anonymous,vault,e2e,disappearing,message,privacy,discreet,lock,incognito,passcode`
+- **Untertitel** (28/30): `Secret chat, no phone number`
+- **Keywords** (96/100): `encrypted,private,anonymous,calculator,vault,disappearing,message,privacy,discreet,lock,passcode`
 - **Werbetext** (158/170): `End-to-end encrypted chats with no phone number, no trackers and no ads. Optionally disguised as a working calculator: only your secret code opens your chats.`
 - **Neu in dieser Version:**
 
 ```text
-Krypta is now a completely new, native iPhone app:
-• Group chats, photos, videos, voice messages and files, end-to-end encrypted
-• Optional calculator disguise with your own secret code and erase code
-• Replies, reactions, editing, search, archive
-• Notifications show the sender, never the content
-• Report and block contacts and messages
-• Emergency button and automatic erase
+• Recommend Krypta: invite friends with a link to the App Store
+• Rate Krypta: right from Settings
+• Support Krypta: an optional tip that unlocks nothing
+• Sharing from “My Code” now includes a link to the app
+• New addresses for the privacy policy and support
 ```
 
 - **Beschreibung:**
@@ -264,8 +277,11 @@ Krypta contains no analytics tools and no advertising.
 SAFE TOGETHER
 Report and block contacts and messages right in the chat. We review every report.
 
+SUPPORT KRYPTA (OPTIONAL)
+Krypta is free. If you like, you can leave a tip in Settings. It uses Apple's In-App Purchase and unlocks nothing.
+
 Krypta Chat is developed by Connexa GmbH in Switzerland.
-Privacy policy: https://connexa-gmbh.ch/krypta/datenschutz
+Privacy policy: https://marco-p-keller.github.io/krypta-site/privacy-en.html
 ```
 
 ### Weitere Sprachen (seit 05.10.2026 in App Store Connect)
@@ -284,13 +300,11 @@ in der Version Werbetext, Beschreibung, Neues, Keywords und Support-URL
 - **Neu in dieser Version:**
 
 ```text
-Krypta est désormais une toute nouvelle app iPhone native :
-• Chats de groupe, photos, vidéos, messages vocaux et fichiers, chiffrés de bout en bout
-• Déguisement en calculatrice en option, avec votre code secret et un code d'effacement
-• Réponses, réactions, modification, recherche, archives
-• Les notifications montrent l'expéditeur, jamais le contenu
-• Signaler et bloquer des contacts et des messages
-• Bouton d'urgence et effacement automatique
+• Recommander Krypta : invitez vos amis avec un lien vers l’App Store
+• Noter Krypta : directement depuis les Réglages
+• Soutenir Krypta : un pourboire facultatif qui ne débloque rien
+• Le partage depuis « Mon code » inclut désormais le lien vers l’app
+• Nouvelles adresses pour la confidentialité et l’assistance
 ```
 
 - **Beschreibung:**
@@ -328,8 +342,11 @@ Krypta ne contient aucun outil d'analyse et aucune publicité.
 EN SÉCURITÉ ENSEMBLE
 Signalez et bloquez des contacts et des messages directement dans le chat. Nous examinons chaque signalement.
 
+SOUTENIR KRYPTA (FACULTATIF)
+Krypta est gratuit. Si vous le souhaitez, vous pouvez laisser un pourboire dans les Réglages. Il passe par l’achat intégré d’Apple et ne débloque rien.
+
 Krypta Chat est développée par Connexa GmbH en Suisse.
-Politique de confidentialité : https://connexa-gmbh.ch/krypta/datenschutz
+Politique de confidentialité : https://marco-p-keller.github.io/krypta-site/privacy-fr.html
 ```
 
 #### Italienisch
@@ -341,13 +358,11 @@ Politique de confidentialité : https://connexa-gmbh.ch/krypta/datenschutz
 - **Neu in dieser Version:**
 
 ```text
-Krypta è ora un'app per iPhone completamente nuova e nativa:
-• Chat di gruppo, foto, video, messaggi vocali e file, con crittografia end-to-end
-• Travestimento da calcolatrice facoltativo, con il tuo codice segreto e un codice di cancellazione
-• Risposte, reazioni, modifica, ricerca, archivio
-• Le notifiche mostrano il mittente, mai il contenuto
-• Segnala e blocca contatti e messaggi
-• Pulsante di emergenza e cancellazione automatica
+• Consiglia Krypta: invita gli amici con un link all'App Store
+• Valuta Krypta: direttamente dalle Impostazioni
+• Sostieni Krypta: una mancia facoltativa che non sblocca nulla
+• La condivisione da «Il mio codice» ora include il link all'app
+• Nuovi indirizzi per privacy e assistenza
 ```
 
 - **Beschreibung:**
@@ -385,8 +400,11 @@ Krypta non contiene strumenti di analisi né pubblicità.
 SICURI INSIEME
 Segnala e blocca contatti e messaggi direttamente nella chat. Esaminiamo ogni segnalazione.
 
+SOSTIENI KRYPTA (FACOLTATIVO)
+Krypta è gratuito. Se vuoi, puoi lasciare una mancia nelle Impostazioni. Passa per l'acquisto in-app di Apple e non sblocca nulla.
+
 Krypta Chat è sviluppato da Connexa GmbH in Svizzera.
-Informativa sulla privacy: https://connexa-gmbh.ch/krypta/datenschutz
+Informativa sulla privacy: https://marco-p-keller.github.io/krypta-site/privacy-it.html
 ```
 
 #### Spanisch (Spanien)
@@ -398,13 +416,11 @@ Informativa sulla privacy: https://connexa-gmbh.ch/krypta/datenschutz
 - **Neu in dieser Version:**
 
 ```text
-Krypta es ahora una app para iPhone completamente nueva y nativa:
-• Chats de grupo, fotos, vídeos, mensajes de voz y archivos, con cifrado de extremo a extremo
-• Disfraz de calculadora opcional, con tu propio código secreto y un código de borrado
-• Respuestas, reacciones, edición, búsqueda, archivo
-• Las notificaciones muestran el remitente, nunca el contenido
-• Denunciar y bloquear contactos y mensajes
-• Botón de emergencia y borrado automático
+• Recomendar Krypta: invita a tus amigos con un enlace al App Store
+• Valorar Krypta: directamente desde Ajustes
+• Apoyar Krypta: una propina opcional que no desbloquea nada
+• Compartir desde «Mi código» ahora incluye el enlace a la app
+• Nuevas direcciones de privacidad y soporte
 ```
 
 - **Beschreibung:**
@@ -442,8 +458,11 @@ Krypta no contiene herramientas de análisis ni publicidad.
 SEGUROS JUNTOS
 Denuncia y bloquea contactos y mensajes directamente en el chat. Revisamos cada denuncia.
 
+APOYA A KRYPTA (OPCIONAL)
+Krypta es gratis. Si quieres, puedes dejar una propina en Ajustes. Se hace con la compra dentro de la app de Apple y no desbloquea nada.
+
 Krypta Chat está desarrollada por Connexa GmbH en Suiza.
-Política de privacidad: https://connexa-gmbh.ch/krypta/datenschutz
+Política de privacidad: https://marco-p-keller.github.io/krypta-site/privacy-es.html
 ```
 
 #### Spanisch (Mexiko), wird auch im US-Store durchsucht
@@ -465,13 +484,11 @@ Wie Spanien, aber „videos“, „agregas“, „pueden“, „entre ustedes“
 - **Neu in dieser Version:**
 
 ```text
-Krypta is nu een volledig nieuwe, native iPhone-app:
-• Groepschats, foto's, video's, spraakberichten en bestanden, end-to-end versleuteld
-• Optionele rekenmachine-vermomming met je eigen geheime code en wiscode
-• Antwoorden, reacties, bewerken, zoeken, archief
-• Meldingen tonen de afzender, nooit de inhoud
-• Contacten en berichten melden en blokkeren
-• Noodknop en automatisch wissen
+• Krypta aanbevelen: nodig vrienden uit met een link naar de App Store
+• Krypta beoordelen: direct vanuit Instellingen
+• Krypta steunen: een vrijwillige fooi die niets ontgrendelt
+• Delen vanuit ‘Mijn code’ stuurt nu ook de link naar de app mee
+• Nieuwe adressen voor privacy en support
 ```
 
 - **Beschreibung:**
@@ -509,8 +526,11 @@ Krypta bevat geen analysetools en geen advertenties.
 SAMEN VEILIG
 Meld en blokkeer contacten en berichten direct in de chat. We bekijken elke melding.
 
+KRYPTA STEUNEN (VRIJWILLIG)
+Krypta is gratis. Wil je, dan kun je in Instellingen een fooi geven. Dat gaat via de in-app-aankoop van Apple en ontgrendelt niets.
+
 Krypta Chat wordt ontwikkeld door Connexa GmbH in Zwitserland.
-Privacybeleid: https://connexa-gmbh.ch/krypta/datenschutz
+Privacybeleid: https://marco-p-keller.github.io/krypta-site/privacy-nl.html
 ```
 
 #### Portugiesisch (Brasilien)
@@ -522,13 +542,11 @@ Privacybeleid: https://connexa-gmbh.ch/krypta/datenschutz
 - **Neu in dieser Version:**
 
 ```text
-O Krypta agora é um app para iPhone totalmente novo e nativo:
-• Chats em grupo, fotos, vídeos, mensagens de voz e arquivos, com criptografia de ponta a ponta
-• Disfarce de calculadora opcional, com seu próprio código secreto e um código de apagamento
-• Respostas, reações, edição, busca, arquivo
-• As notificações mostram o remetente, nunca o conteúdo
-• Denunciar e bloquear contatos e mensagens
-• Botão de emergência e apagamento automático
+• Recomendar o Krypta: convide amigos com um link para a App Store
+• Avaliar o Krypta: direto nos Ajustes
+• Apoiar o Krypta: uma gorjeta opcional que não desbloqueia nada
+• Compartilhar em “Meu código” agora inclui o link para o app
+• Novos endereços de privacidade e suporte
 ```
 
 - **Beschreibung:**
@@ -566,8 +584,11 @@ O Krypta não contém ferramentas de análise nem anúncios.
 SEGUROS JUNTOS
 Denuncie e bloqueie contatos e mensagens direto no chat. Analisamos cada denúncia.
 
+APOIE O KRYPTA (OPCIONAL)
+O Krypta é gratuito. Se quiser, você pode deixar uma gorjeta em Ajustes. Ela é feita pela compra no app da Apple e não desbloqueia nada.
+
 O Krypta Chat é desenvolvido pela Connexa GmbH na Suíça.
-Política de privacidade: https://connexa-gmbh.ch/krypta/datenschutz
+Política de privacidade: https://marco-p-keller.github.io/krypta-site/privacy-pt.html
 ```
 
 ### Screenshots
@@ -589,6 +610,35 @@ werden (Guideline 2.3.3). Neu erzeugen:
 
 Texte auf den Bildern: nur, was Build 114 wirklich kann, keine Superlative,
 keine fremden Marken (2.3.7). „Aus der Schweiz" stimmt (Connexa GmbH, Sirnach).
+
+---
+
+## 6. In-App-Käufe (ab 5.0.1): freiwilliges Trinkgeld
+
+Drei Verbrauchsartikel, angelegt am 08.12.2026, Status „In Vorbereitung zur
+Übermittlung“. Der erste In-App-Kauf muss zusammen mit einer App-Version zur
+Prüfung: beim Einreichen von 5.0.1 auf der Versionsseite unter „In-App-Käufe und
+Abos“ genau diese drei auswählen, **nicht** den alten Entwurf „Lifetime Access“
+(`chat.lifetime.60`, nie im Build).
+
+| Verweisname | Produkt-ID | Apple-ID | Preis (Basis Schweiz) |
+|---|---|---|---|
+| Trinkgeld klein | `com.calcchat.ww.tip.small` | 6844299976 | CHF 1.00 |
+| Trinkgeld Kaffee | `com.calcchat.ww.tip.coffee` | 6844299836 | CHF 3.00 |
+| Trinkgeld groß | `com.calcchat.ww.tip.large` | 6844299977 | CHF 10.00 |
+
+- Anzeigenamen (8 Sprachen): Kleines Dankeschön / Kaffee / Großes Dankeschön (DE),
+  Small thank-you / Coffee / Big thank-you (EN), Petit merci / Un café / Grand merci (FR),
+  Piccolo grazie / Un caffè / Grande grazie (IT), Pequeño agradecimiento / Un café /
+  Gran agradecimiento (ES, MX), Klein bedankje / Koffie / Groot bedankje (NL),
+  Pequeno agradecimento / Um café / Grande agradecimento (PT-BR).
+- Beschreibung: „Unterstützt Krypta. Schaltet nichts frei.“ in der jeweiligen Sprache.
+- Verfügbarkeit: dieselben 173 Länder wie die App (ohne China und Frankreich), neue Länder automatisch.
+- Prüfbild: Trinkgeld-Bildschirm aus `KryptaUITests/SupportKryptaUITests` (Demo-Zeilen, nur Debug).
+- Prüfhinweis: „Optional tip, consumable. Unlocks nothing and delivers no content; the app
+  only shows a thank-you message. Location: Settings > "Support Krypta".“
+- Im Code: `Krypta/Services/TipJar.swift`, Bildschirm `Features/Settings/SupportKryptaView.swift`.
+  Zum Testen im Simulator: `Tools/StoreKit/Tips.storekit` (Scheme, nicht im Build).
 
 ---
 
@@ -678,3 +728,52 @@ Program). Der Guard war für 115 grün. Gefunden:
   Prüfung übermittelt** (Status „Warten auf Prüfung“). Guard vorher grün.
 - Offen: Copyright in App Store Connect steht wieder auf „2026 Connexa GmbH /
   Masciali Technologies“ (Abschnitt 4 sagt `2026 Connexa GmbH`); nicht geändert.
+
+## Nachtrag 08.12.2026: 5.0.1 (117) vorbereitet
+
+Umgesetzt nach dem Wachstumsbericht vom 07.12.2026 (Kapitel 1, 4.2, 4.3, 4.4, 5.3).
+
+- **Webseite:** connexa-gmbh.ch war offline (Cloudflare 525). Neue Seite auf GitHub
+  Pages: `https://marco-p-keller.github.io/krypta-site/` (Repo `Marco-P-Keller/krypta-site`),
+  Startseite DE/EN mit häufigen Fragen, Smart App Banner und Kampagnenlink (`ct=web`),
+  Datenschutz und Support in 7 Sprachen, Impressum. Täglicher Erreichbarkeits-Check per
+  GitHub Actions. Die Datenschutzseiten kommen wortgleich aus `privacy.policy.body`.
+- **App Store Connect:** Version 5.0.1 angelegt. Datenschutz-URL (8 Sprachen, gilt ab 5.0.1),
+  Support- und Marketing-URL, Beschreibungen, „Neu in dieser Version“, Keywords DE/EN und
+  englischer Untertitel eingetragen. Altersfreigabe: neue Fragen beantwortet (Geteilter
+  Standort: Nein, Dating und Beziehungen: Nein); „Benutzergenerierte Inhalte“ bleibt Nein,
+  weil Apple damit die weite Verbreitung von Inhalten meint, nicht private Chats; Freigabe
+  bleibt 13+. Produktseitentest „V2“ beendet (Original bleibt). Drei Trinkgelder angelegt
+  (Abschnitt 6).
+- **App 5.0.1 (117):** Bewertungsabfrage (`ReviewPrompt`, `ReviewPromptModifier`), „Krypta
+  weiterempfehlen“, „Krypta bewerten“, „Krypta unterstützen“ (`TipJar`,
+  `SupportKryptaView`), „Freunde einladen“ in der leeren Chatliste, Teilen in „Mein Code“
+  mit Link zur Webseite (`Invite`, siehe unten). Datenschutzerklärung (7 Sprachen) mit neuer Adresse und
+  Abschnitt „Trinkgeld“. UI-Test `SupportKryptaUITests`. App-Review-Sperre grün
+  (Quelltext und Release-Build).
+- **Noch nicht gemacht:** Archiv, Upload und Einreichung (erst nach Test auf dem iPhone
+  und Freigabe durch den User; vorher Guard mit `--bundle <Archiv>` und TestFlight prüfen).
+- **Offen beim User:** DSA-Händlerstatus vor dem ersten Kauf auf „Händler“ umstellen
+  (Codes per Telefon/E-Mail); Small Business Program prüfen (Preispunkte zeigen
+  Erlöse mit 30 % Provision); Copyright-Text mit dem Partner klären; alten Entwurf
+  „Lifetime Access“ löschen oder für Plus behalten; Frankreich (ANSSI); für die Seite
+  connexa-gmbh.ch entweder den Ursprungsserver reparieren oder in Cloudflare
+  Weiterleitungen auf die neuen Seiten einrichten, damit 5.0.0 bis zum Update funktionierende
+  Links zeigt.
+
+## Nachtrag 08.12.2026 (2): Entscheidungen des Users, Webseite, Einladungslink
+
+- **Copyright** in App Store Connect (Version 5.0.1) auf `2026 Connexa GmbH` geändert.
+- **DSA:** bleibt „Nicht-Händler“ (Entscheid des Users nach Hinweis auf das Trinkgeld).
+- **Small Business Program:** Anmeldung am 08.12.2026 abgeschickt (keine weiteren
+  Developer-Konten). Apple bestätigt per E-Mail; der Satz von 15 % gilt danach.
+- **„Lifetime Access“:** Entwurf bleibt liegen und wird nicht eingereicht.
+- **connexa-gmbh.ch:** Hostinger-Paket ist am 08.11.2026 abgelaufen und wird nicht verlängert.
+  Die Seite liegt jetzt statisch auf GitHub Pages (Repo `Marco-P-Keller/connexa-gmbh-site`,
+  gebaut aus `TestWebsiete`, Branch `github-pages`, plus die älteren Seiten aus `Websiete`).
+  `/krypta/datenschutz/` zeigt den Text von Dezember 2026. E-Mails an @connexa-gmbh.ch
+  (auch support@ für Meldungen) laufen über Cloudflare Email Routing an das Postfach der
+  GmbH. Für beides muss der DNS-Eintrag in Cloudflare umgestellt sein (siehe Stand unten).
+- **Einladungslink:** Die App teilt `https://marco-p-keller.github.io/krypta-site/app.html`.
+  Die Seite leitet ein iPhone sofort in den App Store (`ct=invite`), Android später zu
+  Google Play; keine Cookies, keine Zähler. Notes oben angepasst.

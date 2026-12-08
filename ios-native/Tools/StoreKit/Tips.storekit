@@ -1,0 +1,80 @@
+{
+  "identifier" : "4C1E6D2A",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "1.0",
+      "familyShareable" : false,
+      "internalID" : "6755000001",
+      "localizations" : [
+        {
+          "description" : "Unterstützt Krypta. Schaltet nichts frei.",
+          "displayName" : "Kleines Dankeschön",
+          "locale" : "de"
+        },
+        {
+          "description" : "Supports Krypta. Unlocks nothing.",
+          "displayName" : "Small thank-you",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.calcchat.ww.tip.small",
+      "referenceName" : "Trinkgeld klein",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "3.0",
+      "familyShareable" : false,
+      "internalID" : "6755000002",
+      "localizations" : [
+        {
+          "description" : "Unterstützt Krypta. Schaltet nichts frei.",
+          "displayName" : "Kaffee",
+          "locale" : "de"
+        },
+        {
+          "description" : "Supports Krypta. Unlocks nothing.",
+          "displayName" : "Coffee",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.calcchat.ww.tip.coffee",
+      "referenceName" : "Trinkgeld Kaffee",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "10.0",
+      "familyShareable" : false,
+      "internalID" : "6755000003",
+      "localizations" : [
+        {
+          "description" : "Unterstützt Krypta. Schaltet nichts frei.",
+          "displayName" : "Großes Dankeschön",
+          "locale" : "de"
+        },
+        {
+          "description" : "Supports Krypta. Unlocks nothing.",
+          "displayName" : "Big thank-you",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.calcchat.ww.tip.large",
+      "referenceName" : "Trinkgeld groß",
+      "type" : "Consumable"
+    }
+  ],
+  "settings" : {
+    "_developerTeamID" : "B97SQSQBMR",
+    "_locale" : "de",
+    "_storefront" : "CHE"
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

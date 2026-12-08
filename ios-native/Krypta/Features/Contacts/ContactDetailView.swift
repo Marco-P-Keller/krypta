@@ -251,7 +251,7 @@ struct ContactDetailView: View {
                 Label("Code des Kontakts scannen", systemImage: "qrcode.viewfinder")
             }
             if !contact.isVerified {
-                Button { if engine.markVerified(contact.id) { Haptics.success() } } label: {
+                Button { if engine.markVerified(contact.id) { Haptics.success(); ReviewPrompt.noteVerified() } } label: {
                     Label("Als verifiziert markieren", systemImage: "checkmark.seal")
                 }
             }
@@ -275,6 +275,7 @@ struct ContactDetailView: View {
             return
         }
         engine.markVerified(contact.id, method: .qrCode)
+        ReviewPrompt.noteVerified()
         scanResult = String(localized: "Verifiziert. Die Schlüssel stimmen überein.")
     }
 }

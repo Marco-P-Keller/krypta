@@ -67,10 +67,15 @@ struct ChatsView: View {
                     ContentUnavailableView {
                         Label("Keine Chats", systemImage: "bubble.left.and.bubble.right")
                     } description: {
-                        Text("Füge jemanden per QR-Code oder Kennung hinzu.")
+                        Text("Füge jemanden per QR-Code oder Kennung hinzu oder lade Freunde zu Krypta ein.")
                     } actions: {
                         Button("Neuer Chat") { showNewChat = true }
                             .buttonStyle(.borderedProminent)
+                        ShareLink(item: Invite.inviteURL, subject: Text(verbatim: "Krypta Chat"), message: Text(Invite.message)) {
+                            Text("Freunde einladen")
+                        }
+                        .buttonStyle(.bordered)
+                        .accessibilityIdentifier("chats.invite")
                     }
                 } else if !search.isEmpty && chats.isEmpty && hits.isEmpty {
                     ContentUnavailableView.search(text: search)
@@ -78,6 +83,7 @@ struct ChatsView: View {
             }
             .searchable(text: $search, prompt: "Suchen")
             .navigationTitle("Chats")
+            .askForReviewWhenDue()
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { showSettings = true } label: {

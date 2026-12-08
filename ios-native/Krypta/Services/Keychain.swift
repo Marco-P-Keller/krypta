@@ -29,6 +29,8 @@ enum Keychain {
         /// Totmannschalter: nach so vielen Tagen ohne Entsperren alles löschen.
         case deadManDays = "deadman.days"
         case lastUnlock = "deadman.last"
+        /// Bewertungsabfrage: Zähler, wann ein guter Moment ist (ReviewPrompt).
+        case reviewState = "review.state"
 
         var accessibility: CFString {
             switch self {

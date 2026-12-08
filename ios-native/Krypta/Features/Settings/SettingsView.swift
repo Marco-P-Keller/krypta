@@ -185,6 +185,25 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    ShareLink(item: Invite.inviteURL, subject: Text(verbatim: "Krypta Chat"), message: Text(Invite.message)) {
+                        SettingsLabel("Krypta weiterempfehlen", symbol: "square.and.arrow.up.fill", color: .green)
+                    }
+                    .foregroundStyle(.primary)
+                    .accessibilityIdentifier("settings.recommend")
+                    Link(destination: Invite.reviewURL) {
+                        SettingsLabel("Krypta bewerten", symbol: "star.fill", color: .yellow)
+                    }
+                    .foregroundStyle(.primary)
+                    .accessibilityIdentifier("settings.rate")
+                    NavigationLink {
+                        SupportKryptaView()
+                    } label: {
+                        SettingsLabel("Krypta unterstützen", symbol: "heart.fill", color: .pink)
+                    }
+                    .accessibilityIdentifier("settings.tip")
+                }
+
+                Section {
                     Button {
                         if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                     } label: {

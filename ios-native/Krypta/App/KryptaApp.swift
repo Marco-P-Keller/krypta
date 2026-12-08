@@ -38,6 +38,7 @@ struct KryptaApp: App {
                 .environment(model)
                 .background { EmergencyOverlayInstaller(model: model) }
                 .onAppear { model.launch() }
+                .task { await TipJar.finishTransactionUpdates() }
                 .onReceive(NotificationCenter.default.publisher(for: UIApplication.protectedDataDidBecomeAvailableNotification)) { _ in
                     model.launch()
                 }

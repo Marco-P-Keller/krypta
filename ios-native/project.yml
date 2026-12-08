@@ -16,8 +16,8 @@ settings:
     SWIFT_VERSION: "5.10"
     # Über der Flutter-Fassung im Store (4.2.0); die Build-Nummer zählt dort
     # weiter (zuletzt 105, siehe ios-testflight.yml).
-    MARKETING_VERSION: "5.0.0"
-    CURRENT_PROJECT_VERSION: "116"
+    MARKETING_VERSION: "5.0.1"
+    CURRENT_PROJECT_VERSION: "117"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     SWIFT_STRICT_CONCURRENCY: complete
     SWIFT_EMIT_LOC_STRINGS: YES
@@ -171,6 +171,11 @@ schemes:
     build:
       targets:
         Krypta: all
+    # Trinkgeld im Simulator ohne App Store Connect testen. Die Datei liegt
+    # außerhalb des App-Targets und kommt nie in den Build.
+    run:
+      storeKitConfiguration: Tools/StoreKit/Tips.storekit
     test:
+      storeKitConfiguration: Tools/StoreKit/Tips.storekit
       targets:
         - KryptaUITests

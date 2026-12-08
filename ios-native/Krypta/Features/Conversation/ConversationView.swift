@@ -607,6 +607,7 @@ struct ConversationView: View {
         context = nil
         Haptics.confirm()
         Task { await engine.sendAttachment(chatId: chatId, out, caption: caption, options: options) }
+        ReviewPrompt.noteMessageSent()
     }
 
     /// Leiste über der Eingabe: worauf man antwortet oder was man bearbeitet.
@@ -668,6 +669,7 @@ struct ConversationView: View {
         password = nil
         Haptics.confirm()
         Task { await engine.send(chatId: chatId, text: text, options: options) }
+        ReviewPrompt.noteMessageSent()
     }
 }
 

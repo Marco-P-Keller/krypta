@@ -51,7 +51,7 @@ struct MyCodeView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Fertig") { dismiss() } }
                 ToolbarItem(placement: .topBarLeading) {
-                    ShareLink(item: engine.userId) { Image(systemName: "square.and.arrow.up") }
+                    ShareLink(item: Invite.shareText(userId: engine.userId)) { Image(systemName: "square.and.arrow.up") }
                         .accessibilityLabel("Kennung teilen")
                 }
             }

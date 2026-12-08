@@ -16319,43 +16319,43 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Krypta Chat: Datenschutzerklärung\n\nStand: Oktober 2026\nOnline: https://connexa-gmbh.ch/krypta/datenschutz\n\n1. Verantwortlicher\nConnexa GmbH, Wilerstrasse 82, 8370 Sirnach, Schweiz\nDatenschutz: privacy@connexa-gmbh.ch\nSupport: support@connexa-gmbh.ch\n\n2. Welche Daten verarbeitet werden\nKrypta verarbeitet so wenig Daten wie technisch möglich:\n• Eine anonyme Kennung (Firebase Authentication). Keine E-Mail, kein Name, keine Telefonnummer.\n• Deine öffentlichen Schlüssel und eine signierte Liste ihrer Änderungen (Key Transparency), damit andere dir verschlüsselt schreiben können.\n• Ein Push-Token (Firebase Cloud Messaging), damit dein iPhone neue Nachrichten melden kann.\n• Deine Nachrichten und Anhänge (Fotos, Videos, Sprachnachrichten, Dateien), aber nur Ende-zu-Ende-verschlüsselt und nur bis zur Zustellung.\n• Meldungen: Meldest du einen Kontakt oder eine Nachricht, geht eine E-Mail an unseren Support mit beiden Kennungen und, falls du eine Nachricht meldest, deren Text. Du siehst alles vor dem Senden.\nNicht erhoben werden: Adressbuch, Standort, Werbe-Kennungen, Nutzungsstatistiken.\n\n3. Verschlüsselung\nNachrichten und Anhänge sind Ende-zu-Ende-verschlüsselt (Signal-Protokoll: X3DH und Double Ratchet, XChaCha20-Poly1305). Der Server und wir können sie nie lesen. Auf deinem iPhone liegen Chats verschlüsselt, der Schlüssel im Schlüsselbund, nichts davon in Backups.\n\n4. Speicherdauer\n• Nachrichten: vom Server gelöscht, sobald dein Kontakt sie empfangen hat; nie abgeholte spätestens nach 24 Stunden.\n• Anhänge: gelöscht, sobald alle Empfänger sie geladen haben; spätestens nach 48 Stunden.\n• Kennung, öffentliche Schlüssel, Push-Token: bis du dein Konto löschst.\n• Meldungen: so lange, wie die Bearbeitung es erfordert, höchstens 12 Monate.\n\n5. Empfänger und Übermittlung\nWir verkaufen keine Daten und geben sie nicht für Werbung weiter. Als Auftragsverarbeiter setzen wir Google Firebase ein (Authentication, Firestore, Cloud Storage, Cloud Messaging, Cloud Functions). Die Server stehen in den USA; die Übermittlung stützt sich auf die Standardvertragsklauseln der EU-Kommission und das Swiss-US Data Privacy Framework. Mitteilungen stellt Apple (Apple Push Notification Service) zu, ohne Nachrichteninhalt.\n\n6. Keine Tracker\nKrypta enthält keine Analyse-Werkzeuge, keine Werbung und keine Tracker.\n\n7. Löschen\nDu kannst jederzeit alles unwiderruflich löschen: in den Einstellungen mit „Alles löschen\", mit dem Löschcode im Rechner, mit dem Notfallknopf, nach fünf falschen Tresor-Passwörtern oder automatisch, wenn du Krypta eine von dir gewählte Zeit nicht entsperrst. Gelöscht werden die Daten auf dem Gerät und dein Konto auf dem Server.\n\n8. Deine Rechte\nNach dem Schweizer Datenschutzgesetz und, soweit anwendbar, der DSGVO hast du das Recht auf Auskunft, Berichtigung, Löschung, Datenübertragbarkeit und Widerspruch sowie auf Beschwerde bei einer Aufsichtsbehörde (in der Schweiz: EDÖB). Weil Krypta keine Namen kennt, brauchen wir für Anfragen deine Krypta-Kennung. Schreib an privacy@connexa-gmbh.ch.\n\n9. Änderungen\nDiese Erklärung kann sich ändern. Die aktuelle Fassung steht immer in der App und unter der Adresse oben."
+            "value": "Krypta Chat: Datenschutzerklärung\n\nStand: Dezember 2026\nOnline: https://marco-p-keller.github.io/krypta-site/privacy.html\n\n1. Verantwortlicher\nConnexa GmbH, Wilerstrasse 82, 8370 Sirnach, Schweiz\nDatenschutz: privacy@connexa-gmbh.ch\nSupport: support@connexa-gmbh.ch\n\n2. Welche Daten verarbeitet werden\nKrypta verarbeitet so wenig Daten wie technisch möglich:\n• Eine anonyme Kennung (Firebase Authentication). Keine E-Mail, kein Name, keine Telefonnummer.\n• Deine öffentlichen Schlüssel und eine signierte Liste ihrer Änderungen (Key Transparency), damit andere dir verschlüsselt schreiben können.\n• Ein Push-Token (Firebase Cloud Messaging), damit dein iPhone neue Nachrichten melden kann.\n• Deine Nachrichten und Anhänge (Fotos, Videos, Sprachnachrichten, Dateien), aber nur Ende-zu-Ende-verschlüsselt und nur bis zur Zustellung.\n• Meldungen: Meldest du einen Kontakt oder eine Nachricht, geht eine E-Mail an unseren Support mit beiden Kennungen und, falls du eine Nachricht meldest, deren Text. Du siehst alles vor dem Senden.\nNicht erhoben werden: Adressbuch, Standort, Werbe-Kennungen, Nutzungsstatistiken.\n\n3. Verschlüsselung\nNachrichten und Anhänge sind Ende-zu-Ende-verschlüsselt (Signal-Protokoll: X3DH und Double Ratchet, XChaCha20-Poly1305). Der Server und wir können sie nie lesen. Auf deinem iPhone liegen Chats verschlüsselt, der Schlüssel im Schlüsselbund, nichts davon in Backups.\n\n4. Speicherdauer\n• Nachrichten: vom Server gelöscht, sobald dein Kontakt sie empfangen hat; nie abgeholte spätestens nach 24 Stunden.\n• Anhänge: gelöscht, sobald alle Empfänger sie geladen haben; spätestens nach 48 Stunden.\n• Kennung, öffentliche Schlüssel, Push-Token: bis du dein Konto löschst.\n• Meldungen: so lange, wie die Bearbeitung es erfordert, höchstens 12 Monate.\n\n5. Empfänger und Übermittlung\nWir verkaufen keine Daten und geben sie nicht für Werbung weiter. Als Auftragsverarbeiter setzen wir Google Firebase ein (Authentication, Firestore, Cloud Storage, Cloud Messaging, Cloud Functions). Die Server stehen in den USA; die Übermittlung stützt sich auf die Standardvertragsklauseln der EU-Kommission und das Swiss-US Data Privacy Framework. Mitteilungen stellt Apple (Apple Push Notification Service) zu, ohne Nachrichteninhalt.\n\n6. Trinkgeld\nTrinkgeld ist freiwillig und schaltet nichts frei. Den Kauf wickelt Apple über den In-App-Kauf ab; wir erhalten keine Zahlungsdaten und keinen Namen, nur anonyme Verkaufszahlen von Apple. Krypta speichert dazu nichts auf dem Server.\n\n7. Keine Tracker\nKrypta enthält keine Analyse-Werkzeuge, keine Werbung und keine Tracker.\n\n8. Löschen\nDu kannst jederzeit alles unwiderruflich löschen: in den Einstellungen mit „Alles löschen\", mit dem Löschcode im Rechner, mit dem Notfallknopf, nach fünf falschen Tresor-Passwörtern oder automatisch, wenn du Krypta eine von dir gewählte Zeit nicht entsperrst. Gelöscht werden die Daten auf dem Gerät und dein Konto auf dem Server.\n\n9. Deine Rechte\nNach dem Schweizer Datenschutzgesetz und, soweit anwendbar, der DSGVO hast du das Recht auf Auskunft, Berichtigung, Löschung, Datenübertragbarkeit und Widerspruch sowie auf Beschwerde bei einer Aufsichtsbehörde (in der Schweiz: EDÖB). Weil Krypta keine Namen kennt, brauchen wir für Anfragen deine Krypta-Kennung. Schreib an privacy@connexa-gmbh.ch.\n\n10. Änderungen\nDiese Erklärung kann sich ändern. Die aktuelle Fassung steht immer in der App und unter der Adresse oben."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Krypta Chat: Privacy Policy\n\nLast updated: October 2026\nOnline: https://connexa-gmbh.ch/krypta/datenschutz\n\n1. Controller\nConnexa GmbH, Wilerstrasse 82, 8370 Sirnach, Switzerland\nPrivacy: privacy@connexa-gmbh.ch\nSupport: support@connexa-gmbh.ch\n\n2. What data is processed\nKrypta processes as little data as technically possible:\n• An anonymous identifier (Firebase Authentication). No email, no name, no phone number.\n• Your public keys and a signed log of their changes (key transparency), so others can write to you encrypted.\n• A push token (Firebase Cloud Messaging), so your iPhone can notify you of new messages.\n• Your messages and attachments (photos, videos, voice messages, files), but only end-to-end encrypted and only until delivery.\n• Reports: if you report a contact or a message, an email goes to our support with both identifiers and, if you report a message, its text. You see everything before sending.\nNot collected: address book, location, advertising identifiers, usage statistics.\n\n3. Encryption\nMessages and attachments are end-to-end encrypted (Signal protocol: X3DH and Double Ratchet, XChaCha20-Poly1305). Neither the server nor we can ever read them. On your iPhone, chats are stored encrypted, the key in the Keychain, none of it in backups.\n\n4. Retention\n• Messages: deleted from the server as soon as your contact has received them; never-collected ones after 24 hours at the latest.\n• Attachments: deleted as soon as all recipients have downloaded them; after 48 hours at the latest.\n• Identifier, public keys, push token: until you delete your account.\n• Reports: as long as handling requires, at most 12 months.\n\n5. Recipients and transfers\nWe do not sell data or share it for advertising. We use Google Firebase as a processor (Authentication, Firestore, Cloud Storage, Cloud Messaging, Cloud Functions). The servers are located in the USA; transfers rely on the European Commission's Standard Contractual Clauses and the Swiss-U.S. Data Privacy Framework. Notifications are delivered by Apple (Apple Push Notification service), without message content.\n\n6. No trackers\nKrypta contains no analytics tools, no advertising and no trackers.\n\n7. Deletion\nYou can irreversibly delete everything at any time: in Settings with \"Erase Everything\", with the erase code in the calculator, with the emergency button, after five wrong vault passwords, or automatically if you do not unlock Krypta for a period you choose. This deletes the data on the device and your account on the server.\n\n8. Your rights\nUnder the Swiss Federal Act on Data Protection and, where applicable, the GDPR, you have the right to access, rectification, erasure, data portability and objection, and to lodge a complaint with a supervisory authority (in Switzerland: the FDPIC). Because Krypta knows no names, we need your Krypta ID for requests. Write to privacy@connexa-gmbh.ch.\n\n9. Changes\nThis policy may change. The current version is always available in the app and at the address above."
+            "value": "Krypta Chat: Privacy Policy\n\nLast updated: December 2026\nOnline: https://marco-p-keller.github.io/krypta-site/privacy-en.html\n\n1. Controller\nConnexa GmbH, Wilerstrasse 82, 8370 Sirnach, Switzerland\nPrivacy: privacy@connexa-gmbh.ch\nSupport: support@connexa-gmbh.ch\n\n2. What data is processed\nKrypta processes as little data as technically possible:\n• An anonymous identifier (Firebase Authentication). No email, no name, no phone number.\n• Your public keys and a signed log of their changes (key transparency), so others can write to you encrypted.\n• A push token (Firebase Cloud Messaging), so your iPhone can notify you of new messages.\n• Your messages and attachments (photos, videos, voice messages, files), but only end-to-end encrypted and only until delivery.\n• Reports: if you report a contact or a message, an email goes to our support with both identifiers and, if you report a message, its text. You see everything before sending.\nNot collected: address book, location, advertising identifiers, usage statistics.\n\n3. Encryption\nMessages and attachments are end-to-end encrypted (Signal protocol: X3DH and Double Ratchet, XChaCha20-Poly1305). Neither the server nor we can ever read them. On your iPhone, chats are stored encrypted, the key in the Keychain, none of it in backups.\n\n4. Retention\n• Messages: deleted from the server as soon as your contact has received them; never-collected ones after 24 hours at the latest.\n• Attachments: deleted as soon as all recipients have downloaded them; after 48 hours at the latest.\n• Identifier, public keys, push token: until you delete your account.\n• Reports: as long as handling requires, at most 12 months.\n\n5. Recipients and transfers\nWe do not sell data or share it for advertising. We use Google Firebase as a processor (Authentication, Firestore, Cloud Storage, Cloud Messaging, Cloud Functions). The servers are located in the USA; transfers rely on the European Commission's Standard Contractual Clauses and the Swiss-U.S. Data Privacy Framework. Notifications are delivered by Apple (Apple Push Notification service), without message content.\n\n6. Tips\nTips are voluntary and unlock nothing. Apple handles the purchase through In-App Purchase; we receive no payment details and no name, only anonymous sales figures from Apple. Krypta stores nothing about it on the server.\n\n7. No trackers\nKrypta contains no analytics tools, no advertising and no trackers.\n\n8. Deletion\nYou can irreversibly delete everything at any time: in Settings with \"Erase Everything\", with the erase code in the calculator, with the emergency button, after five wrong vault passwords, or automatically if you do not unlock Krypta for a period you choose. This deletes the data on the device and your account on the server.\n\n9. Your rights\nUnder the Swiss Federal Act on Data Protection and, where applicable, the GDPR, you have the right to access, rectification, erasure, data portability and objection, and to lodge a complaint with a supervisory authority (in Switzerland: the FDPIC). Because Krypta knows no names, we need your Krypta ID for requests. Write to privacy@connexa-gmbh.ch.\n\n10. Changes\nThis policy may change. The current version is always available in the app and at the address above."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Krypta Chat: Política de privacidad\n\nÚltima actualización: octubre de 2026\nEn línea: https://connexa-gmbh.ch/krypta/datenschutz\n\n1. Responsable\nConnexa GmbH, Wilerstrasse 82, 8370 Sirnach, Suiza\nPrivacidad: privacy@connexa-gmbh.ch\nSoporte: support@connexa-gmbh.ch\n\n2. Qué datos se tratan\nKrypta trata tan pocos datos como es técnicamente posible:\n• Un identificador anónimo (Firebase Authentication). Sin correo electrónico, sin nombre, sin número de teléfono.\n• Tus claves públicas y un registro firmado de sus cambios (transparencia de claves), para que otros puedan escribirte de forma cifrada.\n• Un token push (Firebase Cloud Messaging), para que tu iPhone pueda avisarte de mensajes nuevos.\n• Tus mensajes y adjuntos (fotos, vídeos, mensajes de voz, archivos), pero solo cifrados de extremo a extremo y solo hasta su entrega.\n• Denuncias: si denuncias a un contacto o un mensaje, se envía un correo a nuestro soporte con ambos identificadores y, si denuncias un mensaje, su texto. Lo ves todo antes de enviarlo.\nNo se recogen: agenda de contactos, ubicación, identificadores publicitarios, estadísticas de uso.\n\n3. Cifrado\nLos mensajes y adjuntos están cifrados de extremo a extremo (protocolo Signal: X3DH y Double Ratchet, XChaCha20-Poly1305). Ni el servidor ni nosotros podemos leerlos nunca. En tu iPhone, los chats se guardan cifrados, la clave en el llavero, nada de ello en copias de seguridad.\n\n4. Plazos de conservación\n• Mensajes: se borran del servidor en cuanto tu contacto los ha recibido; los nunca recogidos, a más tardar a las 24 horas.\n• Adjuntos: se borran en cuanto todos los destinatarios los han descargado; a más tardar a las 48 horas.\n• Identificador, claves públicas, token push: hasta que borres tu cuenta.\n• Denuncias: mientras lo requiera su tramitación, como máximo 12 meses.\n\n5. Destinatarios y transferencias\nNo vendemos datos ni los compartimos con fines publicitarios. Usamos Google Firebase como encargado del tratamiento (Authentication, Firestore, Cloud Storage, Cloud Messaging, Cloud Functions). Los servidores están en EE. UU.; las transferencias se basan en las cláusulas contractuales tipo de la Comisión Europea y en el Swiss-U.S. Data Privacy Framework. Las notificaciones las entrega Apple (Apple Push Notification service), sin contenido de los mensajes.\n\n6. Sin rastreadores\nKrypta no contiene herramientas de análisis, ni publicidad, ni rastreadores.\n\n7. Borrado\nPuedes borrarlo todo de forma irreversible en cualquier momento: en Ajustes con «Borrar todo», con el código de borrado en la calculadora, con el botón de emergencia, tras cinco contraseñas de la bóveda incorrectas o automáticamente si no desbloqueas Krypta durante el tiempo que elijas. Se borran los datos del dispositivo y tu cuenta en el servidor.\n\n8. Tus derechos\nSegún la ley suiza de protección de datos y, cuando proceda, el RGPD, tienes derecho de acceso, rectificación, supresión, portabilidad y oposición, así como a presentar una reclamación ante una autoridad de control (en Suiza: el PFPDT). Como Krypta no conoce nombres, para cualquier solicitud necesitamos tu ID de Krypta. Escribe a privacy@connexa-gmbh.ch.\n\n9. Cambios\nEsta política puede cambiar. La versión actual está siempre en la app y en la dirección indicada arriba."
+            "value": "Krypta Chat: Política de privacidad\n\nÚltima actualización: diciembre de 2026\nEn línea: https://marco-p-keller.github.io/krypta-site/privacy-es.html\n\n1. Responsable\nConnexa GmbH, Wilerstrasse 82, 8370 Sirnach, Suiza\nPrivacidad: privacy@connexa-gmbh.ch\nSoporte: support@connexa-gmbh.ch\n\n2. Qué datos se tratan\nKrypta trata tan pocos datos como es técnicamente posible:\n• Un identificador anónimo (Firebase Authentication). Sin correo electrónico, sin nombre, sin número de teléfono.\n• Tus claves públicas y un registro firmado de sus cambios (transparencia de claves), para que otros puedan escribirte de forma cifrada.\n• Un token push (Firebase Cloud Messaging), para que tu iPhone pueda avisarte de mensajes nuevos.\n• Tus mensajes y adjuntos (fotos, vídeos, mensajes de voz, archivos), pero solo cifrados de extremo a extremo y solo hasta su entrega.\n• Denuncias: si denuncias a un contacto o un mensaje, se envía un correo a nuestro soporte con ambos identificadores y, si denuncias un mensaje, su texto. Lo ves todo antes de enviarlo.\nNo se recogen: agenda de contactos, ubicación, identificadores publicitarios, estadísticas de uso.\n\n3. Cifrado\nLos mensajes y adjuntos están cifrados de extremo a extremo (protocolo Signal: X3DH y Double Ratchet, XChaCha20-Poly1305). Ni el servidor ni nosotros podemos leerlos nunca. En tu iPhone, los chats se guardan cifrados, la clave en el llavero, nada de ello en copias de seguridad.\n\n4. Plazos de conservación\n• Mensajes: se borran del servidor en cuanto tu contacto los ha recibido; los nunca recogidos, a más tardar a las 24 horas.\n• Adjuntos: se borran en cuanto todos los destinatarios los han descargado; a más tardar a las 48 horas.\n• Identificador, claves públicas, token push: hasta que borres tu cuenta.\n• Denuncias: mientras lo requiera su tramitación, como máximo 12 meses.\n\n5. Destinatarios y transferencias\nNo vendemos datos ni los compartimos con fines publicitarios. Usamos Google Firebase como encargado del tratamiento (Authentication, Firestore, Cloud Storage, Cloud Messaging, Cloud Functions). Los servidores están en EE. UU.; las transferencias se basan en las cláusulas contractuales tipo de la Comisión Europea y en el Swiss-U.S. Data Privacy Framework. Las notificaciones las entrega Apple (Apple Push Notification service), sin contenido de los mensajes.\n\n6. Propinas\nLas propinas son voluntarias y no desbloquean nada. Apple gestiona la compra mediante compras dentro de la app; no recibimos datos de pago ni tu nombre, solo cifras de ventas anónimas de Apple. Krypta no guarda nada al respecto en el servidor.\n\n7. Sin rastreadores\nKrypta no contiene herramientas de análisis, ni publicidad, ni rastreadores.\n\n8. Borrado\nPuedes borrarlo todo de forma irreversible en cualquier momento: en Ajustes con «Borrar todo», con el código de borrado en la calculadora, con el botón de emergencia, tras cinco contraseñas de la bóveda incorrectas o automáticamente si no desbloqueas Krypta durante el tiempo que elijas. Se borran los datos del dispositivo y tu cuenta en el servidor.\n\n9. Tus derechos\nSegún la ley suiza de protección de datos y, cuando proceda, el RGPD, tienes derecho de acceso, rectificación, supresión, portabilidad y oposición, así como a presentar una reclamación ante una autoridad de control (en Suiza: el PFPDT). Como Krypta no conoce nombres, para cualquier solicitud necesitamos tu ID de Krypta. Escribe a privacy@connexa-gmbh.ch.\n\n10. Cambios\nEsta política puede cambiar. La versión actual está siempre en la app y en la dirección indicada arriba."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Krypta Chat : Politique de confidentialité\n\nDernière mise à jour : octobre 2026\nEn ligne : https://connexa-gmbh.ch/krypta/datenschutz\n\n1. Responsable du traitement\nConnexa GmbH, Wilerstrasse 82, 8370 Sirnach, Suisse\nProtection des données : privacy@connexa-gmbh.ch\nAssistance : support@connexa-gmbh.ch\n\n2. Données traitées\nKrypta traite aussi peu de données que techniquement possible :\n• Un identifiant anonyme (Firebase Authentication). Pas d’e-mail, pas de nom, pas de numéro de téléphone.\n• Tes clés publiques et un journal signé de leurs changements (transparence des clés), pour que d’autres puissent t’écrire de façon chiffrée.\n• Un jeton push (Firebase Cloud Messaging), pour que ton iPhone puisse signaler les nouveaux messages.\n• Tes messages et pièces jointes (photos, vidéos, messages vocaux, fichiers), mais uniquement chiffrés de bout en bout et uniquement jusqu’à leur remise.\n• Signalements : si tu signales un contact ou un message, un e-mail part vers notre assistance avec les deux identifiants et, si tu signales un message, son texte. Tu vois tout avant l’envoi.\nNon collectés : carnet d’adresses, localisation, identifiants publicitaires, statistiques d’utilisation.\n\n3. Chiffrement\nLes messages et pièces jointes sont chiffrés de bout en bout (protocole Signal : X3DH et Double Ratchet, XChaCha20-Poly1305). Ni le serveur ni nous ne pouvons jamais les lire. Sur ton iPhone, les discussions sont stockées chiffrées, la clé dans le trousseau, rien dans les sauvegardes.\n\n4. Durée de conservation\n• Messages : supprimés du serveur dès que ton contact les a reçus ; ceux jamais récupérés au plus tard après 24 heures.\n• Pièces jointes : supprimées dès que tous les destinataires les ont téléchargées ; au plus tard après 48 heures.\n• Identifiant, clés publiques, jeton push : jusqu’à la suppression de ton compte.\n• Signalements : aussi longtemps que leur traitement l’exige, 12 mois au maximum.\n\n5. Destinataires et transferts\nNous ne vendons pas de données et ne les partageons pas à des fins publicitaires. Nous utilisons Google Firebase comme sous-traitant (Authentication, Firestore, Cloud Storage, Cloud Messaging, Cloud Functions). Les serveurs se trouvent aux États-Unis ; les transferts reposent sur les clauses contractuelles types de la Commission européenne et sur le Swiss-U.S. Data Privacy Framework. Les notifications sont remises par Apple (Apple Push Notification service), sans contenu de message.\n\n6. Aucun traceur\nKrypta ne contient aucun outil d’analyse, aucune publicité et aucun traceur.\n\n7. Suppression\nTu peux tout supprimer de façon irréversible à tout moment : dans les Réglages avec « Tout effacer », avec le code d’effacement dans la calculatrice, avec le bouton d’urgence, après cinq mots de passe du coffre erronés, ou automatiquement si tu ne déverrouilles pas Krypta pendant une durée que tu choisis. Cela supprime les données de l’appareil et ton compte sur le serveur.\n\n8. Tes droits\nSelon la loi suisse sur la protection des données et, le cas échéant, le RGPD, tu as le droit d’accès, de rectification, d’effacement, à la portabilité des données et d’opposition, ainsi que le droit de déposer une plainte auprès d’une autorité de contrôle (en Suisse : le PFPDT). Comme Krypta ne connaît aucun nom, nous avons besoin de ton identifiant Krypta pour toute demande. Écris à privacy@connexa-gmbh.ch.\n\n9. Modifications\nCette politique peut changer. La version actuelle est toujours disponible dans l’app et à l’adresse ci-dessus."
+            "value": "Krypta Chat : Politique de confidentialité\n\nDernière mise à jour : décembre 2026\nEn ligne : https://marco-p-keller.github.io/krypta-site/privacy-fr.html\n\n1. Responsable du traitement\nConnexa GmbH, Wilerstrasse 82, 8370 Sirnach, Suisse\nProtection des données : privacy@connexa-gmbh.ch\nAssistance : support@connexa-gmbh.ch\n\n2. Données traitées\nKrypta traite aussi peu de données que techniquement possible :\n• Un identifiant anonyme (Firebase Authentication). Pas d’e-mail, pas de nom, pas de numéro de téléphone.\n• Tes clés publiques et un journal signé de leurs changements (transparence des clés), pour que d’autres puissent t’écrire de façon chiffrée.\n• Un jeton push (Firebase Cloud Messaging), pour que ton iPhone puisse signaler les nouveaux messages.\n• Tes messages et pièces jointes (photos, vidéos, messages vocaux, fichiers), mais uniquement chiffrés de bout en bout et uniquement jusqu’à leur remise.\n• Signalements : si tu signales un contact ou un message, un e-mail part vers notre assistance avec les deux identifiants et, si tu signales un message, son texte. Tu vois tout avant l’envoi.\nNon collectés : carnet d’adresses, localisation, identifiants publicitaires, statistiques d’utilisation.\n\n3. Chiffrement\nLes messages et pièces jointes sont chiffrés de bout en bout (protocole Signal : X3DH et Double Ratchet, XChaCha20-Poly1305). Ni le serveur ni nous ne pouvons jamais les lire. Sur ton iPhone, les discussions sont stockées chiffrées, la clé dans le trousseau, rien dans les sauvegardes.\n\n4. Durée de conservation\n• Messages : supprimés du serveur dès que ton contact les a reçus ; ceux jamais récupérés au plus tard après 24 heures.\n• Pièces jointes : supprimées dès que tous les destinataires les ont téléchargées ; au plus tard après 48 heures.\n• Identifiant, clés publiques, jeton push : jusqu’à la suppression de ton compte.\n• Signalements : aussi longtemps que leur traitement l’exige, 12 mois au maximum.\n\n5. Destinataires et transferts\nNous ne vendons pas de données et ne les partageons pas à des fins publicitaires. Nous utilisons Google Firebase comme sous-traitant (Authentication, Firestore, Cloud Storage, Cloud Messaging, Cloud Functions). Les serveurs se trouvent aux États-Unis ; les transferts reposent sur les clauses contractuelles types de la Commission européenne et sur le Swiss-U.S. Data Privacy Framework. Les notifications sont remises par Apple (Apple Push Notification service), sans contenu de message.\n\n6. Pourboires\nLes pourboires sont facultatifs et ne débloquent rien. Apple gère l’achat via l’achat intégré ; nous ne recevons ni données de paiement ni nom, seulement des chiffres de vente anonymes d’Apple. Krypta n’enregistre rien à ce sujet sur le serveur.\n\n7. Aucun traceur\nKrypta ne contient aucun outil d’analyse, aucune publicité et aucun traceur.\n\n8. Suppression\nTu peux tout supprimer de façon irréversible à tout moment : dans les Réglages avec « Tout effacer », avec le code d’effacement dans la calculatrice, avec le bouton d’urgence, après cinq mots de passe du coffre erronés, ou automatiquement si tu ne déverrouilles pas Krypta pendant une durée que tu choisis. Cela supprime les données de l’appareil et ton compte sur le serveur.\n\n9. Tes droits\nSelon la loi suisse sur la protection des données et, le cas échéant, le RGPD, tu as le droit d’accès, de rectification, d’effacement, à la portabilité des données et d’opposition, ainsi que le droit de déposer une plainte auprès d’une autorité de contrôle (en Suisse : le PFPDT). Comme Krypta ne connaît aucun nom, nous avons besoin de ton identifiant Krypta pour toute demande. Écris à privacy@connexa-gmbh.ch.\n\n10. Modifications\nCette politique peut changer. La version actuelle est toujours disponible dans l’app et à l’adresse ci-dessus."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Krypta Chat: Informativa sulla privacy\n\nUltimo aggiornamento: ottobre 2026\nOnline: https://connexa-gmbh.ch/krypta/datenschutz\n\n1. Titolare del trattamento\nConnexa GmbH, Wilerstrasse 82, 8370 Sirnach, Svizzera\nPrivacy: privacy@connexa-gmbh.ch\nAssistenza: support@connexa-gmbh.ch\n\n2. Quali dati vengono trattati\nKrypta tratta il minor numero di dati tecnicamente possibile:\n• Un identificativo anonimo (Firebase Authentication). Nessuna e-mail, nessun nome, nessun numero di telefono.\n• Le tue chiavi pubbliche e un registro firmato delle loro modifiche (key transparency), così che altri possano scriverti in modo cifrato.\n• Un token push (Firebase Cloud Messaging), così che il tuo iPhone possa segnalarti i nuovi messaggi.\n• I tuoi messaggi e allegati (foto, video, messaggi vocali, file), ma solo cifrati end-to-end e solo fino alla consegna.\n• Segnalazioni: se segnali un contatto o un messaggio, parte un'e-mail al nostro supporto con entrambi gli identificativi e, se segnali un messaggio, il suo testo. Vedi tutto prima dell'invio.\nNon vengono raccolti: rubrica, posizione, identificativi pubblicitari, statistiche d'uso.\n\n3. Crittografia\nMessaggi e allegati sono cifrati end-to-end (protocollo Signal: X3DH e Double Ratchet, XChaCha20-Poly1305). Né il server né noi possiamo mai leggerli. Sul tuo iPhone le chat sono salvate cifrate, la chiave nel portachiavi, niente nei backup.\n\n4. Conservazione\n• Messaggi: cancellati dal server non appena il tuo contatto li ha ricevuti; quelli mai ritirati al più tardi dopo 24 ore.\n• Allegati: cancellati non appena tutti i destinatari li hanno scaricati; al più tardi dopo 48 ore.\n• Identificativo, chiavi pubbliche, token push: finché non elimini il tuo account.\n• Segnalazioni: per il tempo necessario alla gestione, al massimo 12 mesi.\n\n5. Destinatari e trasferimenti\nNon vendiamo dati e non li condividiamo per scopi pubblicitari. Utilizziamo Google Firebase come responsabile del trattamento (Authentication, Firestore, Cloud Storage, Cloud Messaging, Cloud Functions). I server si trovano negli Stati Uniti; i trasferimenti si basano sulle clausole contrattuali tipo della Commissione europea e sullo Swiss-U.S. Data Privacy Framework. Le notifiche sono consegnate da Apple (Apple Push Notification service), senza il contenuto dei messaggi.\n\n6. Nessun tracker\nKrypta non contiene strumenti di analisi, pubblicità né tracker.\n\n7. Cancellazione\nPuoi cancellare tutto in modo irreversibile in qualsiasi momento: nelle Impostazioni con «Cancella tutto», con il codice di cancellazione nella calcolatrice, con il pulsante di emergenza, dopo cinque password della cassaforte errate o automaticamente se non sblocchi Krypta per un periodo da te scelto. Vengono cancellati i dati sul dispositivo e il tuo account sul server.\n\n8. I tuoi diritti\nAi sensi della legge svizzera sulla protezione dei dati e, ove applicabile, del GDPR, hai diritto di accesso, rettifica, cancellazione, portabilità e opposizione, nonché di proporre reclamo a un'autorità di controllo (in Svizzera: l'IFPDT). Poiché Krypta non conosce nomi, per qualsiasi richiesta ci serve il tuo ID Krypta. Scrivi a privacy@connexa-gmbh.ch.\n\n9. Modifiche\nQuesta informativa può cambiare. La versione aggiornata è sempre disponibile nell'app e all'indirizzo indicato sopra."
+            "value": "Krypta Chat: Informativa sulla privacy\n\nUltimo aggiornamento: dicembre 2026\nOnline: https://marco-p-keller.github.io/krypta-site/privacy-it.html\n\n1. Titolare del trattamento\nConnexa GmbH, Wilerstrasse 82, 8370 Sirnach, Svizzera\nPrivacy: privacy@connexa-gmbh.ch\nAssistenza: support@connexa-gmbh.ch\n\n2. Quali dati vengono trattati\nKrypta tratta il minor numero di dati tecnicamente possibile:\n• Un identificativo anonimo (Firebase Authentication). Nessuna e-mail, nessun nome, nessun numero di telefono.\n• Le tue chiavi pubbliche e un registro firmato delle loro modifiche (key transparency), così che altri possano scriverti in modo cifrato.\n• Un token push (Firebase Cloud Messaging), così che il tuo iPhone possa segnalarti i nuovi messaggi.\n• I tuoi messaggi e allegati (foto, video, messaggi vocali, file), ma solo cifrati end-to-end e solo fino alla consegna.\n• Segnalazioni: se segnali un contatto o un messaggio, parte un'e-mail al nostro supporto con entrambi gli identificativi e, se segnali un messaggio, il suo testo. Vedi tutto prima dell'invio.\nNon vengono raccolti: rubrica, posizione, identificativi pubblicitari, statistiche d'uso.\n\n3. Crittografia\nMessaggi e allegati sono cifrati end-to-end (protocollo Signal: X3DH e Double Ratchet, XChaCha20-Poly1305). Né il server né noi possiamo mai leggerli. Sul tuo iPhone le chat sono salvate cifrate, la chiave nel portachiavi, niente nei backup.\n\n4. Conservazione\n• Messaggi: cancellati dal server non appena il tuo contatto li ha ricevuti; quelli mai ritirati al più tardi dopo 24 ore.\n• Allegati: cancellati non appena tutti i destinatari li hanno scaricati; al più tardi dopo 48 ore.\n• Identificativo, chiavi pubbliche, token push: finché non elimini il tuo account.\n• Segnalazioni: per il tempo necessario alla gestione, al massimo 12 mesi.\n\n5. Destinatari e trasferimenti\nNon vendiamo dati e non li condividiamo per scopi pubblicitari. Utilizziamo Google Firebase come responsabile del trattamento (Authentication, Firestore, Cloud Storage, Cloud Messaging, Cloud Functions). I server si trovano negli Stati Uniti; i trasferimenti si basano sulle clausole contrattuali tipo della Commissione europea e sullo Swiss-U.S. Data Privacy Framework. Le notifiche sono consegnate da Apple (Apple Push Notification service), senza il contenuto dei messaggi.\n\n6. Mance\nLe mance sono facoltative e non sbloccano nulla. L'acquisto è gestito da Apple tramite acquisto in-app; non riceviamo dati di pagamento né il tuo nome, solo dati di vendita anonimi da Apple. Krypta non salva nulla in merito sul server.\n\n7. Nessun tracker\nKrypta non contiene strumenti di analisi, pubblicità né tracker.\n\n8. Cancellazione\nPuoi cancellare tutto in modo irreversibile in qualsiasi momento: nelle Impostazioni con «Cancella tutto», con il codice di cancellazione nella calcolatrice, con il pulsante di emergenza, dopo cinque password della cassaforte errate o automaticamente se non sblocchi Krypta per un periodo da te scelto. Vengono cancellati i dati sul dispositivo e il tuo account sul server.\n\n9. I tuoi diritti\nAi sensi della legge svizzera sulla protezione dei dati e, ove applicabile, del GDPR, hai diritto di accesso, rettifica, cancellazione, portabilità e opposizione, nonché di proporre reclamo a un'autorità di controllo (in Svizzera: l'IFPDT). Poiché Krypta non conosce nomi, per qualsiasi richiesta ci serve il tuo ID Krypta. Scrivi a privacy@connexa-gmbh.ch.\n\n10. Modifiche\nQuesta informativa può cambiare. La versione aggiornata è sempre disponibile nell'app e all'indirizzo indicato sopra."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Krypta Chat: Privacyverklaring\n\nLaatst bijgewerkt: oktober 2026\nOnline: https://connexa-gmbh.ch/krypta/datenschutz\n\n1. Verwerkingsverantwoordelijke\nConnexa GmbH, Wilerstrasse 82, 8370 Sirnach, Zwitserland\nPrivacy: privacy@connexa-gmbh.ch\nSupport: support@connexa-gmbh.ch\n\n2. Welke gegevens worden verwerkt\nKrypta verwerkt zo weinig gegevens als technisch mogelijk is:\n• Een anonieme ID (Firebase Authentication). Geen e-mail, geen naam, geen telefoonnummer.\n• Je openbare sleutels en een ondertekend logboek van hun wijzigingen (key transparency), zodat anderen je versleuteld kunnen schrijven.\n• Een pushtoken (Firebase Cloud Messaging), zodat je iPhone nieuwe berichten kan melden.\n• Je berichten en bijlagen (foto's, video's, spraakberichten, bestanden), maar alleen end-to-end versleuteld en alleen tot de bezorging.\n• Meldingen: meld je een contact of een bericht, dan gaat er een e-mail naar onze support met beide ID's en, als je een bericht meldt, de tekst ervan. Je ziet alles voordat je het verstuurt.\nNiet verzameld: adresboek, locatie, advertentie-ID's, gebruiksstatistieken.\n\n3. Versleuteling\nBerichten en bijlagen zijn end-to-end versleuteld (Signal-protocol: X3DH en Double Ratchet, XChaCha20-Poly1305). De server en wij kunnen ze nooit lezen. Op je iPhone worden chats versleuteld opgeslagen, de sleutel in de sleutelhanger, niets daarvan in back-ups.\n\n4. Bewaartermijnen\n• Berichten: van de server gewist zodra je contact ze heeft ontvangen; nooit opgehaalde uiterlijk na 24 uur.\n• Bijlagen: gewist zodra alle ontvangers ze hebben gedownload; uiterlijk na 48 uur.\n• ID, openbare sleutels, pushtoken: tot je je account verwijdert.\n• Meldingen: zo lang als de afhandeling vereist, maximaal 12 maanden.\n\n5. Ontvangers en doorgifte\nWe verkopen geen gegevens en delen ze niet voor reclame. Als verwerker gebruiken we Google Firebase (Authentication, Firestore, Cloud Storage, Cloud Messaging, Cloud Functions). De servers staan in de VS; de doorgifte berust op de standaardcontractbepalingen van de Europese Commissie en het Swiss-U.S. Data Privacy Framework. Meldingen worden bezorgd door Apple (Apple Push Notification service), zonder berichtinhoud.\n\n6. Geen trackers\nKrypta bevat geen analysetools, geen advertenties en geen trackers.\n\n7. Verwijderen\nJe kunt altijd alles onherroepelijk wissen: in Instellingen met 'Alles wissen', met de wiscode in de rekenmachine, met de noodknop, na vijf verkeerde kluiswachtwoorden of automatisch als je Krypta een door jou gekozen periode niet ontgrendelt. Daarbij worden de gegevens op het apparaat en je account op de server gewist.\n\n8. Je rechten\nVolgens de Zwitserse wet op de gegevensbescherming en, voor zover van toepassing, de AVG heb je recht op inzage, rectificatie, wissing, overdraagbaarheid en bezwaar, en op het indienen van een klacht bij een toezichthouder (in Zwitserland: de FDPIC). Omdat Krypta geen namen kent, hebben we voor verzoeken je Krypta-ID nodig. Schrijf naar privacy@connexa-gmbh.ch.\n\n9. Wijzigingen\nDeze verklaring kan veranderen. De actuele versie staat altijd in de app en op het adres hierboven."
+            "value": "Krypta Chat: Privacyverklaring\n\nLaatst bijgewerkt: december 2026\nOnline: https://marco-p-keller.github.io/krypta-site/privacy-nl.html\n\n1. Verwerkingsverantwoordelijke\nConnexa GmbH, Wilerstrasse 82, 8370 Sirnach, Zwitserland\nPrivacy: privacy@connexa-gmbh.ch\nSupport: support@connexa-gmbh.ch\n\n2. Welke gegevens worden verwerkt\nKrypta verwerkt zo weinig gegevens als technisch mogelijk is:\n• Een anonieme ID (Firebase Authentication). Geen e-mail, geen naam, geen telefoonnummer.\n• Je openbare sleutels en een ondertekend logboek van hun wijzigingen (key transparency), zodat anderen je versleuteld kunnen schrijven.\n• Een pushtoken (Firebase Cloud Messaging), zodat je iPhone nieuwe berichten kan melden.\n• Je berichten en bijlagen (foto's, video's, spraakberichten, bestanden), maar alleen end-to-end versleuteld en alleen tot de bezorging.\n• Meldingen: meld je een contact of een bericht, dan gaat er een e-mail naar onze support met beide ID's en, als je een bericht meldt, de tekst ervan. Je ziet alles voordat je het verstuurt.\nNiet verzameld: adresboek, locatie, advertentie-ID's, gebruiksstatistieken.\n\n3. Versleuteling\nBerichten en bijlagen zijn end-to-end versleuteld (Signal-protocol: X3DH en Double Ratchet, XChaCha20-Poly1305). De server en wij kunnen ze nooit lezen. Op je iPhone worden chats versleuteld opgeslagen, de sleutel in de sleutelhanger, niets daarvan in back-ups.\n\n4. Bewaartermijnen\n• Berichten: van de server gewist zodra je contact ze heeft ontvangen; nooit opgehaalde uiterlijk na 24 uur.\n• Bijlagen: gewist zodra alle ontvangers ze hebben gedownload; uiterlijk na 48 uur.\n• ID, openbare sleutels, pushtoken: tot je je account verwijdert.\n• Meldingen: zo lang als de afhandeling vereist, maximaal 12 maanden.\n\n5. Ontvangers en doorgifte\nWe verkopen geen gegevens en delen ze niet voor reclame. Als verwerker gebruiken we Google Firebase (Authentication, Firestore, Cloud Storage, Cloud Messaging, Cloud Functions). De servers staan in de VS; de doorgifte berust op de standaardcontractbepalingen van de Europese Commissie en het Swiss-U.S. Data Privacy Framework. Meldingen worden bezorgd door Apple (Apple Push Notification service), zonder berichtinhoud.\n\n6. Fooi\nEen fooi is vrijwillig en ontgrendelt niets. Apple handelt de aankoop af via in-app-aankoop; wij ontvangen geen betaalgegevens en geen naam, alleen anonieme verkoopcijfers van Apple. Krypta slaat hierover niets op de server op.\n\n7. Geen trackers\nKrypta bevat geen analysetools, geen advertenties en geen trackers.\n\n8. Verwijderen\nJe kunt altijd alles onherroepelijk wissen: in Instellingen met 'Alles wissen', met de wiscode in de rekenmachine, met de noodknop, na vijf verkeerde kluiswachtwoorden of automatisch als je Krypta een door jou gekozen periode niet ontgrendelt. Daarbij worden de gegevens op het apparaat en je account op de server gewist.\n\n9. Je rechten\nVolgens de Zwitserse wet op de gegevensbescherming en, voor zover van toepassing, de AVG heb je recht op inzage, rectificatie, wissing, overdraagbaarheid en bezwaar, en op het indienen van een klacht bij een toezichthouder (in Zwitserland: de FDPIC). Omdat Krypta geen namen kent, hebben we voor verzoeken je Krypta-ID nodig. Schrijf naar privacy@connexa-gmbh.ch.\n\n10. Wijzigingen\nDeze verklaring kan veranderen. De actuele versie staat altijd in de app en op het adres hierboven."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Krypta Chat: Política de privacidade\n\nÚltima atualização: outubro de 2026\nOnline: https://connexa-gmbh.ch/krypta/datenschutz\n\n1. Responsável pelo tratamento\nConnexa GmbH, Wilerstrasse 82, 8370 Sirnach, Suíça\nPrivacidade: privacy@connexa-gmbh.ch\nSuporte: support@connexa-gmbh.ch\n\n2. Que dados são tratados\nO Krypta trata tão poucos dados quanto é tecnicamente possível:\n• Um identificador anónimo (Firebase Authentication). Sem e-mail, sem nome, sem número de telefone.\n• As suas chaves públicas e um registo assinado das suas alterações (transparência de chaves), para que outros lhe possam escrever de forma cifrada.\n• Um token push (Firebase Cloud Messaging), para que o seu iPhone possa avisar de novas mensagens.\n• As suas mensagens e anexos (fotos, vídeos, mensagens de voz, ficheiros), mas apenas cifrados ponto a ponto e apenas até à entrega.\n• Denúncias: se denunciar um contacto ou uma mensagem, é enviado um e-mail ao nosso suporte com ambos os identificadores e, se denunciar uma mensagem, o respetivo texto. Vê tudo antes de enviar.\nNão são recolhidos: lista de contactos, localização, identificadores de publicidade, estatísticas de utilização.\n\n3. Cifragem\nAs mensagens e os anexos são cifrados ponto a ponto (protocolo Signal: X3DH e Double Ratchet, XChaCha20-Poly1305). Nem o servidor nem nós os podemos ler. No seu iPhone, as conversas são guardadas cifradas, a chave no porta-chaves, nada disso em cópias de segurança.\n\n4. Conservação\n• Mensagens: apagadas do servidor assim que o seu contacto as recebe; as nunca recolhidas, o mais tardar após 24 horas.\n• Anexos: apagados assim que todos os destinatários os descarregaram; o mais tardar após 48 horas.\n• Identificador, chaves públicas, token push: até apagar a sua conta.\n• Denúncias: enquanto o seu tratamento o exigir, no máximo 12 meses.\n\n5. Destinatários e transferências\nNão vendemos dados nem os partilhamos para publicidade. Utilizamos o Google Firebase como subcontratante (Authentication, Firestore, Cloud Storage, Cloud Messaging, Cloud Functions). Os servidores estão nos EUA; as transferências baseiam-se nas cláusulas contratuais-tipo da Comissão Europeia e no Swiss-U.S. Data Privacy Framework. As notificações são entregues pela Apple (Apple Push Notification service), sem o conteúdo das mensagens.\n\n6. Sem rastreadores\nO Krypta não contém ferramentas de análise, publicidade nem rastreadores.\n\n7. Eliminação\nPode apagar tudo de forma irreversível a qualquer momento: nos Ajustes com «Apagar tudo», com o código de apagamento na calculadora, com o botão de emergência, após cinco senhas do cofre erradas ou automaticamente se não desbloquear o Krypta durante um período que escolher. São apagados os dados do dispositivo e a sua conta no servidor.\n\n8. Os seus direitos\nNos termos da lei suíça de proteção de dados e, quando aplicável, do RGPD, tem direito de acesso, retificação, apagamento, portabilidade e oposição, bem como de apresentar reclamação a uma autoridade de controlo (na Suíça: o PFPDT). Como o Krypta não conhece nomes, precisamos do seu ID Krypta para qualquer pedido. Escreva para privacy@connexa-gmbh.ch.\n\n9. Alterações\nEsta política pode mudar. A versão atual está sempre disponível na app e no endereço acima."
+            "value": "Krypta Chat: Política de privacidade\n\nÚltima atualização: dezembro de 2026\nOnline: https://marco-p-keller.github.io/krypta-site/privacy-pt.html\n\n1. Responsável pelo tratamento\nConnexa GmbH, Wilerstrasse 82, 8370 Sirnach, Suíça\nPrivacidade: privacy@connexa-gmbh.ch\nSuporte: support@connexa-gmbh.ch\n\n2. Que dados são tratados\nO Krypta trata tão poucos dados quanto é tecnicamente possível:\n• Um identificador anónimo (Firebase Authentication). Sem e-mail, sem nome, sem número de telefone.\n• As suas chaves públicas e um registo assinado das suas alterações (transparência de chaves), para que outros lhe possam escrever de forma cifrada.\n• Um token push (Firebase Cloud Messaging), para que o seu iPhone possa avisar de novas mensagens.\n• As suas mensagens e anexos (fotos, vídeos, mensagens de voz, ficheiros), mas apenas cifrados ponto a ponto e apenas até à entrega.\n• Denúncias: se denunciar um contacto ou uma mensagem, é enviado um e-mail ao nosso suporte com ambos os identificadores e, se denunciar uma mensagem, o respetivo texto. Vê tudo antes de enviar.\nNão são recolhidos: lista de contactos, localização, identificadores de publicidade, estatísticas de utilização.\n\n3. Cifragem\nAs mensagens e os anexos são cifrados ponto a ponto (protocolo Signal: X3DH e Double Ratchet, XChaCha20-Poly1305). Nem o servidor nem nós os podemos ler. No seu iPhone, as conversas são guardadas cifradas, a chave no porta-chaves, nada disso em cópias de segurança.\n\n4. Conservação\n• Mensagens: apagadas do servidor assim que o seu contacto as recebe; as nunca recolhidas, o mais tardar após 24 horas.\n• Anexos: apagados assim que todos os destinatários os descarregaram; o mais tardar após 48 horas.\n• Identificador, chaves públicas, token push: até apagar a sua conta.\n• Denúncias: enquanto o seu tratamento o exigir, no máximo 12 meses.\n\n5. Destinatários e transferências\nNão vendemos dados nem os partilhamos para publicidade. Utilizamos o Google Firebase como subcontratante (Authentication, Firestore, Cloud Storage, Cloud Messaging, Cloud Functions). Os servidores estão nos EUA; as transferências baseiam-se nas cláusulas contratuais-tipo da Comissão Europeia e no Swiss-U.S. Data Privacy Framework. As notificações são entregues pela Apple (Apple Push Notification service), sem o conteúdo das mensagens.\n\n6. Gorjetas\nAs gorjetas são voluntárias e não desbloqueiam nada. A Apple processa a compra através da compra integrada; não recebemos dados de pagamento nem o seu nome, apenas números de vendas anónimos da Apple. O Krypta não guarda nada sobre isso no servidor.\n\n7. Sem rastreadores\nO Krypta não contém ferramentas de análise, publicidade nem rastreadores.\n\n8. Eliminação\nPode apagar tudo de forma irreversível a qualquer momento: nos Ajustes com «Apagar tudo», com o código de apagamento na calculadora, com o botão de emergência, após cinco senhas do cofre erradas ou automaticamente se não desbloquear o Krypta durante um período que escolher. São apagados os dados do dispositivo e a sua conta no servidor.\n\n9. Os seus direitos\nNos termos da lei suíça de proteção de dados e, quando aplicável, do RGPD, tem direito de acesso, retificação, apagamento, portabilidade e oposição, bem como de apresentar reclamação a uma autoridade de controlo (na Suíça: o PFPDT). Como o Krypta não conhece nomes, precisamos do seu ID Krypta para qualquer pedido. Escreva para privacy@connexa-gmbh.ch.\n\n10. Alterações\nEsta política pode mudar. A versão atual está sempre disponível na app e no endereço acima."
           }
         }
       }
@@ -17441,6 +17441,580 @@
           "stringUnit": {
             "state": "translated",
             "value": "Suporte e denúncias"
+          }
+        }
+      }
+    },
+    "Bezahlt wird über deinen Apple-Account. Krypta erfährt dabei weder deinen Namen noch deine Zahlungsdaten.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment is made through your Apple Account. Krypta learns neither your name nor your payment details."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El pago se realiza con tu cuenta de Apple. Krypta no conoce ni tu nombre ni tus datos de pago."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le paiement passe par ton compte Apple. Krypta ne connaît ni ton nom ni tes données de paiement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il pagamento avviene tramite il tuo Account Apple. Krypta non conosce né il tuo nome né i tuoi dati di pagamento."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je betaalt via je Apple-account. Krypta komt daarbij je naam en betaalgegevens niet te weten."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O pagamento é feito pela sua Conta Apple. O Krypta não fica sabendo seu nome nem seus dados de pagamento."
+          }
+        }
+      }
+    },
+    "Danke! Dein Trinkgeld hilft, Krypta unabhängig zu halten.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank you! Your tip helps keep Krypta independent."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Gracias! Tu propina ayuda a que Krypta siga siendo independiente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merci ! Ton pourboire aide Krypta à rester indépendant."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grazie! La tua mancia aiuta Krypta a restare indipendente."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedankt! Je fooi helpt Krypta onafhankelijk te houden."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrigado! Sua gorjeta ajuda a manter o Krypta independente."
+          }
+        }
+      }
+    },
+    "Der Kauf hat nicht geklappt. Versuche es später noch einmal.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The purchase did not go through. Please try again later."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La compra no se ha completado. Inténtalo más tarde."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’achat n’a pas abouti. Réessaie plus tard."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’acquisto non è andato a buon fine. Riprova più tardi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De aankoop is niet gelukt. Probeer het later opnieuw."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A compra não foi concluída. Tente novamente mais tarde."
+          }
+        }
+      }
+    },
+    "Der Kauf wartet noch auf eine Bestätigung.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The purchase is still waiting for approval."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La compra aún está pendiente de confirmación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’achat attend encore une confirmation."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’acquisto è ancora in attesa di conferma."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De aankoop wacht nog op bevestiging."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A compra ainda está aguardando confirmação."
+          }
+        }
+      }
+    },
+    "Freunde einladen": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite Friends"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invitar a amigos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inviter des amis"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invita amici"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vrienden uitnodigen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Convidar amigos"
+          }
+        }
+      }
+    },
+    "Füge jemanden per QR-Code oder Kennung hinzu oder lade Freunde zu Krypta ein.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add someone by QR code or ID, or invite friends to Krypta."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade a alguien por código QR o ID, o invita a tus amigos a Krypta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoute quelqu’un par code QR ou identifiant, ou invite des amis sur Krypta."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi qualcuno con codice QR o ID, oppure invita gli amici su Krypta."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voeg iemand toe via QR-code of ID, of nodig vrienden uit voor Krypta."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicione alguém por código QR ou ID, ou convide amigos para o Krypta."
+          }
+        }
+      }
+    },
+    "Krypta bewerten": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rate Krypta"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valorar Krypta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noter Krypta"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valuta Krypta"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krypta beoordelen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaliar o Krypta"
+          }
+        }
+      }
+    },
+    "Krypta ist kostenlos, ohne Werbung und ohne Tracker. Wenn du die Entwicklung unterstützen möchtest, kannst du ein Trinkgeld geben. Es ist freiwillig und schaltet nichts frei.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krypta is free, with no ads and no trackers. If you would like to support its development, you can leave a tip. It is voluntary and unlocks nothing."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krypta es gratis, sin publicidad y sin rastreadores. Si quieres apoyar su desarrollo, puedes dejar una propina. Es voluntaria y no desbloquea nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krypta est gratuit, sans publicité ni traceurs. Si tu veux soutenir son développement, tu peux laisser un pourboire. Il est facultatif et ne débloque rien."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krypta è gratuita, senza pubblicità e senza tracker. Se vuoi sostenerne lo sviluppo, puoi lasciare una mancia. È facoltativa e non sblocca nulla."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krypta is gratis, zonder advertenties en zonder trackers. Wil je de ontwikkeling steunen, dan kun je een fooi geven. Die is vrijwillig en ontgrendelt niets."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Krypta é gratuito, sem anúncios e sem rastreadores. Se quiser apoiar o desenvolvimento, você pode deixar uma gorjeta. Ela é voluntária e não desbloqueia nada."
+          }
+        }
+      }
+    },
+    "Krypta laden:": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get Krypta:"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargar Krypta:"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Télécharger Krypta :"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica Krypta:"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krypta downloaden:"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixar o Krypta:"
+          }
+        }
+      }
+    },
+    "Krypta unterstützen": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support Krypta"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apoyar Krypta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soutenir Krypta"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sostieni Krypta"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krypta steunen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apoiar o Krypta"
+          }
+        }
+      }
+    },
+    "Krypta weiterempfehlen": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommend Krypta"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recomendar Krypta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommander Krypta"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consiglia Krypta"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krypta aanbevelen"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recomendar o Krypta"
+          }
+        }
+      }
+    },
+    "Lass uns auf Krypta schreiben: Ende-zu-Ende-verschlüsselt, ohne Telefonnummer. Hol dir die App:": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let’s chat on Krypta: end-to-end encrypted, no phone number needed. Get the app:"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hablemos por Krypta: cifrado de extremo a extremo, sin número de teléfono. Descarga la app:"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écrivons-nous sur Krypta : chiffré de bout en bout, sans numéro de téléphone. Télécharge l’app :"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scriviamoci su Krypta: crittografia end-to-end, senza numero di telefono. Scarica l’app:"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laten we via Krypta chatten: end-to-end versleuteld, zonder telefoonnummer. Download de app:"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vamos conversar no Krypta: criptografia de ponta a ponta, sem número de telefone. Baixe o app:"
+          }
+        }
+      }
+    },
+    "Meine Krypta-Kennung: %@": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My Krypta ID: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi ID de Krypta: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mon identifiant Krypta : %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il mio ID Krypta: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mijn Krypta-ID: %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meu ID do Krypta: %@"
+          }
+        }
+      }
+    },
+    "Trinkgeld ist gerade nicht verfügbar. Versuche es später noch einmal.": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tips are not available right now. Please try again later."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las propinas no están disponibles en este momento. Inténtalo más tarde."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les pourboires ne sont pas disponibles pour le moment. Réessaie plus tard."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le mance non sono disponibili al momento. Riprova più tardi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fooien zijn nu niet beschikbaar. Probeer het later opnieuw."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As gorjetas não estão disponíveis no momento. Tente novamente mais tarde."
           }
         }
       }
