@@ -42,12 +42,16 @@ gefährdet den ganzen Developer-Account. Deshalb gilt:
    den Text `privacy.policy.body` (alle 7 Sprachen) in
    `ios-native/Krypta/Resources/Localizable.xcstrings`, die Webseiten
    (`krypta-site` auf GitHub Pages, `marco-p-keller.github.io/krypta-site/privacy*.html`,
-   erzeugt mit `scripts/website/build_site.py`; dazu die alte Seite
-   `~/Downloads/TestWebsiete/lib/krypta-privacy.ts`, `connexa-gmbh.ch/krypta/datenschutz`)
+   erzeugt mit `scripts/website/build_site.py`; dazu die Firmenseite
+   `connexa-gmbh.ch/krypta/datenschutz`: Quelle `~/Downloads/TestWebsiete/lib/krypta-privacy.ts`,
+   Branch `github-pages`, statisch gebaut und im Repo `connexa-gmbh-site` auf GitHub Pages),
+   die Android-Fassung `privacyPolicyBody` in `lib/l10n/app_xx.arb` (Seiten `privacy-android*.html`)
    und Abschnitt 3 in `docs/app-store/review-notes.md` (App-Datenschutz in App Store Connect).
 7. **Melden und Blockieren (1.2)** bleiben erhalten (`Krypta/Services/AbuseReport.swift`,
    UI-Test `testReportMessageAndContact`). Meldungen gehen an
-   support@connexa-gmbh.ch; Apple wurde zugesagt, sie binnen 24 Stunden zu prüfen.
+   support@connexa-gmbh.ch (Cloudflare Email Routing, weitergeleitet an das Gmail-Postfach
+   der GmbH); Apple wurde zugesagt, sie binnen 24 Stunden zu prüfen. Die Android-App
+   (`lib/features/messenger/logic/abuse_report.dart`) meldet an dieselbe Adresse.
 8. **Alte Builds 110–112** enthalten die Wallet. Sie dürfen nie zur Prüfung
    oder an externe Tester gehen.
 
