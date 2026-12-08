@@ -18,6 +18,7 @@ APP_ID = "6754332196"
 PT = "126798022"  # Anbieter-Kennung (Provider Token) für Kampagnenlinks in App Analytics
 STORE = lambda ct: f"https://apps.apple.com/app/apple-store/id{APP_ID}?pt={PT}&amp;ct={ct}&amp;mt=8"
 LANGS = ["de", "en", "fr", "it", "es", "nl", "pt"]
+ANDROID_LANGS = LANGS  # die Android-App (Flutter, lib/l10n) hat dieselben 7 Sprachen
 LANG_NAMES = {"de": "Deutsch", "en": "English", "fr": "Français", "it": "Italiano", "es": "Español", "nl": "Nederlands", "pt": "Português"}
 UPDATED = "2026-12-07"
 
@@ -305,8 +306,8 @@ def nav(lang, current=""):
 def footer(lang, page_kind):
     ui = UI[lang]
     # Sprachwahl: für Datenschutz und Support alle 7 Sprachen, sonst DE/EN
-    if page_kind in ("privacy", "support"):
-        langs = LANGS
+    if page_kind in ("privacy", "support", "privacy-android"):
+        langs = ANDROID_LANGS if page_kind == "privacy-android" else LANGS
         target = lambda l: f"{page_kind}{suffix(l)}.html"
     else:
         langs = ["de", "en"]
@@ -399,6 +400,24 @@ for lang in LANGS:
     body += footer(lang, "privacy")
     write(name, body)
 
+# Datenschutz Android (7 Sprachen), wortgleich aus der Flutter-App
+# (lib/l10n/app_xx.arb, Schlüssel privacyPolicyBody)
+IOS_LINK = {"de": "Fassung für das iPhone", "en": "Version for iPhone", "fr": "Version pour iPhone", "it": "Versione per iPhone", "es": "Versión para iPhone", "nl": "Versie voor iPhone", "pt": "Versão para iPhone"}
+for lang in ANDROID_LANGS:
+    arb = json.load(open(os.path.join(REPO, "lib", "l10n", f"app_{lang}.arb"), encoding="utf-8"))
+    title, meta, content = privacy_html(arb["privacyPolicyBody"])
+    name = f"privacy-android{suffix(lang)}.html"
+    body = head(lang, title, title, name, {l: f"privacy-android{suffix(l)}.html" for l in ANDROID_LANGS}) + nav(lang, "privacy")
+    body += f"""<main class="doc"><div class="wrap narrow">
+<h1>{esc(title)}</h1>
+{''.join(f'<p class="meta">{linkify(m)}</p>' for m in meta)}
+<p class="meta"><a href="privacy{suffix(lang)}.html">{esc(IOS_LINK[lang])}</a></p>
+{content}
+</div></main>
+"""
+    body += footer(lang, "privacy-android")
+    write(name, body)
+
 # Support (7 Sprachen)
 for lang in LANGS:
     S = SUPPORT[lang]
@@ -470,8 +489,29 @@ body += f"""<main><section class="hero"><div class="wrap">
 body += footer("de", "home")
 write("app.html", body)
 
+# Konto löschen (für Google Play: Löschung auch ohne App beantragen), DE und EN
+DELETE = {
+ "de": ("Krypta Chat: Konto und Daten löschen", [
+   ("In der App", ["iPhone: Einstellungen → „Alles löschen“. Android: Einstellungen → „Konto & Daten löschen“. Gelöscht werden sofort alle Daten auf dem Gerät und dein Konto auf dem Server: anonyme Kennung, öffentliche Schlüssel und Push-Token. Nachrichten liegen ohnehin nur bis zur Zustellung auf dem Server, höchstens 24 Stunden."]),
+   ("Ohne die App", ["Schreib an privacy@connexa-gmbh.ch mit dem Betreff „Konto löschen“ und deiner Krypta-Kennung (Einstellungen → Kennung). Wir löschen das Konto und die zugehörigen Daten innerhalb von 30 Tagen und bestätigen dir das. Weil Krypta keine Namen, E-Mail-Adressen oder Telefonnummern kennt, können wir ein Konto nur über seine Kennung finden."]),
+   ("Was bleibt", ["Nichts auf unseren Servern. Meldungen, die du uns per E-Mail geschickt hast, bewahren wir höchstens 12 Monate auf."]),
+ ]),
+ "en": ("Krypta Chat: Delete account and data", [
+   ("In the app", ["iPhone: Settings → \u201cErase Everything\u201d. Android: Settings → \u201cDelete Account & Data\u201d. This immediately deletes all data on the device and your account on the server: anonymous ID, public keys and push token. Messages stay on the server only until delivery anyway, at most 24 hours."]),
+   ("Without the app", ["Email privacy@connexa-gmbh.ch with the subject \u201cDelete account\u201d and your Krypta ID (Settings → ID). We delete the account and its data within 30 days and confirm it to you. Because Krypta knows no names, email addresses or phone numbers, we can only find an account by its ID."]),
+   ("What remains", ["Nothing on our servers. Reports you sent us by email are kept for at most 12 months."]),
+ ]),
+}
+body = head("de", "Krypta Chat: Konto löschen · Delete account", "Konto und Daten von Krypta Chat löschen, auch ohne die App", "delete-account.html") + nav("de")
+body += '<main class="doc"><div class="wrap narrow">'
+for lang in ("de", "en"):
+    h, blocks = DELETE[lang]
+    body += f'<section lang="{lang}"><h1>{esc(h)}</h1>' + "".join(f"<h2>{esc(t)}</h2>" + "".join(f"<p>{linkify(x)}</p>" for x in lines) for t, lines in blocks) + "</section>"
+body += "</div></main>\n" + footer("de", "imprint")
+write("delete-account.html", body)
+
 # sitemap.xml
-urls = [""] + ["en.html"] + [f"privacy{suffix(l)}.html" for l in LANGS] + [f"support{suffix(l)}.html" for l in LANGS] + ["imprint.html"]
+urls = [""] + ["en.html"] + [f"privacy{suffix(l)}.html" for l in LANGS] + [f"support{suffix(l)}.html" for l in LANGS] + [f"privacy-android{suffix(l)}.html" for l in ANDROID_LANGS] + ["imprint.html", "delete-account.html"]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 sm += "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n" for u in urls)
 sm += "</urlset>\n"
