@@ -777,3 +777,13 @@ Umgesetzt nach dem Wachstumsbericht vom 07.12.2026 (Kapitel 1, 4.2, 4.3, 4.4, 5.
 - **Einladungslink:** Die App teilt `https://marco-p-keller.github.io/krypta-site/app.html`.
   Die Seite leitet ein iPhone sofort in den App Store (`ct=invite`), Android später zu
   Google Play; keine Cookies, keine Zähler. Notes oben angepasst.
+- **Stand 08.12.2026, 11 Uhr:** Alle iOS-Tests grün (15 UI-Tests, 0 Fehler). Archiv 5.0.1 (117) gebaut,
+  `scripts/app_review_guard.sh --source --bundle` meldet „Keine Treffer“. Build 117 hochgeladen und
+  verarbeitet (VALID), Exportkonformität wie 115/116 (`usesNonExemptEncryption = false`), der Version
+  5.0.1 zugeordnet, Notes (3.722 Zeichen) in App Store Connect gespeichert. **Noch nicht eingereicht:**
+  erst, wenn support@connexa-gmbh.ch wieder Mails annimmt (Cloudflare Email Routing). Beim Einreichen die
+  drei Trinkgelder (Abschnitt 6) mit auswählen, „Lifetime Access“ nicht.
+- **Android:** Krypta Chat für Google Play auf Zweig `android-play` (Paket `com.calcchat.ww`), Angaben in
+  `docs/play-store/play-notes.md`. Webseite: Android-Datenschutz `privacy-android*.html`, Löschseite
+  `delete-account.html`, Einladungslink `app.html`.
+
