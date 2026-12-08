@@ -792,4 +792,10 @@ Umgesetzt nach dem Wachstumsbericht vom 07.12.2026 (Kapitel 1, 4.2, 4.3, 4.4, 5.
   eingerichtet (MX route1–3.mx.cloudflare.net, SPF, DKIM). Ziel gmbh.connexa@gmail.com wartet auf die
   Bestätigung durch den User; danach Catch-all-Regel „an E-Mail senden“. Im Übermittlungsentwurf liegen
   die drei Trinkgelder; Version 5.0.1 kommt beim Einreichen dazu.
+- **08.12.2026, 20:59: 5.0.1 (117) zur Prüfung übermittelt** („4 Elemente übermittelt“: Version und
+  die drei Trinkgelder; Status „Warten auf Prüfung“). Vorher geprüft: Guard grün (Quelltext und
+  Archiv), Notes in App Store Connect, Datenschutz-/Support-URLs erreichbar, Meldeadresse
+  support@connexa-gmbh.ch nimmt Mails an (Cloudflare Email Routing → gmbh.connexa@gmail.com, Test-Mail
+  ohne Rückläufer; der erste Test vor dem Verteilen der Regel kam mit 550 zurück). Freigabe:
+  automatisch nach Annahme.
 
