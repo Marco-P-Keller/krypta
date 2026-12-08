@@ -16,7 +16,7 @@ Store-Texte.
 | Paketname | `com.calcchat.ww` (gleich wie die iOS-Bundle-ID) |
 | Firebase-App | `1:744728658266:android:42565a00190cca971db363` (Projekt `kryptaecc`) |
 | Version | 5.0.1 (versionCode 117) |
-| Play-Konto | „Connexa GmbH“ (Konto-ID 5720145024239455182, Google-Konto contact.connexagmbh@gmail.com) |
+| Play-Konto | „Connexa GmbH (CH)“, Organisationskonto, Konto-ID 7671325329951612027, Google-Konto marco.p.keller@gmail.com (angelegt 08.12.2026; das alte Konto 5720145024239455182 auf contact.connexagmbh@gmail.com wurde im Juli 2026 wegen Inaktivität geschlossen) |
 | Upload-Schlüssel | `~/.krypta-android/upload-keystore.jks` + `key.properties` (nicht im Repo; sichern!). Play App Signing verwaltet den App-Signaturschlüssel. |
 | Standardsprache | Deutsch (de-DE) |
 | Kategorie | Kommunikation |
@@ -24,6 +24,22 @@ Store-Texte.
 | Kontakt-E-Mail | support@connexa-gmbh.ch |
 | Webseite | https://marco-p-keller.github.io/krypta-site/ |
 | Datenschutz | https://marco-p-keller.github.io/krypta-site/privacy-android.html |
+
+## 1a. Entwicklerkonto (Stand 08.12.2026)
+
+| Feld | Wert |
+|---|---|
+| Entwicklername (öffentlich) | Connexa GmbH (CH) („Connexa GmbH“ ist bei Google schon vergeben) |
+| Organisation | Connexa GmbH, Wilerstrasse 82, 8370 Sirnach, Schweiz; D-U-N-S 487327100 (aus dem Google-Zahlungsprofil „Connexa GmbH“, das auch AdSense und Google Cloud nutzen) |
+| Öffentliches Profil | Telefon +41 78 695 12 09, E-Mail support@connexa-gmbh.ch (bestätigt) |
+| Kontakt nur für Google | Marco Keller, support@connexa-gmbh.ch, private Handynummer (nicht öffentlich) |
+| Website | https://connexa-gmbh.ch, bestätigt über die Google Search Console (Domain-Property von marco.p.keller@gmail.com, TXT-Eintrag `google-site-verification=…` bei Cloudflare; **nicht löschen**) |
+| Weitere angegebene Konten | contact.connexagmbh@gmail.com (altes Play-Konto, per Code bestätigt) |
+| Firmennachweis | Handelsregisterauszug Thurgau vom 08.12.2026 (`~/Downloads/Connexa-Handelsregister/`) |
+
+Offen: Identitätsprüfung (Firmennachweis + Ausweis von Marco Keller, lädt der User selbst hoch),
+danach SMS-Bestätigung beider Nummern, Händlerstatus. Erst wenn Google alles bestätigt hat, lassen
+sich Apps anlegen.
 
 ## 2. Funktionen der Android-App (5.0.1)
 
