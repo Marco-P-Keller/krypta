@@ -786,4 +786,10 @@ Umgesetzt nach dem Wachstumsbericht vom 07.12.2026 (Kapitel 1, 4.2, 4.3, 4.4, 5.
 - **Android:** Krypta Chat für Google Play auf Zweig `android-play` (Paket `com.calcchat.ww`), Angaben in
   `docs/play-store/play-notes.md`. Webseite: Android-Datenschutz `privacy-android*.html`, Löschseite
   `delete-account.html`, Einladungslink `app.html`.
+- **Stand 08.12.2026, abends:** connexa-gmbh.ch zeigt per DNS (Cloudflare, ohne Proxy) auf GitHub Pages,
+  https aktiv und erzwungen; alle elf Adressen, auf die Apps des Teams verlinken, liefern 200.
+  Hostinger-DNS-Einträge (MX, SPF, DKIM, autoconfig/autodiscover) gelöscht, Cloudflare Email Routing
+  eingerichtet (MX route1–3.mx.cloudflare.net, SPF, DKIM). Ziel gmbh.connexa@gmail.com wartet auf die
+  Bestätigung durch den User; danach Catch-all-Regel „an E-Mail senden“. Im Übermittlungsentwurf liegen
+  die drei Trinkgelder; Version 5.0.1 kommt beim Einreichen dazu.
 
