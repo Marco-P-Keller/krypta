@@ -52,7 +52,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyC5jL3OJVfjRbcXiSJep0VewDE88sW9F9M',
-    appId: '1:744728658266:android:97bb34cb5e91b5e51db363',
+    appId: '1:744728658266:android:42565a00190cca971db363',
     messagingSenderId: '744728658266',
     projectId: 'kryptaecc',
     storageBucket: 'kryptaecc.firebasestorage.app',

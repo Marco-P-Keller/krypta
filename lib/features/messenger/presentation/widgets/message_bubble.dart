@@ -10,6 +10,7 @@ import '../../data/models/message_model.dart';
 import '../../logic/messenger_provider.dart';
 import '../../logic/einmalig_policy.dart';
 import '../../logic/erneut_senden_policy.dart';
+import '../../logic/abuse_report.dart';
 import 'passwort_dialog.dart';
 
 class MessageBubble extends StatelessWidget {
@@ -83,6 +84,31 @@ class MessageBubble extends StatelessWidget {
                 messenger.deleteMessageForMe(message.chatId, message.id);
               },
             ),
+            // Melden (wie iOS): nur empfangene Nachrichten. Den Text gibt es
+            // nur mit, wenn er sichtbar ist (nicht bei gesperrten oder
+            // einmaligen Nachrichten).
+            if (!isMine && !message.isSystemEvent)
+              ListTile(
+                leading: const Icon(Icons.flag_outlined, color: AppColors.destructive),
+                title: Text(l10n.reportAction,
+                    style: const TextStyle(color: AppColors.destructive)),
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  final contact = messenger.contactForId(message.senderId);
+                  final reporter = messenger.userId;
+                  if (reporter == null) return;
+                  AbuseReport.start(
+                    context,
+                    contactId: message.senderId,
+                    contactName: contact?.displayName ?? message.senderId,
+                    reporterId: reporter,
+                    messageText: (message.isLocked || message.einmalig)
+                        ? null
+                        : message.decryptedContent,
+                    onBlock: () => messenger.blockContact(message.senderId),
+                  );
+                },
+              ),
             if (isMine)
               ListTile(
                 leading: const Icon(Icons.delete_forever_rounded,

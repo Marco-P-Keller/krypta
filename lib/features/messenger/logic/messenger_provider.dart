@@ -1688,6 +1688,11 @@ class MessengerProvider extends ChangeNotifier {
 
       final payloadMap = await _encryptWithRatchet(chatId, jsonEncode(innerPayload));
       payloadMap['v'] = 3;
+      // Steuernachrichten (Zustellung, Lesen, Löschen …) sollen kein Gerät
+      // wecken: `nt == ""` heisst für die Cloud Function „kein Push“ (wie die
+      // iOS-App, NotificationTag.quiet). Die Regeln erlauben höchstens 10
+      // Felder in `p`.
+      if (payloadMap.length < 10) payloadMap['nt'] = '';
 
       // H2-Proto (audit 2026-05): no longer toString() the payload values.
       // Kept stringly-typed values caused cross-version int/string parsing

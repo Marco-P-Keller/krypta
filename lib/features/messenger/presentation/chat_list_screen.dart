@@ -6,6 +6,7 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../widgets/emergency_button.dart';
 import '../data/models/chat_model.dart';
+import '../logic/abuse_report.dart';
 import '../logic/frist_stufe.dart';
 import '../logic/messenger_provider.dart';
 import 'widgets/chat_tile.dart';
@@ -177,6 +178,14 @@ class ChatListScreen extends StatelessWidget {
                 ),
               ),
             ],
+            // Freunde einladen (wie iOS): teilt den Link zur App.
+            const SizedBox(height: AppSpacing.lg),
+            OutlinedButton.icon(
+              key: const Key('chats.invite'),
+              onPressed: () => KryptaInvite.share(context),
+              icon: const Icon(Icons.ios_share_rounded, size: 18),
+              label: Text(l10n.inviteFriends),
+            ),
           ],
         ),
       ),

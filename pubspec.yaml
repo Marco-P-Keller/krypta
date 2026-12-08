@@ -1,4 +1,4 @@
-﻿name: kryptaapp
+name: kryptaapp
 description: "Krypta Chat – Secure encrypted messenger"
 publish_to: 'none'
 # 4.2.0, nicht 4.1.1: mit der Sprachauswahl, den Kontaktanfragen und dem
@@ -11,7 +11,7 @@ publish_to: 'none'
 # Die Build-Nummer hinter dem + ist hier nur Platzhalter: der GitHub-Workflow
 # rechnet sie aus (Offset + Lauf-Nummer) und reicht sie per --build-number
 # durch.
-version: 4.2.0+69
+version: 5.0.1+117
 
 environment:
   sdk: ^3.10.7
@@ -59,6 +59,9 @@ dependencies:
   uuid:
   equatable:
   crypto:
+  url_launcher: ^6.3.3
+  share_plus: ^13.3.1
+  in_app_review: ^2.0.12
 
 dev_dependencies:
   flutter_test:

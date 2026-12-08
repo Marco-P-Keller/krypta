@@ -11,6 +11,7 @@ import '../../../widgets/emergency_button.dart';
 import '../data/models/chat_model.dart';
 import '../data/models/message_model.dart';
 import '../data/models/contact_model.dart';
+import '../logic/abuse_report.dart';
 import '../logic/einmalig_policy.dart';
 import '../logic/frist_stufe.dart';
 import '../logic/nachrichtenregel.dart';
@@ -1060,6 +1061,23 @@ class _ChatScreenState extends State<ChatScreen>
                       color: AppColors.destructive),
                   onPressed: () => _confirmBlock(context, l10n, messenger,
                       contact.id),
+                ),
+                // Melden direkt an der Anfrage (wie iOS).
+                IconButton(
+                  tooltip: l10n.reportAction,
+                  icon: const Icon(Icons.flag_outlined,
+                      color: AppColors.destructive),
+                  onPressed: () {
+                    final reporter = messenger.userId;
+                    if (reporter == null) return;
+                    AbuseReport.start(
+                      context,
+                      contactId: contact.id,
+                      contactName: contact.displayName,
+                      reporterId: reporter,
+                      onBlock: () => messenger.blockContact(contact.id),
+                    );
+                  },
                 ),
               ],
             )

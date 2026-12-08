@@ -634,7 +634,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get privacyPolicyBody =>
-      'Krypta Chat — Privacyverklaring\n\nLaatst bijgewerkt: april 2026\n\n1. Verwerkingsverantwoordelijke\nConnexa GmbH\nContact: https://connexa-gmbh.ch\n\n2. Welke gegevens worden verzameld?\nKrypta verzamelt zo weinig gegevens als technisch mogelijk is:\n• Anoniem Firebase-ID (geen e-mailadres, geen naam, geen telefoonnummer)\n• Openbare versleutelingssleutel (X25519)\n• FCM-pushtoken (voor meldingen)\n\n3. Versleuteling\nAlle berichten zijn end-to-end versleuteld (Signal-protocol: X3DH + Double Ratchet). De server heeft op geen enkel moment toegang tot de leesbare tekst van je berichten. Versleuteling: XChaCha20-Poly1305. Wachtwoord-hashing: Argon2id.\n\n4. Gegevensopslag\n• Berichten worden alleen op je eigen apparaat bewaard (versleuteld)\n• De server dient uitsluitend als tijdelijke doorgeefluik — berichten worden na bezorging verwijderd\n• Sleutels worden bewaard in de iOS-sleutelhanger / Android Keystore\n\n5. Geen trackers\nKrypta bevat geen analysetools, geen advertenties en geen trackers (0 van 432 bekende trackers).\n\n6. Doorgifte van gegevens\nEr worden geen persoonsgegevens aan derden doorgegeven. Google Firebase wordt gebruikt als infrastructuuraanbieder (anonieme authenticatie en pushmeldingen).\n\n7. Gegevens wissen\nJe kunt al je gegevens op elk moment onherroepelijk wissen:\n• In de instellingen via «Alles wissen»\n• Door de wiscode in de rekenmachine in te voeren\nDaarmee worden alle lokale gegevens, sleutels en servergegevens vernietigd.\n\n8. Jouw rechten (AVG)\nJe hebt recht op inzage, rectificatie, wissing en overdraagbaarheid van gegevens. Neem contact met ons op via: https://connexa-gmbh.ch\n\n9. Wijzigingen\nDeze privacyverklaring kan worden bijgewerkt. De geldende versie is altijd in de app te raadplegen.';
+      'Krypta Chat voor Android: Privacyverklaring\n\nLaatst bijgewerkt: december 2026\nOnline: https://marco-p-keller.github.io/krypta-site/privacy-android-nl.html\n\n1. Verwerkingsverantwoordelijke\nConnexa GmbH, Wilerstrasse 82, 8370 Sirnach, Zwitserland\nPrivacy: privacy@connexa-gmbh.ch\nSupport: support@connexa-gmbh.ch\n\n2. Welke gegevens worden verwerkt\nKrypta verwerkt zo weinig gegevens als technisch mogelijk is:\n• Een anonieme ID (Firebase Authentication). Geen e-mail, geen naam, geen telefoonnummer.\n• Je openbare sleutels en een ondertekend logboek van hun wijzigingen (key transparency), zodat anderen je versleuteld kunnen schrijven.\n• Een pushtoken (Firebase Cloud Messaging), zodat je apparaat nieuwe berichten kan melden.\n• Je berichten, maar alleen end-to-end versleuteld en alleen tot ze zijn bezorgd.\n• Meldingen: meld je een contact of een bericht, dan gaat er een e-mail naar onze support met beide ID\'s en, als je een bericht meldt, de tekst ervan. Je ziet alles voordat je het verstuurt.\nNiet verzameld: adresboek, locatie, advertentie-ID\'s, gebruiksstatistieken.\n\n3. Versleuteling\nBerichten zijn end-to-end versleuteld (Signal-protocol: X3DH en Double Ratchet, XChaCha20-Poly1305). De server en wij kunnen ze nooit lezen. Op je apparaat worden chats versleuteld opgeslagen, de sleutel beschermd door de Android Keystore, niets daarvan in back-ups.\n\n4. Bewaartermijnen\n• Berichten: van de server gewist zodra je contact ze heeft ontvangen; nooit opgehaalde uiterlijk na 24 uur.\n• ID, openbare sleutels, pushtoken: tot je je account verwijdert.\n• Meldingen: zo lang als de afhandeling vereist, maximaal 12 maanden.\n\n5. Ontvangers en doorgifte\nWe verkopen geen gegevens en delen ze niet voor reclame. Als verwerker gebruiken we Google Firebase (Authentication, Firestore, Cloud Messaging, Cloud Functions). De servers staan in de VS; de doorgifte berust op de standaardcontractbepalingen van de Europese Commissie en het Swiss-U.S. Data Privacy Framework. Meldingen worden bezorgd door Google (Firebase Cloud Messaging), zonder berichtinhoud.\n\n6. Geen trackers\nKrypta bevat geen analysetools, geen advertenties en geen trackers.\n\n7. Verwijderen\nJe kunt altijd alles onherroepelijk wissen: in Instellingen met \'Account en gegevens verwijderen\', met de wiscode in de rekenmachine, met \'Noodwissing\' of na vijf verkeerde kluiswachtwoorden. Daarbij worden de gegevens op het apparaat en je account op de server gewist.\n\n8. Je rechten\nVolgens de Zwitserse wet op de gegevensbescherming en, voor zover van toepassing, de AVG heb je recht op inzage, rectificatie, wissing, overdraagbaarheid en bezwaar, en op het indienen van een klacht bij een toezichthouder (in Zwitserland: de FDPIC). Omdat Krypta geen namen kent, hebben we voor verzoeken je Krypta-ID nodig. Schrijf naar privacy@connexa-gmbh.ch.\n\n9. Wijzigingen\nDeze verklaring kan veranderen. De actuele versie staat altijd in de app en op het adres hierboven.';
 
   @override
   String get tutStartSetup => 'Instellen starten';
@@ -1150,4 +1150,83 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get tutDBurnAfterRead =>
       'Gelezen en chat verlaten: weg, op beide apparaten.';
+
+  @override
+  String reportTitle(String name) {
+    return '$name melden?';
+  }
+
+  @override
+  String get reportAndBlock => 'Melden en blokkeren';
+
+  @override
+  String get reportOnly => 'Alleen melden';
+
+  @override
+  String get reportExplainContact =>
+      'Krypta kan je chats niet lezen. De melding gaat per e-mail naar support, met de ID van dit contact. We bekijken elke melding en schorsen accounts die de regels overtreden.';
+
+  @override
+  String get reportExplainMessage =>
+      'Krypta kan je chats niet lezen. De melding gaat per e-mail naar support, met de ID van dit contact en de tekst van dit bericht. We bekijken elke melding en schorsen accounts die de regels overtreden.';
+
+  @override
+  String get reportNoMailTitle => 'Geen mail-app gevonden';
+
+  @override
+  String get reportCopyAddress => 'Adres kopiëren';
+
+  @override
+  String get reportNoMailBody =>
+      'Schrijf naar support en vermeld de ID van het contact:';
+
+  @override
+  String get reportContact => 'Contact melden';
+
+  @override
+  String get reportAction => 'Melden';
+
+  @override
+  String get reportMailSubject => 'Krypta Chat: melding';
+
+  @override
+  String get reportMailIntro => 'Beschrijf kort wat er is gebeurd:';
+
+  @override
+  String reportMailReportedId(String id) {
+    return 'Gemelde ID: $id';
+  }
+
+  @override
+  String reportMailMyId(String id) {
+    return 'Mijn ID: $id';
+  }
+
+  @override
+  String get reportMailMessage => 'Gemeld bericht:';
+
+  @override
+  String get recommendKrypta => 'Krypta aanbevelen';
+
+  @override
+  String get rateKrypta => 'Krypta beoordelen';
+
+  @override
+  String get inviteFriends => 'Vrienden uitnodigen';
+
+  @override
+  String get inviteEmptyHint =>
+      'Voeg iemand toe via QR-code of ID, of nodig vrienden uit voor Krypta.';
+
+  @override
+  String get inviteMessage =>
+      'Laten we via Krypta chatten: end-to-end versleuteld, zonder telefoonnummer. Download de app:';
+
+  @override
+  String inviteMyId(String id) {
+    return 'Mijn Krypta-ID: $id';
+  }
+
+  @override
+  String get inviteGetApp => 'Krypta downloaden:';
 }

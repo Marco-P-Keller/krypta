@@ -9,6 +9,7 @@ import '../safety_number_scanner_screen.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_spacing.dart';
 import '../../data/models/contact_model.dart';
+import '../../logic/abuse_report.dart';
 import '../../logic/messenger_provider.dart';
 import '../../logic/frist_stufe.dart';
 
@@ -534,6 +535,35 @@ class _ChatSettingsSheetState extends State<ChatSettingsSheet> {
               ),
             );
             }),
+          ),
+          const SizedBox(height: 8),
+
+          // ── Melden (wie iOS „Kontakt melden“) ──
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: () {
+                final reporter = messenger.userId;
+                if (reporter == null) return;
+                final contact = messenger.contactForId(chat.recipientId);
+                AbuseReport.start(
+                  context,
+                  contactId: chat.recipientId,
+                  contactName: contact?.displayName ?? chat.recipientId,
+                  reporterId: reporter,
+                  onBlock: () => messenger.blockContact(chat.recipientId),
+                );
+              },
+              icon: const Icon(Icons.flag_outlined, size: 18),
+              label: Text(l10n.reportContact),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.destructive,
+                side: const BorderSide(color: AppColors.destructive),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                ),
+              ),
+            ),
           ),
           const SizedBox(height: 8),
 

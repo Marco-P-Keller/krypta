@@ -1,4 +1,4 @@
-package com.example.kryptaapp
+package com.calcchat.ww
 
 import android.database.ContentObserver
 import android.net.Uri

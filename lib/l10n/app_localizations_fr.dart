@@ -635,7 +635,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyPolicyBody =>
-      'Krypta Chat — Politique de confidentialité\n\nDernière mise à jour : avril 2026\n\n1. Responsable du traitement\nConnexa GmbH\nContact : https://connexa-gmbh.ch\n\n2. Quelles données sont collectées ?\nKrypta collecte aussi peu de données que techniquement possible :\n• Identifiant Firebase anonyme (pas d’e-mail, pas de nom, pas de numéro de téléphone)\n• Clé publique de chiffrement (X25519)\n• Jeton push FCM (pour les notifications)\n\n3. Chiffrement\nTous les messages sont chiffrés de bout en bout (protocole Signal : X3DH + Double Ratchet). À aucun moment le serveur n’a accès au texte en clair de vos messages. Chiffrement : XChaCha20-Poly1305. Hachage des mots de passe : Argon2id.\n\n4. Conservation des données\n• Les messages sont conservés uniquement sur votre appareil (chiffrés)\n• Le serveur ne sert que de relais temporaire — les messages sont supprimés après remise\n• Les clés sont conservées dans le trousseau iOS / Android Keystore\n\n5. Aucun traceur\nKrypta ne contient aucun outil d’analyse, aucune publicité et aucun traceur (0 sur 432 traceurs connus).\n\n6. Transmission des données\nAucune donnée personnelle n’est transmise à des tiers. Google Firebase est utilisé comme fournisseur d’infrastructure (authentification anonyme et notifications push).\n\n7. Suppression des données\nVous pouvez supprimer irréversiblement toutes vos données à tout moment :\n• Dans les réglages, via « Tout supprimer »\n• En saisissant le code d’effacement dans la calculatrice\nCela détruit toutes les données locales, les clés et les données côté serveur.\n\n8. Vos droits (RGPD)\nVous disposez d’un droit d’accès, de rectification, d’effacement et de portabilité des données. Contactez-nous à : https://connexa-gmbh.ch\n\n9. Modifications\nCette politique de confidentialité peut être mise à jour. La version en vigueur est toujours consultable dans l’application.';
+      'Krypta Chat pour Android : Politique de confidentialité\n\nDernière mise à jour : décembre 2026\nEn ligne : https://marco-p-keller.github.io/krypta-site/privacy-android-fr.html\n\n1. Responsable du traitement\nConnexa GmbH, Wilerstrasse 82, 8370 Sirnach, Suisse\nProtection des données : privacy@connexa-gmbh.ch\nAssistance : support@connexa-gmbh.ch\n\n2. Données traitées\nKrypta traite aussi peu de données que techniquement possible :\n• Un identifiant anonyme (Firebase Authentication). Pas d’e-mail, pas de nom, pas de numéro de téléphone.\n• Tes clés publiques et un journal signé de leurs changements (transparence des clés), pour que d’autres puissent t’écrire de façon chiffrée.\n• Un jeton push (Firebase Cloud Messaging), pour que ton appareil puisse signaler les nouveaux messages.\n• Tes messages, mais uniquement chiffrés de bout en bout et uniquement jusqu’à leur remise.\n• Signalements : si tu signales un contact ou un message, un e-mail part vers notre assistance avec les deux identifiants et, si tu signales un message, son texte. Tu vois tout avant l’envoi.\nNon collectés : carnet d’adresses, localisation, identifiants publicitaires, statistiques d’utilisation.\n\n3. Chiffrement\nLes messages sont chiffrés de bout en bout (protocole Signal : X3DH et Double Ratchet, XChaCha20-Poly1305). Ni le serveur ni nous ne pouvons jamais les lire. Sur ton appareil, les discussions sont stockées chiffrées, la clé protégée par l’Android Keystore, rien dans les sauvegardes.\n\n4. Durée de conservation\n• Messages : supprimés du serveur dès que ton contact les a reçus ; ceux jamais récupérés au plus tard après 24 heures.\n• Identifiant, clés publiques, jeton push : jusqu’à la suppression de ton compte.\n• Signalements : aussi longtemps que leur traitement l’exige, 12 mois au maximum.\n\n5. Destinataires et transferts\nNous ne vendons pas de données et ne les partageons pas à des fins publicitaires. Nous utilisons Google Firebase comme sous-traitant (Authentication, Firestore, Cloud Messaging, Cloud Functions). Les serveurs se trouvent aux États-Unis ; les transferts reposent sur les clauses contractuelles types de la Commission européenne et sur le Swiss-U.S. Data Privacy Framework. Les notifications sont remises par Google (Firebase Cloud Messaging), sans contenu de message.\n\n6. Aucun traceur\nKrypta ne contient aucun outil d’analyse, aucune publicité et aucun traceur.\n\n7. Suppression\nTu peux tout supprimer de façon irréversible à tout moment : dans les Réglages avec « Supprimer le compte et les données », avec le code d’effacement dans la calculatrice, avec « Effacement d’urgence » ou après cinq mots de passe du coffre erronés. Cela supprime les données de l’appareil et ton compte sur le serveur.\n\n8. Tes droits\nSelon la loi suisse sur la protection des données et, le cas échéant, le RGPD, tu as le droit d’accès, de rectification, d’effacement, à la portabilité des données et d’opposition, ainsi que le droit de déposer une plainte auprès d’une autorité de contrôle (en Suisse : le PFPDT). Comme Krypta ne connaît aucun nom, nous avons besoin de ton identifiant Krypta pour toute demande. Écris à privacy@connexa-gmbh.ch.\n\n9. Modifications\nCette politique peut changer. La version actuelle est toujours disponible dans l’app et à l’adresse ci-dessus.';
 
   @override
   String get tutStartSetup => 'Démarrer la configuration';
@@ -1153,4 +1153,83 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tutDBurnAfterRead =>
       'Lu puis chat quitté : supprimé, sur les deux appareils.';
+
+  @override
+  String reportTitle(String name) {
+    return 'Signaler $name ?';
+  }
+
+  @override
+  String get reportAndBlock => 'Signaler et bloquer';
+
+  @override
+  String get reportOnly => 'Signaler uniquement';
+
+  @override
+  String get reportExplainContact =>
+      'Krypta ne peut pas lire tes discussions. Le signalement part par e-mail vers l’assistance, avec l’identifiant de ce contact. Nous examinons chaque signalement et suspendons les comptes qui enfreignent les règles.';
+
+  @override
+  String get reportExplainMessage =>
+      'Krypta ne peut pas lire tes discussions. Le signalement part par e-mail vers l’assistance, avec l’identifiant de ce contact et le texte de ce message. Nous examinons chaque signalement et suspendons les comptes qui enfreignent les règles.';
+
+  @override
+  String get reportNoMailTitle => 'Aucune app Mail trouvée';
+
+  @override
+  String get reportCopyAddress => 'Copier l’adresse';
+
+  @override
+  String get reportNoMailBody =>
+      'Écris à l’assistance en indiquant l’identifiant du contact :';
+
+  @override
+  String get reportContact => 'Signaler le contact';
+
+  @override
+  String get reportAction => 'Signaler';
+
+  @override
+  String get reportMailSubject => 'Krypta Chat : signalement';
+
+  @override
+  String get reportMailIntro => 'Décris brièvement ce qui s’est passé :';
+
+  @override
+  String reportMailReportedId(String id) {
+    return 'Identifiant signalé : $id';
+  }
+
+  @override
+  String reportMailMyId(String id) {
+    return 'Mon identifiant : $id';
+  }
+
+  @override
+  String get reportMailMessage => 'Message signalé :';
+
+  @override
+  String get recommendKrypta => 'Recommander Krypta';
+
+  @override
+  String get rateKrypta => 'Noter Krypta';
+
+  @override
+  String get inviteFriends => 'Inviter des amis';
+
+  @override
+  String get inviteEmptyHint =>
+      'Ajoute quelqu’un par code QR ou identifiant, ou invite des amis sur Krypta.';
+
+  @override
+  String get inviteMessage =>
+      'Écrivons-nous sur Krypta : chiffré de bout en bout, sans numéro de téléphone. Télécharge l’app :';
+
+  @override
+  String inviteMyId(String id) {
+    return 'Mon identifiant Krypta : $id';
+  }
+
+  @override
+  String get inviteGetApp => 'Télécharger Krypta :';
 }

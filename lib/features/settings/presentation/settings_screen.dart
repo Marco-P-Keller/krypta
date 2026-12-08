@@ -18,6 +18,7 @@ import '../../../services/storage/encrypted_local_store.dart';
 import '../../../services/storage/secure_storage_service.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
+import '../../messenger/logic/abuse_report.dart';
 
 class SettingsScreen extends StatefulWidget {
   final VoidCallback onEmergencyWipe;
@@ -867,6 +868,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
         padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.screenPadding, vertical: 16),
         children: [
+          // Weiterempfehlen und bewerten (wie iOS 5.0.1).
+          _SectionHeader(l10n.appName),
+          _Card(isDark: isDark, children: [
+            _NavTile(
+              icon: Icons.ios_share_rounded,
+              title: l10n.recommendKrypta,
+              iconColor: Colors.green,
+              onTap: () => KryptaInvite.share(context),
+            ),
+            _Divider(isDark: isDark),
+            _NavTile(
+              icon: Icons.star_rounded,
+              title: l10n.rateKrypta,
+              iconColor: Colors.amber,
+              onTap: () => KryptaInvite.rate(),
+            ),
+          ]),
+          const SizedBox(height: 28),
+
           // Sprache — bewusst weit oben: wer die App in einer Sprache
           // vorfindet, die er nicht liest, soll nicht erst scrollen muessen.
           _SectionHeader(l10n.language),
