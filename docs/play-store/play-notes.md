@@ -173,3 +173,23 @@ No login: an anonymous account is created on first launch. During setup the app 
 - Keine Krypto-/Wallet-Begriffe im Quelltext und im AAB (`scripts/app_review_guard.sh --source`
   deckt den nativen iOS-Code ab; für Dart siehe Abschnitt 7 von `CLAUDE.md` sinngemäß).
 - Diese Datei und die Store-Texte passen zum Build.
+
+## 7. Test im Emulator (08.12.2026)
+
+Zwei Emulatoren (Android 15, 1080×2400 und 1080×1920), Release-Build mit Upload-Schlüssel,
+echter Server (`kryptaecc`):
+
+- Einrichtung mit und ohne Rechner-Tarnung, Geheimcode + „=“ öffnet die Chats (die Argon2id-Prüfung
+  dauert im Emulator einige Sekunden), Rückkehr aus einer anderen App sperrt wieder.
+- Kontakt per Kennung, Anfrage, Annehmen, Nachrichten in beide Richtungen, Zustell- und
+  Lesebestätigungen; Steuernachrichten mit `nt = ""` lösen keinen Push aus (Cloud-Function-Laufzeit 3 ms).
+- Melden an Anfrage, Kontakt und Nachricht: Dialog wie iOS, „Nur melden“ öffnet die Mail-App mit
+  mailto an support@connexa-gmbh.ch. Teilen „Freunde einladen“ mit Link `app.html`.
+- Behoben: Kontaktseite war auf 1080×1920 nicht scrollbar, „Chat leeren“ unerreichbar.
+- **Bekannt (schon vor 5.0.1 vorhanden):** In der allerersten Sitzung direkt nach der Einrichtung
+  ohne Rechner-Tarnung zeigt ein geöffneter Chat neue eingehende Nachrichten erst nach erneutem
+  Öffnen; die Chatliste ist aktuell, nach einem Neustart läuft alles live. Nichts geht verloren.
+  Für das nächste Update untersuchen.
+- Hinweis: `registerScreenCaptureCallback` braucht ab Android 14 die Berechtigung
+  `DETECT_SCREEN_CAPTURE`; die Erkennung meldet ohne sie eine Ausnahme (FLAG_SECURE schützt trotzdem).
+
