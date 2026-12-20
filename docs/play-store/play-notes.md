@@ -42,6 +42,9 @@ Stand 08.12.2026, 22:30: Firmennachweis und Ausweis sind hochgeladen, Google pr�
 (einige Tage, Mail an marco.p.keller@gmail.com). Danach SMS-Bestätigung beider Nummern (Codes gibt
 der User ein). Erst dann lassen sich Apps anlegen (Abschnitt 5).
 
+Stand 20.12.2026: Identität am 09.12.2026 bestätigt. App angelegt (App-ID 4976314937178855386) und
+**am 20.12.2026 um 22:10 zur Prüfung eingereicht**, siehe Abschnitt 8.
+
 ## 2. Funktionen der Android-App (5.0.1)
 
 - 1:1-Chats, Ende-zu-Ende-verschlüsselt (X3DH + Double Ratchet, XChaCha20-Poly1305).
@@ -150,28 +153,41 @@ Privacy policy: https://marco-p-keller.github.io/krypta-site/privacy-android-en.
 
 ## 4. App-Inhalte (Play Console › Richtlinie › App-Inhalte)
 
+So am 20.12.2026 in der Play Console eingetragen:
+
 - **Datenschutzerklärung:** https://marco-p-keller.github.io/krypta-site/privacy-android.html
-- **App-Zugriff:** „Alle Funktionen ohne besondere Zugangsdaten verfügbar.“ Hinweis für die Prüfung:
+- **Anmeldedaten** (früher „App-Zugriff“): „Ja, Teile sind eingeschränkt“, weil QR-Codes, Biometrie
+  und ein zweites Gerät vorkommen. Keine Zugangsdaten, nur diese Anleitung (Name „No login:
+  anonymous account on first launch“, Feld max. 500 Zeichen; Knopfnamen aus `lib/l10n/app_en.arb`):
 
 ```text
-No login: an anonymous account is created on first launch. During setup the app offers an optional calculator disguise; choose "Continue without disguise" to open the chats directly. If you set up the disguise, type your own secret code followed by "=" on the calculator to open the chats; the separate erase code deletes all data. Messaging needs a second account (second device): compose button > "Show my code" on one device, "Scan QR code" on the other. Reports: long-press a received message > "Report" (opens an email to support@connexa-gmbh.ch).
+No login or password: an anonymous account is created on first launch. Setup: the calculator disguise and biometric unlock are optional; tap "Skip" to open the chats directly. With the calculator, type your secret code and press "="; the separate delete code erases all data. Chatting needs a second device: New Chat > "My QR Code" on one, "Scan QR" (or "Add contact by ID") on the other, then accept the request. Report: long-press a received message > "Report" (email to support@connexa-gmbh.ch).
 ```
 
-- **Anzeigen:** Nein.
-- **Einstufung (IARC):** Kategorie „Kommunikation/soziale Netzwerke“. Nutzer können miteinander
-  kommunizieren: Ja (privat, nur nach angenommener Anfrage). Standort teilen: Nein. Digitale Käufe: Nein.
-  Keine Gewalt, keine sexuellen Inhalte, kein Glücksspiel.
-- **Zielgruppe:** 13 bis 15, 16 bis 17, 18 und älter (nicht für Kinder unter 13; die App spricht Kinder nicht an).
+- **Anzeigen:** Nein. **Werbe-ID:** Nein (keine `AD_ID`-Berechtigung im Manifest).
+- **Einstufung (IARC, 20.12.2026):** Kontakt support@connexa-gmbh.ch, Kategorie „Sozial oder
+  kommunikativ“ › „Kommunikativ“ (Kontakte, die man kennt). Standort teilen: Nein. Digitale Käufe: Nein.
+  Blockieren: Ja. Melden: Ja. Chatmoderation: Nein (Ende-zu-Ende, niemand liest mit). Nur
+  eingeladene Kontakte: Ja (Fremde nur per Anfrage). Ergebnis u. a. ESRB „Jedes Alter“, ClassInd „L“,
+  interaktives Element „Chats“. Die IARC-Nutzungsbedingungen hat der User freigegeben.
+- **Zielgruppe:** **nur 18 Jahre und älter** (ursprünglich war 13+ geplant). Grund: Sobald 13- bis
+  17-Jährige dabei sind, zeigt Google die Familien-Richtlinie an („in einigen Ländern als Kinder
+  angesehen“), und die verträgt sich nicht mit einem anonymen Messenger mit freien Chats unter
+  Fremden. Die Option „Minderjährige sperren“ ist nicht gesetzt; die Altersfreigabe kommt aus IARC.
 - **Datensicherheit:**
-  - Erhoben: Nutzer-IDs (anonyme Firebase-Kennung) und Geräte- oder andere IDs (Push-Token),
-    beide nur für App-Funktionen, nicht geteilt, nicht optional, verschlüsselt übertragen.
-  - Nachrichten: Ende-zu-Ende-verschlüsselt, für uns nicht lesbar, deshalb nach Googles Vorgaben
-    nicht „erhoben“.
+  - Erhoben: Nutzer-IDs (anonyme Firebase-Kennung; Zwecke: App-Funktionen, Betrugsprävention/
+    Sicherheit, Kontoverwaltung) und Geräte- oder andere IDs (Push-Token; Zweck: App-Funktionen).
+    Beide nicht geteilt, erforderlich, nicht sitzungsspezifisch, verschlüsselt übertragen.
+  - Nachrichten: Ende-zu-Ende-verschlüsselt, für uns nicht lesbar. Laut Google-Hilfe (answer/10787469)
+    müssen solche Daten nicht offengelegt werden.
   - Meldungen schickt der Nutzer selbst per E-Mail aus seiner Mail-App.
-  - Löschung: in der App („Konto & Daten löschen“) und per E-Mail an privacy@connexa-gmbh.ch.
+  - Konto: „Sonstiger“ (anonymes Konto beim ersten Start), Löschseite
+    https://marco-p-keller.github.io/krypta-site/delete-account.html. In der App: „Konto & Daten löschen“.
   - Keine Weitergabe; Google Firebase ist Auftragsverarbeiter.
-- **Finanzfunktionen, Gesundheit, Behördenapp, Nachrichten-App, COVID:** Nein.
-- **Account-Löschung (Webressource):** https://marco-p-keller.github.io/krypta-site/delete-account.html
+- **Finanzfunktionen, Gesundheit, Behörden-App:** Nein.
+- **Händlerstatus auf App-Ebene:** Ja (wie das Konto). Nutzungsbedingungen-URL: keine (gibt es nicht).
+- **Store-Einstellungen:** Kategorie Kommunikation; öffentlicher Kontakt support@connexa-gmbh.ch,
+  +41 78 695 12 09, Website https://marco-p-keller.github.io/krypta-site/.
 
 ## 5. Ablauf Veröffentlichung
 
@@ -210,3 +226,28 @@ echter Server (`kryptaecc`):
 - Hinweis: `registerScreenCaptureCallback` braucht ab Android 14 die Berechtigung
   `DETECT_SCREEN_CAPTURE`; die Erkennung meldet ohne sie eine Ausnahme (FLAG_SECURE schützt trotzdem).
 
+
+## 8. Einreichung 5.0.1 (117) (20.12.2026)
+
+- App „Krypta: Sicherer Messenger“, Paket `com.calcchat.ww`, App-ID 4976314937178855386, kostenlos.
+  Die beiden Pflicht-Erklärungen beim Anlegen (Programmrichtlinien, US-Exportbestimmungen) hat der
+  User selbst angehakt.
+- Vor dem Upload: `scripts/app_review_guard.sh --source` „Keine Treffer“. AAB mit derselben Begriffsliste
+  per `strings` geprüft (libapp.so, dex, Ressourcen): nur ein Zufallstreffer in Binärdaten, keine Wallet.
+  Das AAB ist nach dem letzten Code-Commit (f945cab) gebaut, SHA-256 `0075e2a8…34a9b5`.
+- Store-Eintrag: Deutsch (Standard) und Englisch (en-US), Texte aus Abschnitt 3. Grafiken: Symbol,
+  Vorstellungsgrafik DE (EN-Eintrag: `feature-en.jpg`), 6 Handy-Screenshots DE in der Reihenfolge 1 bis 6.
+  KI-Kennzeichnung: keine (Grafiken sind gerendert bzw. Emulator-Aufnahmen).
+- Produktion, vollständiger Roll-out, Release-Name „117 (5.0.1)“, Versionshinweise DE/EN („Erste
+  Version für Android …“). Play App Signing mit von Google erzeugtem Schlüssel (Standard).
+- Länder: 175 plus „Rest der Welt“, **ohne Frankreich** (ANSSI-Erklärung fehlt, wie bei iOS) und
+  **ohne China**. „Verwaltete Veröffentlichung“ ist aus: nach der Freigabe geht die App sofort live.
+- Upload-Weg: Das Chrome-Werkzeug nimmt höchstens 10 MB pro Aufruf. Das 59-MB-AAB ging deshalb in 7
+  Teilen in ein Hilfsfeld der Seite und wurde dort zusammengesetzt; der SHA-256 stimmte mit dem
+  Original überein, danach per `DataTransfer` an das Upload-Feld der Console übergeben.
+- **Offen nach der Freigabe:** `PLAY_URL` in `scripts/website/build_site.py` setzen
+  (https://play.google.com/store/apps/details?id=com.calcchat.ww) und die Krypta-Seite neu erzeugen.
+- **Offen fürs nächste Update:** `lib/theme/app_typography.dart` lädt die Schrift Inter zur Laufzeit von
+  `fonts.gstatic.com` (siehe `docs/audit/2026-08-ios-apple-conformance.md`, 6.2). Das überträgt die
+  IP-Adresse an Google und steht nicht in der Datenschutzerklärung. Empfehlung: Inter als Asset
+  mitliefern (`GoogleFonts.config.allowRuntimeFetching = false`) oder Systemschrift.
