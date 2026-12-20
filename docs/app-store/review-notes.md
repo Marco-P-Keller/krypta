@@ -799,3 +799,8 @@ Umgesetzt nach dem Wachstumsbericht vom 07.12.2026 (Kapitel 1, 4.2, 4.3, 4.4, 5.
   ohne Rückläufer; der erste Test vor dem Verteilen der Regel kam mit 550 zurück). Freigabe:
   automatisch nach Annahme.
 
+- **09.12.2026: 5.0.1 (117) freigegeben** und seit 09.12.2026, 15:47 UTC im App Store („Bereit für
+  Vertrieb“, Verkäufer „Connexa GmbH (CH)“). Die drei Trinkgelder sind genehmigt. „Lifetime Access“
+  (`chat.lifetime.60`) liegt weiter nur als Entwurf vor und wurde nie eingereicht.
+- **20.12.2026: Android 5.0.1 (117) bei Google Play eingereicht** (Organisationskonto „Connexa GmbH (CH)“,
+  Details im Zweig `android-play`, `docs/play-store/play-notes.md`, Abschnitt 8).
